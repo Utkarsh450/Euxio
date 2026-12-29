@@ -1,6 +1,14 @@
-/** Six colors in turn, so neighbors never share one. White text reads well on all of them. */
-const tones =
-  '[&>li:nth-child(6n+2)]:[--tone:#7c4aed] [&>li:nth-child(6n+3)]:[--tone:#0b7f5c] [&>li:nth-child(6n+4)]:[--tone:#bd4e0c] [&>li:nth-child(6n+5)]:[--tone:#cf2f78] [&>li:nth-child(6n)]:[--tone:#0c7a94]';
+/**
+ * Six colors in turn, so neighbors never share one. White text reads well on each `tone`. `lit` is
+ * the same color where light falls on it.
+ */
+const tones = [
+  '[&>li:nth-child(6n+2)]:[--tone:#7b3ff5] [&>li:nth-child(6n+2)]:[--lit:#d79bff]',
+  '[&>li:nth-child(6n+3)]:[--tone:#00805a] [&>li:nth-child(6n+3)]:[--lit:#4dffb0]',
+  '[&>li:nth-child(6n+4)]:[--tone:#c44a00] [&>li:nth-child(6n+4)]:[--lit:#ffb545]',
+  '[&>li:nth-child(6n+5)]:[--tone:#d3246d] [&>li:nth-child(6n+5)]:[--lit:#ff94cb]',
+  '[&>li:nth-child(6n)]:[--tone:#00789a] [&>li:nth-child(6n)]:[--lit:#5cecff]',
+].join(' ');
 const grid = `grid gap-5 sm:grid-cols-2 xl:grid-cols-3 ${tones}`;
 
 export const inspirationsStyles = {
@@ -13,10 +21,17 @@ export const inspirationsStyles = {
   groupTitle: 'text-[1.375rem] font-semibold tracking-tight',
   grid: `mt-4 ${grid}`,
   tabGrid: `mt-6 ${grid} lg:mt-0`,
-  /* The same in both themes. The color is its frame, its lower part, and a soft light around it. */
-  card: 'group relative isolate flex min-w-0 flex-col rounded-[28px] bg-(--tone) p-1.5 text-white shadow-[0_14px_44px_-14px_color-mix(in_srgb,var(--tone)_75%,transparent)] transition-shadow duration-300 [--tone:#2c62ea] hover:shadow-[0_16px_56px_-10px_var(--tone)] [&_:focus-visible]:outline-white',
-  /* Light falls on the frame from above. */
-  line: 'pointer-events-none absolute inset-0 rounded-[28px] bg-[linear-gradient(rgb(255_255_255/0.3),transparent_45%)] [mask:linear-gradient(#000_0_0)_exclude,linear-gradient(#000_0_0)_content-box] p-1.5',
+  /* The same in both themes. Lit from within: a bright edge, light in the lower corner away from the
+     text, and a glow around it. */
+  card: [
+    'group relative isolate flex min-w-0 flex-col rounded-[28px] p-1.5 text-white [--lit:#62d2ff] [--tone:#1f5cf5]',
+    'bg-[radial-gradient(75%_42%_at_100%_100%,color-mix(in_srgb,var(--lit)_85%,transparent),transparent),radial-gradient(90%_30%_at_70%_0%,var(--lit),transparent),linear-gradient(color-mix(in_srgb,var(--lit)_45%,var(--tone)),var(--tone)_55%)]',
+    'shadow-[inset_0_0_10px_color-mix(in_srgb,var(--lit)_80%,transparent),0_0_14px_-1px_color-mix(in_srgb,var(--lit)_60%,transparent),0_4px_48px_-4px_color-mix(in_srgb,var(--tone)_85%,transparent)]',
+    'transition-shadow duration-300 hover:shadow-[inset_0_0_14px_var(--lit),0_0_22px_0_color-mix(in_srgb,var(--lit)_80%,transparent),0_4px_68px_0_var(--tone)]',
+    '[&_:focus-visible]:outline-white',
+  ].join(' '),
+  /* The brightest place, on the upper edge. Soft enough to have no shape of its own. */
+  line: 'pointer-events-none absolute -top-2 right-[8%] -z-1 h-5 w-3/5 rounded-full bg-[radial-gradient(closest-side,#fff,var(--lit)_45%,transparent)] opacity-80 blur-md transition-opacity duration-300 group-hover:opacity-100',
   /* As wide as the designs people send, so next to nothing is cut off. It melts into the color. */
   frame:
     'relative -mb-3 block aspect-[16/10] shrink-0 grow overflow-hidden rounded-t-[22px] [mask-image:linear-gradient(#000_66%,transparent_97%)]',
@@ -49,7 +64,7 @@ export const inspirationsStyles = {
   idea: 'mt-0.5 text-small text-pretty wrap-anywhere',
   /* One row that runs out at the right edge, so every card stays about as high as the others. */
   made: '-mx-3.5 mt-2.5 flex [scrollbar-width:none] gap-1.5 overflow-x-auto [mask-image:linear-gradient(to_right,#000_calc(100%-3rem),transparent)] px-3.5 py-1 after:w-6 after:shrink-0',
-  chip: 'relative inline-flex min-h-8 whitespace-nowrap items-center rounded-full bg-white/14 px-3 text-caption font-medium transition-colors duration-150 hover:bg-white/24',
+  chip: 'relative inline-flex min-h-8 whitespace-nowrap items-center rounded-full bg-black/22 px-3 text-caption font-medium transition-colors duration-150 hover:bg-black/38',
   foot: 'mt-1.5 flex min-h-11 items-center justify-between gap-3',
   by: 'block truncate text-small',
   visit:
