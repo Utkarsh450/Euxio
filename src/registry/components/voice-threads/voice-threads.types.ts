@@ -8,7 +8,7 @@ export interface VoiceThreadsProps extends Omit<ComponentPropsWithRef<'div'>, 'c
   level?: () => number;
   /** What screen readers hear for each state. */
   words?: Readonly<Record<VoiceState, string>>;
-  /** Any CSS colors except variables. The threads run from the first to the last. */
+  /** Any CSS colors except variables, from one side to the other. Left out, it has the color of the text. */
   colors?: readonly string[];
   threads?: number;
 }

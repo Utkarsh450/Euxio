@@ -32,7 +32,7 @@ export function Shield({ count, solved, still }: ShieldProps) {
         style={{ fill: 'var(--shield)' }}
       />
       {piecesOf(count, whole).map(({ start, long }, index) => (
-        <g key={start.toFixed(4)} strokeWidth="6" strokeLinecap="butt" strokeLinejoin="round">
+        <g key={start.toFixed(4)} strokeWidth="7" strokeLinecap="butt" strokeLinejoin="round">
           <path
             d={OUTLINE}
             pathLength={1}
@@ -53,7 +53,7 @@ export function Shield({ count, solved, still }: ShieldProps) {
       ))}
       <motion.path
         d="M27 46 L37 56 L54 36"
-        strokeWidth="7"
+        strokeWidth="9"
         strokeLinecap="round"
         strokeLinejoin="round"
         initial={false}

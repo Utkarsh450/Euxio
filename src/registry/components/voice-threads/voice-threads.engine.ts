@@ -6,7 +6,7 @@ import type { VoiceState } from './voice-threads.types';
 export interface VoiceSettings {
   state: VoiceState;
   level?: (() => number) | undefined;
-  colors: readonly string[];
+  colors?: readonly string[] | undefined;
   threads: number;
 }
 
@@ -51,8 +51,9 @@ export function createVoiceThreads({
         x + reach * 0.7,
         y + reach * 0.7,
       );
-      settings.colors.forEach((one, at) => {
-        color.addColorStop(at / Math.max(1, settings.colors.length - 1), one);
+      const colors = settings.colors?.length ? settings.colors : [stage.ink()];
+      colors.forEach((one, at) => {
+        color.addColorStop(at / Math.max(1, colors.length - 1), one);
       });
       pen.strokeStyle = color;
       pen.lineWidth = 1;

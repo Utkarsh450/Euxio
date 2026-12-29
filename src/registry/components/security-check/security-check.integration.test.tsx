@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { useState } from 'react';
@@ -28,15 +28,14 @@ it('solves one after the other until the account is protected', async () => {
   expect(screen.getByRole('region', { name: '2 things to look at' })).toBeVisible();
   expect((await axe.run(container)).violations).toEqual([]);
   await userEvent.click(screen.getByRole('button', { name: 'Sign out: Old devices' }));
-  expect(await screen.findByRole('heading', { name: '1 thing to look at' })).toHaveFocus();
-  await userEvent.click(screen.getByRole('button', { name: 'Fix: No second step' }));
-  expect(await screen.findByRole('heading', { name: 'Your account is protected' })).toBeVisible();
-  const toggle = screen.getByRole('button', { name: 'Solved (2)' });
-  await userEvent.click(toggle);
-  expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  expect(
-    within(screen.getByRole('list', { name: 'Solved' })).getAllByRole('listitem'),
-  ).toHaveLength(2);
+  expect(await screen.findByRole('region', { name: '1 thing to look at' })).toBeVisible();
+  // The keyboard is already on the next one.
+  expect(screen.getByRole('button', { name: 'Fix: No second step' })).toHaveFocus();
+  await userEvent.keyboard('{Enter}');
+  expect(await screen.findByRole('region', { name: 'Your account is protected' })).toBeVisible();
+  expect(screen.getByText('2 of 2')).toBeVisible();
+  expect(screen.getAllByText('Done')).toHaveLength(2);
+  expect(screen.queryByRole('button')).toBeNull();
 });
 
 it('keeps an issue that could not be solved, and says why', async () => {
@@ -48,6 +47,6 @@ it('keeps an issue that could not be solved, and says why', async () => {
   await userEvent.click(button);
   expect(await screen.findByRole('alert')).toHaveTextContent('No connection');
   await userEvent.click(button);
-  expect(await screen.findByRole('button', { name: 'Solved (1)' })).toBeVisible();
-  expect(screen.queryByRole('alert')).toBeNull();
+  expect(await screen.findByText('1 of 2')).toBeVisible();
+  await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
 });

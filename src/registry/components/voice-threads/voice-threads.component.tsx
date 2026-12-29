@@ -4,7 +4,6 @@ import { cn } from '@/registry/core/utils';
 import { createVoiceThreads } from './voice-threads.engine';
 import type { VoiceThreadsProps } from './voice-threads.types';
 
-const palette = ['#ff7a59', '#c65bd6', '#4c7dff'] as const;
 const spoken = {
   idle: 'Ready',
   listening: 'Listening',
@@ -17,7 +16,7 @@ export function VoiceThreads({
   state,
   level,
   words = spoken,
-  colors = palette,
+  colors,
   threads = 30,
   className,
   ...props

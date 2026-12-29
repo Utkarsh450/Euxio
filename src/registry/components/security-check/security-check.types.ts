@@ -17,6 +17,6 @@ export interface SecurityCheckProps extends Omit<ComponentPropsWithRef<'section'
   onSolvedChange: (solved: readonly string[]) => void;
   /** Solves one. Throw an error to show its message and keep the issue. */
   onSolve?: ((id: string, options: { signal: AbortSignal }) => void | Promise<void>) | undefined;
-  /** Any CSS color, for the shield. */
+  /** Any CSS color, for the shield. It is green when left out. */
   color?: string;
 }

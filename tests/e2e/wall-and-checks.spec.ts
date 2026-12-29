@@ -122,8 +122,8 @@ test('a card of the rope flow moves with the hand and the keys, and its rope com
   page,
 }) => {
   await open(page, 'rope-flow');
-  await live(page).getByRole('button', { name: 'Pause Rope flow demo' }).click();
-  const card = live(page).getByRole('button', { name: /Find topics/ });
+  await live(page).getByRole('button', { name: 'Stop Rope flow demo' }).click();
+  const card = live(page).locator('[data-step="sort"] button');
   const box = await boxOf(card);
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
   await page.mouse.move(x, y);
@@ -139,6 +139,8 @@ test('a card of the rope flow moves with the hand and the keys, and its rope com
 test('the threads go from one state to the next', async ({ page }) => {
   await open(page, 'voice-threads');
   await expect(live(page).getByRole('status')).toHaveText('Listening');
-  await live(page).getByRole('button', { name: 'Next state' }).press('Enter');
+  await live(page)
+    .getByRole('button', { name: /next state/ })
+    .press('Enter');
   await expect(live(page).getByRole('status')).toHaveText('Thinking');
 });

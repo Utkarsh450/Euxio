@@ -11,15 +11,17 @@ const states = [
   { value: 'speaking', label: 'Speaking' },
 ] as const;
 const palettes = [
-  { value: 'dawn', label: 'Dawn', color: '#c65bd6' },
+  { value: 'ink', label: 'Ink', color: 'var(--color-foreground)' },
   { value: 'sea', label: 'Sea', color: '#0ea5a5' },
   { value: 'ember', label: 'Ember', color: '#f0522e' },
+  { value: 'moss', label: 'Moss', color: '#4d8b31' },
 ] as const;
-const colors = {
-  dawn: ['#ff7a59', '#c65bd6', '#4c7dff'],
-  sea: ['#22c58b', '#0ea5c8', '#5661f0'],
-  ember: ['#ffb02e', '#f0522e', '#b3246b'],
-} as const;
+const colors: Readonly<Record<(typeof palettes)[number]['value'], readonly string[]>> = {
+  ink: [],
+  sea: ['#1fb89a', '#0e8fc0'],
+  ember: ['#ffab2e', '#e8431f'],
+  moss: ['#9cc83c', '#2f7d4f'],
+};
 
 /** Rises and falls like speech, with short pauses. A real app gives the level of the microphone. */
 function pretend(): number {
@@ -33,7 +35,7 @@ function pretend(): number {
 
 export function VoiceThreadsDemo() {
   const [state, setState] = useState<VoiceState>('listening');
-  const [look, setLook] = useState<keyof typeof colors>('dawn');
+  const [look, setLook] = useState<keyof typeof colors>('ink');
   const [threads, setThreads] = useState(30);
   const label = states.find(({ value }) => value === state)?.label;
   return (
@@ -50,7 +52,7 @@ export function VoiceThreadsDemo() {
     >
       <button
         type="button"
-        aria-label="Next state"
+        aria-label={`${label}. Go to the next state`}
         // The demo goes through the states, one with each press.
         onClick={() => {
           const at = states.findIndex(({ value }) => value === state);

@@ -10,15 +10,20 @@ import { SecurityCheck } from './security-check.component';
 import { securityCheckMeta } from './security-check.meta';
 
 const colors = [
-  { value: '#4f46e5', label: 'Indigo', color: '#4f46e5' },
-  { value: '#0f766e', label: 'Teal', color: '#0f766e' },
-  { value: '#c2410c', label: 'Orange', color: '#c2410c' },
-  { value: '#be185d', label: 'Pink', color: '#be185d' },
+  { value: 'var(--color-success)', label: 'Green', color: 'var(--color-success)' },
+  { value: 'var(--color-foreground)', label: 'Ink', color: 'var(--color-foreground)' },
+  { value: '#2f7cf6', label: 'Blue', color: '#2f7cf6' },
+  { value: '#e8590c', label: 'Orange', color: '#e8590c' },
 ] as const;
 const all = [
-  { id: 'devices', label: '2 old devices', note: 'Last used a year ago', action: 'Sign out' },
-  { id: 'password', label: 'Password used twice', note: 'Also on another site', action: 'Change' },
-  { id: 'recovery', label: 'No recovery email', action: 'Add' },
+  {
+    id: 'devices',
+    label: '2 devices you no longer use',
+    note: 'iPhone 11 and a Windows PC, last used in 2025',
+    action: 'Sign out',
+  },
+  { id: 'password', label: 'Old password', note: 'Changed 3 years ago', action: 'Change' },
+  { id: 'recovery', label: 'No recovery email', note: 'You could lose the account', action: 'Add' },
   { id: 'step', label: 'Second step is off', action: 'Turn on' },
   { id: 'apps', label: '1 app you don’t use', action: 'Remove' },
 ];

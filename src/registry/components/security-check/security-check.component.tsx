@@ -1,4 +1,4 @@
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, LoaderCircle } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useId, useRef, useState } from 'react';
 import { useAsyncAction } from '@/registry/core/async-status';
@@ -9,10 +9,7 @@ import { cn } from '@/registry/core/utils';
 import { splitIssues, titleFor } from './security-check.pieces';
 import { Shield } from './security-check.shield';
 import { securityCheckStyles as styles } from './security-check.styles';
-import type { SecurityCheckProps } from './security-check.types';
-
-const folded = { height: 0, opacity: 0 };
-const unfolded = { height: 'auto', opacity: 1 };
+import type { SecurityCheckProps, SecurityIssue } from './security-check.types';
 
 /** What is wrong with an account, solved one by one. Each solution adds a piece to the shield. */
 export function SecurityCheck({
@@ -26,128 +23,101 @@ export function SecurityCheck({
   style,
   ...props
 }: SecurityCheckProps) {
-  const id = useId();
-  const title = useRef<HTMLHeadingElement>(null);
+  const titleId = useId();
+  const title = useRef<HTMLParagraphElement>(null);
+  const buttons = useRef(new Map<string, HTMLButtonElement>());
   const still = useReducedMotion() ?? false;
-  const transition = still ? instant : spring;
-  const [showsSolved, setShowsSolved] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const { status, error, run } = useAsyncAction();
   const { open, closed } = splitIssues(issues, solved);
-  const isSafe = open.length === 0;
   const isBusy = status === 'pending';
 
-  async function solve(issue: string) {
+  async function solve(id: string) {
     if (isBusy) return;
-    setBusy(issue);
-    const { ok } = await run((signal) => onSolve?.(issue, { signal }));
+    setBusy(id);
+    const { ok } = await run((signal) => onSolve?.(id, { signal }));
     if (!ok) return;
     playSound(open.length === 1 ? 'success' : 'tick');
-    // Its button goes away, so the keyboard goes on from the title.
-    title.current?.focus();
-    onSolvedChange([...solved, issue]);
+    // Its button goes away, so the keyboard goes on with the next one, or ends at the title.
+    const next = open.find((issue) => issue.id !== id);
+    (next ? buttons.current.get(next.id) : title.current)?.focus();
+    onSolvedChange([...solved, id]);
+  }
+
+  function sideOf({ id, label, action = 'Fix' }: SecurityIssue) {
+    if (solved.includes(id)) {
+      return (
+        <span className={styles.done}>
+          <Check aria-hidden strokeWidth={2.6} className="size-3.5" />
+          Done
+        </span>
+      );
+    }
+    const word = isBusy && busy === id ? 'Working' : action;
+    return (
+      <button
+        ref={(button) => {
+          if (button) buttons.current.set(id, button);
+          else buttons.current.delete(id);
+        }}
+        type="button"
+        aria-disabled={isBusy}
+        aria-label={`${word}: ${label}`}
+        onClick={() => void solve(id)}
+        className={styles.solve}
+      >
+        {word === 'Working' && <LoaderCircle aria-hidden className={styles.busy} />}
+        {word}
+      </button>
+    );
   }
 
   return (
     <section
       {...props}
-      aria-labelledby={`${id}-title`}
+      aria-labelledby={titleId}
       style={color ? Object.assign({ '--shield': color }, style) : style}
       className={cn(styles.root, className)}
     >
-      <div className={styles.inside}>
-        <div className={styles.head}>
-          <span className="truncate">{account}</span>
-          <span className={styles.badge}>
-            <span
-              aria-hidden
-              style={{ backgroundColor: isSafe ? 'var(--shield)' : '#e08a1e' }}
-              className={styles.dot}
-            />
-            <TextSwap id={isSafe ? 'safe' : 'open'}>
-              {isSafe ? 'Protected' : 'Needs attention'}
-            </TextSwap>
-          </span>
-        </div>
+      <div className={styles.head}>
         <Shield count={issues.length} solved={closed.length} still={still} />
-        <h3
-          ref={title}
-          id={`${id}-title`}
-          tabIndex={-1}
-          className={cn(styles.title, 'outline-none')}
-        >
-          <TextSwap id={titleFor(open.length)}>{titleFor(open.length)}</TextSwap>
-        </h3>
-        <ul aria-label="To solve" className={styles.list}>
-          <AnimatePresence initial={false}>
-            {open.map((issue) => (
-              <motion.li
-                key={issue.id}
-                initial={folded}
-                animate={unfolded}
-                exit={folded}
-                transition={transition}
-                className={styles.row}
-              >
-                <div className={styles.issue}>
-                  <span className="min-w-0">
-                    <span className={styles.label}>{issue.label}</span>
-                    {issue.note && <span className={styles.note}>{issue.note}</span>}
-                  </span>
-                  <button
-                    type="button"
-                    aria-disabled={isBusy}
-                    aria-label={`${issue.action ?? 'Fix'}: ${issue.label}`}
-                    onClick={() => void solve(issue.id)}
-                    className={styles.solve}
-                  >
-                    {isBusy && busy === issue.id ? 'Working' : (issue.action ?? 'Fix')}
-                  </button>
-                </div>
-                {error && busy === issue.id && (
-                  <p role="alert" className={styles.error}>
-                    {error}
-                  </p>
-                )}
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </ul>
-        {closed.length > 0 && (
-          <div>
-            <button
-              type="button"
-              aria-expanded={showsSolved}
-              aria-controls={`${id}-solved`}
-              onClick={() => setShowsSolved(!showsSolved)}
-              className={styles.toggle}
-            >
-              Solved ({closed.length})
-              <ChevronDown
-                aria-hidden
-                data-open={showsSolved ? '' : undefined}
-                className={styles.arrow}
-              />
-            </button>
-            <motion.ul
-              id={`${id}-solved`}
-              aria-label="Solved"
-              inert={!showsSolved}
-              initial={false}
-              animate={showsSolved ? unfolded : folded}
-              transition={transition}
-              className="overflow-hidden"
-            >
-              {closed.map((issue) => (
-                <li key={issue.id} className={styles.solved}>
-                  <Check aria-hidden strokeWidth={2.6} className={styles.tick} />
-                  {issue.label}
-                </li>
-              ))}
-            </motion.ul>
-          </div>
-        )}
+        <div className="min-w-0">
+          <p ref={title} id={titleId} tabIndex={-1} aria-live="polite" className={styles.title}>
+            <TextSwap id={titleFor(open.length)}>{titleFor(open.length)}</TextSwap>
+          </p>
+          <span className={styles.account}>{account}</span>
+        </div>
+        <span className={styles.count}>{`${closed.length} of ${issues.length}`}</span>
       </div>
+      <ul className={styles.list}>
+        {issues.map((issue) => (
+          <li key={issue.id}>
+            <div className={styles.issue}>
+              <span className="min-w-0">
+                <span className={cn(styles.label, solved.includes(issue.id) && styles.solvedLabel)}>
+                  {issue.label}
+                </span>
+                {issue.note && <span className={styles.note}>{issue.note}</span>}
+              </span>
+              {sideOf(issue)}
+            </div>
+            <AnimatePresence initial={false}>
+              {error && busy === issue.id && (
+                <motion.p
+                  role="alert"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={still ? instant : spring}
+                  className="overflow-hidden"
+                >
+                  <span className={cn('block', styles.error)}>{error}</span>
+                </motion.p>
+              )}
+            </AnimatePresence>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

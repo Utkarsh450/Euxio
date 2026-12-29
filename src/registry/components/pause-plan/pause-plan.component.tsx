@@ -60,9 +60,9 @@ export function PausePlan({
         <div ref={ref} className={styles.inside}>
           <div className={styles.head}>
             <div className="min-w-0">
-              <h3 id={titleId} className={styles.plan}>
+              <p id={titleId} className={styles.plan}>
                 {plan}
-              </h3>
+              </p>
               {note && <p className={styles.note}>{note}</p>}
             </div>
             <span className={styles.badge}>
