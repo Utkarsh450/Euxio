@@ -11,7 +11,7 @@ import { Showcase } from './showcase.component';
 async function setup(address = '/') {
   const view = render(
     <MemoryRouter initialEntries={[address]}>
-      <Showcase inspirational={<h3>Designs</h3>} />
+      <Showcase />
     </MemoryRouter>,
   );
   await waitFor(() => expect(view.container.querySelector('[data-loading]')).toBeNull(), {
@@ -55,16 +55,13 @@ describe('Showcase', () => {
     ).toBeVisible();
   }, 10_000);
 
-  it('switches between the three types and keeps the rest of the address', async () => {
+  it('switches between both types and keeps the rest of the address', async () => {
     await setup('/?type=forms');
     expect(cards()).toHaveLength(featuredIn('components').length);
     await userEvent.click(screen.getByRole('link', { name: 'Blocks' }));
     expect(cards()).toHaveLength(featuredIn('blocks').length);
     expect(cards()).toContain('Huddle');
     expect(screen.getByRole('link', { current: true })).toHaveTextContent('Blocks');
-    await userEvent.click(screen.getByRole('link', { name: /^Inspirational/ }));
-    expect(cards()).toEqual(['Designs']);
-    expect(screen.queryByRole('link', { name: /^Browse all/ })).toBeNull();
     const components = screen.getByRole('link', { name: 'Components' });
     expect(components).toHaveAttribute('href', '/?type=forms');
     await userEvent.click(components);
@@ -82,7 +79,7 @@ describe('Showcase', () => {
     expect(cards()).toContain('Huddle');
   });
 
-  it.each(['/', '/?show=blocks', '/?show=inspirational'])(
+  it.each(['/', '/?show=blocks'])(
     'has no automatic accessibility violations at %s',
     async (address) => {
       const { container } = await setup(address);

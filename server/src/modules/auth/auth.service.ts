@@ -38,7 +38,7 @@ export function makeAuthService({
       }
       // Ask Google first, so no connection to the database waits for the network.
       const profile = await google.finish({ code, ...pending });
-      return database.transaction(async (client) => {
+      return database.$transaction(async (client) => {
         const user = await signIn(client, profile);
         return openSession(client, user.id, userAgent);
       });

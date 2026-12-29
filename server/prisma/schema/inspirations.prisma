@@ -1,0 +1,76 @@
+/// A design to learn from: our own picks, and those that people asked us to show.
+model Inspiration {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug       String    @unique
+  source     String
+  userId     String?   @map("user_id") @db.Uuid
+  title      String
+  url        String?
+  idea       String?
+  status     String    @default("pending")
+  reason     String?
+  reviewedBy String?   @map("reviewed_by") @db.Uuid
+  reviewedAt DateTime? @map("reviewed_at") @db.Timestamptz(6)
+  approvedAt DateTime? @map("approved_at") @db.Timestamptz(6)
+  likes      Int       @default(0)
+  views      BigInt    @default(0)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  maker      String?
+  makerUrl   String?   @map("maker_url")
+
+  user     User?                @relation("requested", fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  reviewer User?                @relation("reviewed", fields: [reviewedBy], references: [id], onUpdate: NoAction)
+  picture  InspirationPicture?
+  video    InspirationVideo?
+  likedBy  InspirationLike[]
+  viewedBy InspirationView[]
+
+  @@index([approvedAt(sort: Desc), id(sort: Desc)], map: "inspirations_newest_idx", where: raw("((status = 'approved'::text) AND (source = 'community'::text))"))
+  @@index([reviewedBy], map: "inspirations_reviewed_by_idx", where: raw("(reviewed_by IS NOT NULL)"))
+  @@index([userId, createdAt(sort: Desc)], map: "inspirations_user_idx", where: raw("(user_id IS NOT NULL)"))
+  @@index([createdAt, id], map: "inspirations_waiting_idx", where: raw("(status = 'pending'::text)"))
+  @@map("inspirations")
+}
+
+/// Apart from the text, so lists never read pictures.
+model InspirationPicture {
+  inspirationId String      @id @map("inspiration_id") @db.Uuid
+  type          String
+  bytes         Bytes
+  inspiration   Inspiration @relation(fields: [inspirationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@map("inspiration_pictures")
+}
+
+model InspirationVideo {
+  inspirationId String      @id @map("inspiration_id") @db.Uuid
+  type          String
+  bytes         Bytes
+  inspiration   Inspiration @relation(fields: [inspirationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@map("inspiration_videos")
+}
+
+model InspirationLike {
+  userId        String      @map("user_id") @db.Uuid
+  inspirationId String      @map("inspiration_id") @db.Uuid
+  createdAt     DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  inspiration   Inspiration @relation(fields: [inspirationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([userId, inspirationId])
+  @@index([inspirationId], map: "inspiration_likes_inspiration_idx")
+  @@map("inspiration_likes")
+}
+
+/// Who was here today, as a keyed hash that changes daily and says nothing about the person.
+model InspirationView {
+  day           DateTime    @db.Date
+  inspirationId String      @map("inspiration_id") @db.Uuid
+  viewer        Bytes
+  inspiration   Inspiration @relation(fields: [inspirationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@id([day, inspirationId, viewer])
+  @@index([inspirationId], map: "inspiration_views_inspiration_idx")
+  @@map("inspiration_views")
+}

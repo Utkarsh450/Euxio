@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react';
+import { lazy } from 'react';
+import { SafeLoad } from '@/modules/error-reports';
 import type { Season } from '@/shared/lib/season';
 import { PixelSnowfall } from './pixel-snowfall.component';
 import type { FallPlace } from './seasons.place';
@@ -11,8 +12,8 @@ export function SeasonSky({ season, place }: { season: Season; place: FallPlace 
   if (season === 'summer') return null;
   if (season === 'winter') return <PixelSnowfall place={place} />;
   return (
-    <Suspense>
+    <SafeLoad>
       <PixelLeafFall season={season} place={place} />
-    </Suspense>
+    </SafeLoad>
   );
 }

@@ -130,7 +130,7 @@ function draw(name) {
     for (let k = 0; k < 3; k += 1) pixels.data[i + k] += grain;
   }
   c.putImageData(pixels, 0, 0);
-  return canvas.toDataURL('image/webp', 0.82).split(',')[1];
+  return canvas.toDataURL('image/webp', 0.72).split(',')[1];
 }
 
 const browser = await chromium.launch({ channel: 'chrome' });

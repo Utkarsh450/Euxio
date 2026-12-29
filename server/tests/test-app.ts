@@ -1,3 +1,4 @@
+import { vi } from 'vitest';
 import { createLogger } from 'winston';
 import { buildApp } from '../src/app.ts';
 import { connect } from '../src/database/database.ts';
@@ -33,8 +34,15 @@ export async function makeTestApp(
       return person;
     },
   };
-  const database = connect(testDatabaseUrl, () => {});
-  await emptyDatabase(database);
+  /** Every query since the test last emptied this list, without the frame of a transaction. */
+  const queries: string[] = [];
+  const database = connect(testDatabaseUrl, {
+    onIdleError: () => {},
+    onQuery: (query) => {
+      if (!/^(BEGIN|COMMIT|ROLLBACK)/i.test(query)) queries.push(query);
+    },
+  });
+  await emptyDatabase();
   const logger = createLogger({ silent: true });
   const { store: cacheStore, cache } = redis ?? (await makeTestCache());
   const counter = countTogether(cacheStore, () => {});
@@ -88,6 +96,11 @@ export async function makeTestApp(
   return {
     app,
     database,
+    /** From now on every query fails, as if the database were gone. */
+    loseDatabase(message: string) {
+      vi.spyOn(database, '$queryRaw').mockRejectedValue(new Error(message));
+    },
+    queries,
     cacheStore,
     notices,
     people,
@@ -98,7 +111,7 @@ export async function makeTestApp(
       await app.close();
       // One that was handed in may still serve another server.
       if (!redis && cacheStore.isReady()) await cacheStore.close();
-      await database.close();
+      await database.$disconnect();
     },
   };
 }

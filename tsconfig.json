@@ -22,6 +22,7 @@
     "paths": { "@/*": ["./src/*"] }
   },
   "include": [
+    "neon.ts",
     "src",
     "tests",
     "scripts/**/*.ts",

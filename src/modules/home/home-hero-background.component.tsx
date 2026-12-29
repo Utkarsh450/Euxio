@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react';
+import { lazy } from 'react';
+import { SafeLoad } from '@/modules/error-reports';
 import { SeasonSky, SeasonToggle } from '@/modules/seasons';
 import { useIsDark } from '@/modules/theme-picker';
 import { useCanvasRecovery } from '@/shared/lib/use-canvas-recovery';
@@ -22,9 +23,9 @@ export function HomeHeroBackground() {
       <div ref={ref} aria-hidden data-effect={season ?? undefined} className={styles.background}>
         <div className={styles.light} />
         {season === 'summer' && (
-          <Suspense>
+          <SafeLoad>
             <DotGrid key={version} {...dotColors[theme]} />
-          </Suspense>
+          </SafeLoad>
         )}
         {season && <SeasonSky season={season} place="hero" />}
       </div>

@@ -1,5 +1,4 @@
 import { ArrowRight } from 'lucide-react';
-import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { CopyInstall } from '@/modules/install';
 import { SeasonCap } from '@/modules/seasons';
@@ -12,13 +11,8 @@ import { hasSnow, rowSpan } from './showcase.layout';
 import { kindPath, ofKind } from './showcase.library';
 import { showcaseStyles as styles } from './showcase.styles';
 
-interface ShowcaseProps {
-  /** What the Inspirational tab shows. It comes from another part of the website. */
-  inspirational: ReactNode;
-}
-
 /** A few favorites of each type. The whole library is on the components page. */
-export function Showcase({ inspirational }: ShowcaseProps) {
+export function Showcase() {
   const { group, top } = useShowcaseGroup();
   const items = featuredIn(group);
 
@@ -31,45 +25,37 @@ export function Showcase({ inspirational }: ShowcaseProps) {
       />
       <div ref={top} className={styles.layout}>
         <ShowcaseSidebar active={group} />
-        <output className="sr-only">
-          {group === 'inspirational'
-            ? 'Inspirational designs shown'
-            : `${items.length} ${group} shown`}
-        </output>
-        {group === 'inspirational' ? (
-          inspirational
-        ) : (
-          <div>
-            <ul className={styles.grid}>
-              {items.map(({ slug, name, description, height }, index) => (
-                <li
-                  key={slug}
-                  id={slug}
-                  style={{ gridRowEnd: `span ${rowSpan(height)}` }}
-                  className={styles.item}
-                >
-                  {hasSnow(index) && <SeasonCap />}
-                  <div className={styles.demo}>
-                    <ShowcaseDemo slug={slug} name={name} />
+        <output className="sr-only">{`${items.length} ${group} shown`}</output>
+        <div>
+          <ul className={styles.grid}>
+            {items.map(({ slug, name, description, height }, index) => (
+              <li
+                key={slug}
+                id={slug}
+                style={{ gridRowEnd: `span ${rowSpan(height)}` }}
+                className={styles.item}
+              >
+                {hasSnow(index) && <SeasonCap />}
+                <div className={styles.demo}>
+                  <ShowcaseDemo slug={slug} name={name} />
+                </div>
+                <div className={styles.caption}>
+                  <div className={styles.text}>
+                    <h3 className={styles.name}>{name}</h3>
+                    <p title={description} className={styles.description}>
+                      {description}
+                    </p>
                   </div>
-                  <div className={styles.caption}>
-                    <div className={styles.text}>
-                      <h3 className={styles.name}>{name}</h3>
-                      <p title={description} className={styles.description}>
-                        {description}
-                      </p>
-                    </div>
-                    <CopyInstall slug={slug} name={name} />
-                  </div>
-                </li>
-              ))}
-            </ul>
-            <Link to={kindPath(group)} className={styles.more}>
-              Browse all {ofKind(group).length} {group}
-              <ArrowRight aria-hidden className={styles.moreIcon} />
-            </Link>
-          </div>
-        )}
+                  <CopyInstall slug={slug} name={name} />
+                </div>
+              </li>
+            ))}
+          </ul>
+          <Link to={kindPath(group)} className={styles.more}>
+            Browse all {ofKind(group).length} {group}
+            <ArrowRight aria-hidden className={styles.moreIcon} />
+          </Link>
+        </div>
       </div>
     </section>
   );

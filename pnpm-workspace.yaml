@@ -1,4 +1,6 @@
 packages:
   - server
 allowBuilds:
+  '@prisma/engines': true
   lefthook: true
+  prisma: true

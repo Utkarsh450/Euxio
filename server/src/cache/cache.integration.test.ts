@@ -1,25 +1,10 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { makeTestApp, type TestApp } from '../../tests/test-app.ts';
 import { webOrigin } from '../../tests/test-env.ts';
-import type { Queryable } from '../database/database.ts';
 
 let test: TestApp;
-let queries: string[];
 beforeEach(async () => {
   test = await makeTestApp();
-  queries = [];
-  const { query, transaction } = test.database;
-  // Counts every query, also those inside a transaction.
-  const counted = (run: Queryable['query']) =>
-    new Proxy(run, {
-      apply(target, self, args: unknown[]) {
-        queries.push(String(args[0]));
-        return Reflect.apply(target, self, args) as unknown;
-      },
-    });
-  test.database.query = counted(query);
-  test.database.transaction = async (work) =>
-    transaction(async (client) => work({ query: counted(client.query.bind(client)) }));
 });
 afterEach(async () => test.close());
 
@@ -37,10 +22,10 @@ it('answers repeated questions without the database', async () => {
   const { session } = await test.login();
   await test.me(session);
   await send(session, []);
-  queries = [];
+  test.queries.length = 0;
   expect((await test.me(session)).json()).toMatchObject({ user: { name: 'Ada Lovelace' } });
   expect((await send(session, [])).json()).toEqual({ slugs: [] });
-  expect(queries).toEqual([]);
+  expect(test.queries).toEqual([]);
 });
 
 it('shows a change at once, on every device', async () => {
@@ -62,12 +47,12 @@ it('lets nobody in after a logout, although the answer was kept', async () => {
 it('needs the same few queries for one change and for 500', async () => {
   const { session } = await test.login();
   await test.me(session);
-  queries = [];
+  test.queries.length = 0;
   await send(session, names(1));
-  const one = queries.length;
-  queries = [];
+  const one = test.queries.length;
+  test.queries.length = 0;
   await send(session, names(500));
-  expect(queries).toHaveLength(one);
+  expect(test.queries).toHaveLength(one);
   expect(one).toBe(3);
 });
 

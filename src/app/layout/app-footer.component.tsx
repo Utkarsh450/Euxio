@@ -1,5 +1,4 @@
 import { CookieSettingsButton } from '@/modules/cookie-notice';
-import { takesDesigns } from '@/shared/config/design-uploads';
 import { kindPath } from '@/modules/showcase';
 import { SeasonGround } from '@/modules/seasons';
 import { SocialButtons } from './social-buttons.component';
@@ -21,8 +20,6 @@ const groups = [
     items: [
       { label: 'Introduction', to: '/introduction' },
       { label: 'Installation', to: '/installation' },
-      { label: 'Inspirational', to: '/inspirational' },
-      ...(takesDesigns ? [{ label: 'Request a design', to: '/request' }] : []),
       { label: 'Questions', to: '/#questions' },
       { label: 'MCP', to: '/mcp' },
     ],

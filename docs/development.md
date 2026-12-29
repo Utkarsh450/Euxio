@@ -40,11 +40,21 @@ Build with `VITE_SITE_URL=https://name.com` and `VITE_API_URL=https://api.name.c
 3. In Google Cloud Console, add `http://localhost:4100/auth/google/callback` to the authorized redirect URIs.
 4. `pnpm --dir server migrate`, then `pnpm server`.
 
+The tables are described in `server/prisma/schema`, one file for each feature. `src/database/database.ts` makes the only Prisma client, and only the `*.repository.ts` files ask it anything. What Prisma can't write, such as `for update` or `on conflict` with a condition, is SQL with `$queryRaw`, whose values never become part of the text. To change a table, edit the schema, then run `pnpm --dir server exec prisma migrate dev --name what-changes` and read the SQL it wrote: checks, triggers and indexes on expressions are only in the migrations.
+
+### The live server
+
+The website is on Vercel. The server and its database are on Neon: `neon.ts` describes them, and `src/function.ts` runs the same server there. Vercel passes `/api` on to it (`vercel.json`), so the login cookie stays on one site.
+
+1. `neon env pull` writes the address of the database to `.env.local`, which is never committed.
+2. `pnpm migrate:live` brings its tables up to date.
+3. `neon deploy --env server/.env` sends the server. It reads `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `LIVE_COOKIE_SECRET` from that file, and nothing else.
+
 ### Requests, likes and views
 
-People send their design on `/request`. An admin sees what is waiting on the same page and approves or declines it. To make someone an admin, let them log in once, then run `pnpm --dir server make-admin name@example.com`. It counts within a minute.
+The server can take designs from people, let an admin approve, change and delete them, and count likes and views. The website has no pages for it at the moment: the last commit that had them is `b8ac750`. Keep `DESIGN_UPLOADS=off` until they are back. To make someone an admin, let them log in once, then run `pnpm --dir server make-admin name@example.com`. It counts within a minute.
 
-A like needs a login and counts once per person. A view counts once a day per person. The numbers live beside each design, so no list ever counts rows. Our own picks are in both `inspirations.content.ts` and a migration, with the same slugs. A new pick needs both.
+A like needs a login and counts once per person. A view counts once a day per person. The numbers live beside each design, so no list ever counts rows.
 
 The strip above the header is `src/modules/sale/sale.content.ts`. Add `from` and `until` when the days are certain, or set it to `null` to remove it.
 
@@ -67,6 +77,8 @@ To go back to one, stop the server and run `pnpm --dir server restore <file> --r
 `REDIS_URL` is optional. With it, the person behind a login and their saved list are kept in Redis for a minute, and changes clear them at once. Without Redis, or when it stops, every answer comes from Postgres. Changes made by hand in the database can take a minute to show.
 
 Each visitor may ask 200 times a minute, and 20 times for the login. Redis counts for all servers together. Without it, each server counts by itself. On a host, set `TRUSTED_PROXIES` to the addresses of its proxy: visitors are told apart by the address it passes on. Wrong ones make all visitors share one limit, and in production the server does not start without this setting.
+
+The live website is on Vercel and passes `/api` on to the server, which sees only the address of Vercel. So `vercel.json` adds `PROXY_SECRET` to each of these requests. With the right secret, the server believes the address that Vercel names. Everyone else is known by the address they come from. The value must be the same in both places: `PROXY_SECRET` on Vercel, and `LIVE_PROXY_SECRET` in `server/.env` for `neon deploy`.
 
 `/health` says that it runs, `/health/ready` that the database answers too. The website finds the server through `VITE_API_URL` at build time. In development it uses `http://localhost:4100`. The website and the server must be on the same site (for example `example.com` and `api.example.com`), because the login cookie does not travel further.
 

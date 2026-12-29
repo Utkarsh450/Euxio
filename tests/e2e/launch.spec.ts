@@ -60,3 +60,21 @@ test('a problem on the website reaches the admin, who marks it as fixed', async 
   await expect(row).toHaveCount(0);
   await expect(admin.getByRole('heading', { name: 'Errors' })).toBeFocused();
 });
+
+test('the page stays when a decoration cannot be downloaded', async ({ page }) => {
+  let blocked = 0;
+  await page.route(/\/assets\/(pixel-snow|pixel-leaf-fall|dot-grid)/, (route) => {
+    blocked += 1;
+    return route.abort();
+  });
+  await page.goto('/');
+  await expect.poll(() => blocked).toBeGreaterThan(0);
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByText('Something went wrong')).toHaveCount(0);
+});
+
+test('a component is asked for together with its page', async ({ page }) => {
+  // The preview server only finds the finished page by its full name. The host finds it by both.
+  const html = await (await page.request.get('/components/jellyfish/index.html')).text();
+  expect(html).toMatch(/rel="modulepreload" href="\/assets\/jellyfish\.demo-/);
+});

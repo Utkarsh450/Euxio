@@ -3,35 +3,32 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { emptyDatabase } from '../../tests/empty-database.ts';
+import { sql } from '../../tests/sql.ts';
 import { testDatabaseUrl } from '../../tests/test-env.ts';
-import { connect, type Database } from '../database/database.ts';
 import { restoreBackup, saveBackup } from './backup.ts';
 
 const url = testDatabaseUrl;
-let database: Database;
 let folder: string;
 
 beforeEach(async () => {
-  database = connect(url, () => {});
-  await emptyDatabase(database);
+  await emptyDatabase();
   folder = await mkdtemp(path.join(tmpdir(), 'backup-test-'));
 });
 afterEach(async () => {
-  await database.close();
   await rm(folder, { recursive: true, force: true });
 });
 
 const addPerson = async (name: string) =>
-  database.query('insert into users (email, name) values ($1, $2)', [`${name}@example.com`, name]);
+  sql('insert into users (email, name) values ($1, $2)', [`${name}@example.com`, name]);
 const people = async () =>
-  (await database.query<{ name: string }>('select name from users order by name')).rows.map(
+  (await sql<{ name: string }>('select name from users order by name')).rows.map(
     ({ name }) => name,
   );
 
 it('brings back exactly what was there', async () => {
   await addPerson('ada');
   const { file } = await saveBackup({ url, folder });
-  await database.query('delete from users');
+  await sql('delete from users');
   await addPerson('mallory');
   await restoreBackup({ url, file });
   expect(await people()).toEqual(['ada']);

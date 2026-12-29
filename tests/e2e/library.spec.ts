@@ -5,14 +5,7 @@ import { showTheme } from './show-theme';
 const nav = (page: Page) => page.getByRole('navigation', { name: 'Library' });
 const title = (page: Page) => page.getByRole('heading', { level: 1 });
 
-for (const address of [
-  'introduction',
-  'installation',
-  'mcp',
-  'agent-kits',
-  'inspirational',
-  'saved',
-]) {
+for (const address of ['introduction', 'installation', 'mcp', 'agent-kits', 'saved']) {
   test(`${address} fits and passes axe on a phone and a wide screen`, async ({ page }) => {
     for (const [width, colorScheme] of [
       [360, 'light'],
@@ -92,7 +85,7 @@ test('the menu opens on hover, survives the way to a link, and closes', async ({
   await page.goto('/pricing/');
   const trigger = page.getByRole('button', { name: 'Components', exact: true });
   await trigger.hover();
-  const link = page.getByRole('banner').getByRole('link', { name: /^Inspirational/ });
+  const link = page.getByRole('banner').getByRole('link', { name: /^Agent kits/ });
   await expect(link).toBeVisible();
   const box = await link.boundingBox();
   if (!box) throw new Error('No link');
@@ -102,7 +95,7 @@ test('the menu opens on hover, survives the way to a link, and closes', async ({
   await expect(link).toBeHidden();
   await trigger.hover();
   await link.click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Inspirational');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Teach your agent good taste');
   await expect(link).toBeHidden();
 });
 

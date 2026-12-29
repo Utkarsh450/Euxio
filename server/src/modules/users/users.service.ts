@@ -1,4 +1,4 @@
-import type { Queryable } from '../../database/database.ts';
+import type { Db } from '../../database/database.ts';
 import { AppError } from '../../shared/app-error.ts';
 import {
   findByIdentity,
@@ -9,7 +9,7 @@ import {
 } from './users.repository.ts';
 
 /** The person behind a login. Call it inside a transaction. The provider must have checked the email. */
-export async function signIn(db: Queryable, profile: Profile) {
+export async function signIn(db: Db, profile: Profile) {
   const user = (await findByIdentity(db, profile)) ?? (await findOrAddByEmail(db, profile));
   if (user.status === 'suspended') {
     throw new AppError(403, 'account_suspended', 'This account is suspended');

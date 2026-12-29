@@ -1,11 +1,10 @@
-import { Bookmark, Bug, Inbox, LogOut, MonitorSmartphone } from 'lucide-react';
+import { Bookmark, Bug, LogOut, MonitorSmartphone } from 'lucide-react';
 import { useId, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useDismiss } from '@/registry/core/dismiss';
 import { AccountFace } from './account-face.component';
 import { useAccountStore } from './account.store';
 import { accountStyles as styles } from './account.styles';
-import { takesDesigns } from '@/shared/config/design-uploads';
 import type { AccountUser } from './account.types';
 
 export function AccountMenu({ user }: { user: AccountUser }) {
@@ -52,12 +51,6 @@ export function AccountMenu({ user }: { user: AccountUser }) {
           <MonitorSmartphone aria-hidden className={styles.icon} />
           Your devices
         </Link>
-        {user.isAdmin && takesDesigns && (
-          <Link to="/review" onClick={() => setOpen(false)} className={styles.item}>
-            <Inbox aria-hidden className={styles.icon} />
-            Approvals
-          </Link>
-        )}
         {user.isAdmin && (
           <Link to="/errors" onClick={() => setOpen(false)} className={styles.item}>
             <Bug aria-hidden className={styles.icon} />

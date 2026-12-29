@@ -34,7 +34,7 @@ async function maySee(file: { isPublic: boolean; userId: string | null }, findUs
 export function makeRequests(database: Database, cache: Cache) {
   return {
     async add(userId: string, request: NewRequest): Promise<void> {
-      await database.transaction(async (client) => {
+      await database.$transaction(async (client) => {
         if ((await countWaiting(client, userId)) >= MOST_WAITING) {
           throw new AppError(
             409,
@@ -51,7 +51,7 @@ export function makeRequests(database: Database, cache: Cache) {
     },
     waiting: async () => listWaiting(database),
     async review(adminId: string, slug: string, review: Review): Promise<void> {
-      const isDone = await database.transaction(async (client) =>
+      const isDone = await database.$transaction(async (client) =>
         decide(client, adminId, slug, review),
       );
       if (!isDone) throw new AppError(404, 'no_such_request', 'This request is not waiting');

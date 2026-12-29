@@ -45,12 +45,16 @@ const envSchema = z
     /** "off" takes no designs from people. */
     DESIGN_UPLOADS: z.enum(['on', 'off']).default('on'),
     DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+    /** At the same time, for each copy of the server. */
+    DATABASE_CONNECTIONS: z.coerce.number().int().min(1).max(50).default(10),
     /** Optional. Without it, every answer comes from the database. */
     REDIS_URL: z.url({ protocol: /^rediss?$/ }).optional(),
     GOOGLE_CLIENT_ID: z.string().min(1),
     GOOGLE_CLIENT_SECRET: z.string().min(1),
     GOOGLE_REDIRECT_URI: z.url({ protocol: /^https?$/ }),
     COOKIE_SECRET: z.string().min(32),
+    /** Optional: proves that a request was passed on by the host of the website. */
+    PROXY_SECRET: z.string().min(32).optional(),
     /** Optional: a Slack or Discord webhook that hears about new problems. */
     ERROR_WEBHOOK_URL: z.url({ protocol: /^https$/ }).optional(),
   })
@@ -87,8 +91,10 @@ export function readEnv(source: NodeJS.ProcessEnv) {
     trustedProxies: data.TRUSTED_PROXIES ?? [],
     takesDesigns: data.DESIGN_UPLOADS === 'on',
     databaseUrl: data.DATABASE_URL,
+    databaseConnections: data.DATABASE_CONNECTIONS,
     redisUrl: data.REDIS_URL ?? null,
     cookieSecret: data.COOKIE_SECRET,
+    proxySecret: data.PROXY_SECRET ?? null,
     errorWebhookUrl: data.ERROR_WEBHOOK_URL ?? null,
     google: {
       clientId: data.GOOGLE_CLIENT_ID,

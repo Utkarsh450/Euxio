@@ -1,14 +1,13 @@
-/** The three types: single controls, larger pieces that carry a whole task, and whole designs. */
+/** The two types on the home page: single controls, and larger pieces that carry a whole task. */
 export const groups = [
   { value: 'components', label: 'Components' },
   { value: 'blocks', label: 'Blocks' },
-  { value: 'inspirational', label: 'Inspirational' },
 ] as const;
 
 export type Tab = (typeof groups)[number]['value'];
 
 /** What a component can be. Widgets are only on the components page, not in a tab. */
-export type Group = Exclude<Tab, 'inspirational'> | 'widgets';
+export type Group = Tab | 'widgets';
 
 export const defaultGroup: Tab = 'components';
 

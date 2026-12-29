@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { askFor, design } from '../../../tests/inspirations.ts';
 import { mp4, webp } from '../../../tests/pictures.ts';
+import { sql } from '../../../tests/sql.ts';
 import { makeTestApp, type TestApp } from '../../../tests/test-app.ts';
 import { testEnv } from '../../../tests/test-env.ts';
 
@@ -55,7 +56,7 @@ it('says why it was declined, forgets the picture, and lets people try again', a
   expect((await to.ask('GET', '/requests', ada)).json().requests).toMatchObject([
     { status: 'declined', reason: 'The picture is too small' },
   ]);
-  expect((await test.database.query('select 1 from inspiration_pictures')).rowCount).toBe(0);
+  expect((await sql('select 1 from inspiration_pictures')).rowCount).toBe(0);
   expect((await to.ask('POST', '/requests', ada, design())).statusCode).toBe(204);
 });
 
@@ -187,7 +188,7 @@ it('gives one design to anyone with its link, but only while it is approved', as
 });
 
 const video = (size?: number) => ({ type: 'video/mp4', data: mp4(size).toString('base64') });
-const videos = async () => (await test.database.query('select 1 from inspiration_videos')).rowCount;
+const videos = async () => (await sql('select 1 from inspiration_videos')).rowCount;
 
 it('takes a video beside the picture, up to the largest, and shows it like the picture', async () => {
   await to.ask('POST', '/requests', ada, design({ video: video(8_000_000) }));
@@ -245,7 +246,7 @@ const change = (more: object = {}) => ({
 const rowsLeft = async () => {
   const tables = ['inspiration_pictures', 'inspiration_videos', 'inspiration_likes'];
   const counts = await Promise.all(
-    tables.map(async (table) => (await test.database.query(`select 1 from ${table}`)).rowCount),
+    tables.map(async (table) => (await sql(`select 1 from ${table}`)).rowCount),
   );
   return counts;
 };

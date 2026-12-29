@@ -6,6 +6,8 @@ import { serveBrotli } from './scripts/brotli/serve.ts';
 
 export default defineConfig({
   plugins: [tailwindcss(), reactRouter(), serveBrotli()],
+  // Read by scripts/write-site-files.ts, which then removes it.
+  build: { manifest: true },
   // Checks write the finished website there, which must not reload the page you look at.
   server: { watch: { ignored: ['**/build/**'] } },
   resolve: {

@@ -1,4 +1,4 @@
-import type { Queryable } from '../../database/database.ts';
+import type { Db } from '../../database/database.ts';
 import { AppError } from '../../shared/app-error.ts';
 import { writeCursor, type Cursor } from '../../shared/cursor.ts';
 import { errorDetails, type Logger } from '../../shared/logger.ts';
@@ -16,7 +16,7 @@ export interface Happened {
 }
 
 interface ReportsParts {
-  database: Queryable;
+  database: Db;
   notify: Notify;
   logger: Logger;
   /** Where the admin finds the list. */

@@ -1,5 +1,7 @@
-import type { Queryable } from '../../database/database.ts';
+import type { Db } from '../../database/database.ts';
+import { Prisma } from '../../database/generated/client.ts';
 import type { Cursor } from '../../shared/cursor.ts';
+import { after as isAfter, microseconds } from '../../shared/page.sql.ts';
 import type { ErrorReport } from './errors.schema.ts';
 
 const KEEP_DAYS = 90;
@@ -22,47 +24,40 @@ export interface ErrorRow extends Omit<ErrorReport, 'firstSeenAt' | 'lastSeenAt'
 }
 
 /** Adds a problem, or counts it once more. Says whether it is a new one. */
-export async function addError(db: Queryable, error: NewError): Promise<boolean> {
-  const { rows } = await db.query<{ isNew: boolean }>(
-    `insert into error_reports (fingerprint, source, message, stack, path, device)
-     values ($1, $2, $3, $4, $5, $6)
-     on conflict (fingerprint) do update
-       set times = error_reports.times + 1, last_seen_at = now(),
-         path = excluded.path, device = excluded.device
-     returning xmax = 0 as "isNew"`,
-    [error.fingerprint, error.source, error.message, error.stack, error.path, error.device],
-  );
-  return rows[0]?.isNew ?? false;
+export async function addError(db: Db, error: NewError): Promise<boolean> {
+  const [added] = await db.$queryRaw<{ isNew: boolean }[]>`
+    insert into error_reports (fingerprint, source, message, stack, path, device)
+    values (${error.fingerprint}, ${error.source}, ${error.message}, ${error.stack}, ${error.path}, ${error.device})
+    on conflict (fingerprint) do update
+      set times = error_reports.times + 1, last_seen_at = now(),
+        path = excluded.path, device = excluded.device
+    returning xmax = 0 as "isNew"`;
+  return added?.isNew ?? false;
 }
 
-export async function removeOldErrors(db: Queryable) {
-  await db.query(
-    `delete from error_reports where last_seen_at < now() - make_interval(days => $1)
-       or id in (select id from error_reports order by last_seen_at desc, id desc offset $2)`,
-    [KEEP_DAYS, KEEP_AT_MOST],
-  );
+export async function removeOldErrors(db: Db) {
+  await db.$executeRaw`
+    delete from error_reports where last_seen_at < now() - make_interval(days => ${KEEP_DAYS}::int)
+      or id in (select id from error_reports order by last_seen_at desc, id desc offset ${KEEP_AT_MOST})`;
 }
 
 export async function listErrors(
-  db: Queryable,
+  db: Db,
   { after, limit }: { after: Cursor | undefined; limit: number },
 ): Promise<ErrorRow[]> {
-  const { rows } = await db.query<ErrorRow>(
-    `select id, source, message, stack, path, device, times,
-       first_seen_at as "firstSeenAt", last_seen_at as "lastSeenAt",
-       (extract(epoch from last_seen_at) * 1000000)::bigint::text as time
-     from error_reports
-     where $1::bigint is null
-       or (last_seen_at, id) < (timestamptz 'epoch' + $1::bigint * interval '1 microsecond', $2::uuid)
-     order by last_seen_at desc, id desc
-     limit $3`,
-    [after?.time ?? null, after?.id ?? null, limit],
-  );
-  return rows;
+  const lastSeenAt = Prisma.sql`last_seen_at`;
+  return db.$queryRaw<ErrorRow[]>`
+    select id, source, message, stack, path, device, times,
+      first_seen_at as "firstSeenAt", last_seen_at as "lastSeenAt",
+      ${microseconds(lastSeenAt)} as time
+    from error_reports
+    where ${isAfter(lastSeenAt, after)}
+    order by last_seen_at desc, id desc
+    limit ${limit}`;
 }
 
 /** Someone fixed it. When it happens again, it comes back as a new one. */
-export async function removeError(db: Queryable, id: string): Promise<boolean> {
-  const { rowCount } = await db.query('delete from error_reports where id = $1', [id]);
-  return Boolean(rowCount);
+export async function removeError(db: Db, id: string): Promise<boolean> {
+  const { count } = await db.errorReport.deleteMany({ where: { id } });
+  return count > 0;
 }
