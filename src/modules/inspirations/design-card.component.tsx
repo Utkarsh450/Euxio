@@ -50,7 +50,7 @@ export function DesignCard({
       onPointerLeave={hover(false)}
       className={styles.card}
     >
-      <DesignFace picture={picture} over={over}>
+      <DesignFace picture={picture} over={over} whole={by !== undefined}>
         <p className={styles.name}>{title}</p>
         {idea && <p className={styles.idea}>{idea}</p>}
         <p className={styles.by}>{by ? `By ${by}` : 'Our pick'}</p>

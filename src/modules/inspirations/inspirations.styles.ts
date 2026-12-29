@@ -11,13 +11,19 @@ export const inspirationsStyles = {
   grid: `mt-4 ${grid}`,
   tabGrid: `mt-6 ${grid} lg:mt-0`,
   /* The same in both themes, because the picture sets the mood. */
-  card: 'group relative isolate flex min-w-0 flex-col overflow-hidden rounded-[26px] bg-[#161618] text-white [&_:focus-visible]:outline-white [&_:focus-visible]:-outline-offset-3',
-  /* Behind the text too, so the card is all picture. What stands above the text gives it its height. */
-  frame: 'absolute inset-0 -z-1 block',
-  room: 'block aspect-[16/10] shrink-0 -mb-6',
-  /* The picture itself goes out of focus and gets darker toward the text, without an edge. It is just
-     dark enough to read white text on a white picture. */
-  body: 'relative isolate mt-auto px-4 pb-3.5 before:absolute before:-inset-x-px before:-top-20 before:-bottom-px before:-z-1 before:bg-[linear-gradient(transparent,rgb(24_24_27/0.56)_5rem,rgb(24_24_27/0.68))] before:backdrop-blur-xl before:backdrop-saturate-50 before:[mask-image:linear-gradient(transparent,#000_5rem)]',
+  card: 'group @container relative isolate flex min-w-0 flex-col overflow-hidden rounded-[26px] bg-[#161618] text-white [&_:focus-visible]:outline-white [&_:focus-visible]:-outline-offset-3',
+  /* The picture once more, large and out of focus: around it when it has another shape, and below it
+     behind the text. */
+  mist: 'absolute inset-0 -z-1 block scale-150 blur-2xl',
+  /* Nothing lies over the picture. Only its last few lines melt into what follows. */
+  frame:
+    'relative block aspect-[16/10] shrink-0 overflow-hidden [mask-image:linear-gradient(#000_90%,transparent)]',
+  /* As high as the picture itself, so nothing is cut off and nothing stays empty beside it. Only very
+     high ones, like those of a phone, end earlier and get the blur on both sides. */
+  whole:
+    'aspect-auto! [&_img]:h-auto [&_img]:max-h-[80cqw] [&_img]:object-contain [&_video]:object-contain',
+  /* Just dark enough to read white text on a white picture. */
+  body: 'relative isolate flex grow flex-col px-4 pt-2 pb-3.5 before:absolute before:inset-x-0 before:-top-8 before:bottom-0 before:-z-1 before:bg-[linear-gradient(transparent,rgb(24_24_27/0.58)_2rem,rgb(24_24_27/0.68))]',
   picture:
     'size-full object-cover object-top transition duration-500 ease-out-soft motion-safe:group-hover:scale-[1.03]',
   video:
@@ -29,7 +35,7 @@ export const inspirationsStyles = {
   /* Fades in over the gray frame, which waits in its size. */
   waiting: 'data-loading:opacity-0',
   letter:
-    'flex size-full items-center justify-center pb-6 text-[2.5rem] font-semibold text-white/70',
+    'flex aspect-[16/10] w-full items-center justify-center pb-6 text-[2.5rem] font-semibold text-white/70',
   /* While the first ones load. */
   skeleton: 'flex flex-col rounded-[26px] bg-muted px-4 pt-[60%] pb-4 motion-safe:animate-pulse',
   bar: 'inline-block rounded-full bg-foreground/8 align-middle',
@@ -47,7 +53,7 @@ export const inspirationsStyles = {
   /* One row that runs out at the right edge, so every card stays about as high as the others. */
   made: '-mx-4 mt-2.5 flex [scrollbar-width:none] gap-1.5 overflow-x-auto [mask-image:linear-gradient(to_right,#000_calc(100%-3rem),transparent)] px-4 py-1 after:w-6 after:shrink-0',
   chip: 'relative inline-flex min-h-8 whitespace-nowrap items-center rounded-full bg-black/25 px-3 text-caption font-medium transition-colors duration-150 hover:bg-black/40',
-  foot: 'mt-1.5 flex min-h-11 items-center justify-between gap-3',
+  foot: 'mt-auto flex pt-1.5 min-h-11 items-center justify-between gap-3',
   by: 'block truncate text-small',
   visit:
     'inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-white pr-3 pl-4 text-small font-medium text-[#1d1d1f] shadow-[inset_0_-2px_4px_rgb(0_0_0/0.12),0_4px_12px_rgb(0_0_0/0.18)] transition duration-150 before:absolute before:-inset-y-0.5 before:w-full relative hover:bg-[#f0f0f3]',

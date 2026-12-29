@@ -21,6 +21,7 @@ export function DesignPreview({ title, by, picture, video, link }: DesignPreview
   return (
     <div className={styles.card}>
       <DesignFace
+        whole
         picture={
           picture ? (
             <img alt="" src={picture} className={styles.picture} />

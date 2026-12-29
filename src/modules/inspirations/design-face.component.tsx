@@ -5,18 +5,22 @@ interface DesignFaceProps {
   picture: ReactNode;
   /** What moves or can be pressed on the picture. */
   over?: ReactNode;
+  /** Shows all of it, whatever its shape. Without this it fills its place. */
+  whole?: boolean;
   children: ReactNode;
 }
 
-/** The picture fills the whole card. Glass lies over its lower part, where the text is. */
-export function DesignFace({ picture, over, children }: DesignFaceProps) {
+/** The picture, and below it the text, on the same picture out of focus. */
+export function DesignFace({ picture, over, whole = false, children }: DesignFaceProps) {
   return (
     <>
-      <span className={styles.frame}>
+      <span aria-hidden className={styles.mist}>
+        {picture}
+      </span>
+      <span className={whole ? `${styles.frame} ${styles.whole}` : styles.frame}>
         {picture}
         {over}
       </span>
-      <span aria-hidden className={styles.room} />
       <div className={styles.body}>{children}</div>
     </>
   );
