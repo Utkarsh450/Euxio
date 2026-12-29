@@ -9,6 +9,7 @@ const backgrounds = new Set([
   'jellyfish',
   'standing-cards',
   'card-fan',
+  'bent-wall',
   'card-toss',
   'ribbed-glass',
   'glass-keys',
@@ -92,6 +93,9 @@ const notOnHome = [
   'agent-diff',
   'agent-composer',
   'agent-fleet',
+  'passport-check',
+  'security-check',
+  'pause-plan',
 ];
 
 /** Widgets are photographed on their own page, where they stand large and alone. */
@@ -147,6 +151,7 @@ async function widgets(colorScheme, art) {
 const moving = {
   'standing-cards': [0.42, 0.45],
   'card-fan': [0.5, 0.5],
+  'bent-wall': [0.5, 0.5],
   'card-toss': [0.3, 0.6, 'tap'],
   'ribbed-glass': [0.45, 0.5],
   'glass-keys': [0.34, 0.3],

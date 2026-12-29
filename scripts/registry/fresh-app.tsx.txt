@@ -35,6 +35,10 @@ import { AgentToolCall } from '@/components/agent-tool-call';
 import { AgentTask } from '@/components/agent-task';
 import { Jellyfish } from '@/components/jellyfish';
 import { DominoRing } from '@/components/domino-ring';
+import { BentWall } from '@/components/bent-wall';
+import { PassportCheck } from '@/components/passport-check';
+import { SecurityCheck } from '@/components/security-check';
+import { PausePlan } from '@/components/pause-plan';
 import { CardFan } from '@/components/card-fan';
 import { CardToss } from '@/components/card-toss';
 import { GlassKeys } from '@/components/glass-keys';
@@ -227,6 +231,33 @@ export function App() {
       <Jellyfish className="h-40" count={3} />
       <DominoRing className="h-40">Hello</DominoRing>
       <StandingCards label="Row" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
+      <BentWall label="Wall" tiles={[{ id: 'a', label: 'A', content: 'Hello' }]} />
+      <PassportCheck
+        person={{
+          surname: 'Okafor',
+          givenNames: 'Mina',
+          born: '14 MAR 1994',
+          expires: '09 DEC 2036',
+          number: 'U1',
+          country: 'Utopia',
+          countryCode: 'UTO',
+        }}
+        steps={[{ id: 'a', label: 'Passport' }]}
+        onVerify={() => {}}
+      />
+      <SecurityCheck
+        account="Acme"
+        issues={[{ id: 'a', label: 'Old device' }]}
+        solved={[]}
+        onSolvedChange={() => {}}
+      />
+      <PausePlan
+        plan="Pro"
+        price={12}
+        nextCharge="2027-01-14"
+        paused={0}
+        onPausedChange={() => {}}
+      />
       <CardFan label="Fan" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
       <CardToss label="Piles" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
       <RibbedGlass src="/a.webp" alt="A" className="h-40" />

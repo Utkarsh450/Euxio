@@ -65,6 +65,10 @@ import { questionCardsMeta } from '@/registry/components/question-cards/question
 import { weatherCardMeta } from '@/registry/components/weather-card/weather-card.meta';
 import { jellyfishMeta } from '@/registry/components/jellyfish/jellyfish.meta';
 import { dominoRingMeta } from '@/registry/components/domino-ring/domino-ring.meta';
+import { bentWallMeta } from '@/registry/components/bent-wall/bent-wall.meta';
+import { passportCheckMeta } from '@/registry/components/passport-check/passport-check.meta';
+import { securityCheckMeta } from '@/registry/components/security-check/security-check.meta';
+import { pausePlanMeta } from '@/registry/components/pause-plan/pause-plan.meta';
 import { cardFanMeta } from '@/registry/components/card-fan/card-fan.meta';
 import { cardTossMeta } from '@/registry/components/card-toss/card-toss.meta';
 import { ribbedGlassMeta } from '@/registry/components/ribbed-glass/ribbed-glass.meta';
@@ -122,6 +126,7 @@ const listed = [
   { ...zipperRevealMeta, group: 'components', height: 328 },
   { ...fireworksMeta, group: 'components', height: 328 },
   { ...silkRibbonsMeta, group: 'components', height: 328 },
+  { ...bentWallMeta, group: 'components', height: 328 },
   { ...magnetFieldMeta, group: 'components', height: 328 },
   { ...kaleidoscopeMeta, group: 'components', height: 328 },
   { ...fairyLightsMeta, group: 'components', height: 328 },
@@ -213,6 +218,9 @@ const listed = [
   { ...contextMenuMeta, group: 'components', height: 328 },
   { ...sankeyChartMeta, group: 'blocks', height: 456 },
   { ...questionCardsMeta, group: 'blocks', height: 440 },
+  { ...passportCheckMeta, group: 'blocks', height: 488 },
+  { ...securityCheckMeta, group: 'blocks', height: 488 },
+  { ...pausePlanMeta, group: 'blocks', height: 440 },
   { ...weatherCardMeta, group: 'blocks', height: 488 },
   ...widgets,
 ] as const;

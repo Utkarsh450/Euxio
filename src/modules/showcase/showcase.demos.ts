@@ -11,6 +11,20 @@ const loaders: Record<string, LoadDemo> = {
     default: (await import('@/registry/components/standing-cards/standing-cards.demo'))
       .StandingCardsDemo,
   }),
+  'bent-wall': async () => ({
+    default: (await import('@/registry/components/bent-wall/bent-wall.demo')).BentWallDemo,
+  }),
+  'passport-check': async () => ({
+    default: (await import('@/registry/components/passport-check/passport-check.demo'))
+      .PassportCheckDemo,
+  }),
+  'security-check': async () => ({
+    default: (await import('@/registry/components/security-check/security-check.demo'))
+      .SecurityCheckDemo,
+  }),
+  'pause-plan': async () => ({
+    default: (await import('@/registry/components/pause-plan/pause-plan.demo')).PausePlanDemo,
+  }),
   'card-fan': async () => ({
     default: (await import('@/registry/components/card-fan/card-fan.demo')).CardFanDemo,
   }),

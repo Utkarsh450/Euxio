@@ -32,6 +32,29 @@ const info: Readonly<Record<string, TopicInfo>> = {
     keywords: '3d gallery domino pictures photos topple fall row vertical drag orbit',
     round: 22,
   },
+  'bent-wall': {
+    topic: 'kinetic',
+    keywords: '3d gallery grid curved lens drag pan canvas infinite tiles zoom',
+    round: 23,
+  },
+  'passport-check': {
+    topic: 'work',
+    keywords: 'identity kyc verify onboarding document scan bank',
+    round: 23,
+    workspace: true,
+  },
+  'security-check': {
+    topic: 'work',
+    keywords: 'account shield protect password devices audit',
+    round: 23,
+    workspace: true,
+  },
+  'pause-plan': {
+    topic: 'work',
+    keywords: 'subscription membership billing cancel skip month payment',
+    round: 23,
+    workspace: true,
+  },
   'card-fan': {
     topic: 'kinetic',
     keywords: '3d gallery pictures photos hand swipe drag carousel flick',
