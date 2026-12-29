@@ -22,37 +22,31 @@ export function DesignPreview({ title, by, picture, video, link }: DesignPreview
     <div className={styles.card}>
       <DesignFace
         picture={
-          <>
-            {picture ? (
-              <img alt="" src={picture} className={styles.picture} />
-            ) : (
-              <span className={styles.letter}>
-                <Image className="size-6 opacity-50" />
-              </span>
-            )}
-            {video && !wantsCalm && <DesignVideo key={video} src={video} />}
-          </>
+          picture ? (
+            <img alt="" src={picture} className={styles.picture} />
+          ) : (
+            <span className={styles.letter}>
+              <Image className="size-6 opacity-50" />
+            </span>
+          )
         }
-        over={
-          <span className={`${styles.corner} ${styles.counts} absolute!`}>
+        over={video && !wantsCalm && <DesignVideo key={video} src={video} />}
+      >
+        <p className={styles.name}>
+          {title.trim() || <span className={`${styles.softBar} h-5 w-40`} />}
+        </p>
+        <p className={styles.by}>
+          {by.trim() ? `By ${by.trim()}` : <span className={`${styles.softBar} h-3 w-24`} />}
+        </p>
+        <div className={styles.foot}>
+          <span className={styles.counts}>
             <span className={styles.views}>
               <Eye className={styles.countIcon} />0
             </span>
-            <span className={styles.views}>
+            <span className={`${styles.views} px-2.5`}>
               <Heart className={styles.countIcon} />0
             </span>
           </span>
-        }
-      >
-        <div className={styles.foot}>
-          <div className="min-w-0">
-            <p className={styles.name}>
-              {title.trim() || <span className={`${styles.softBar} h-5 w-32`} />}
-            </p>
-            <p className={styles.by}>
-              {by.trim() ? `By ${by.trim()}` : <span className={`${styles.softBar} h-3 w-24`} />}
-            </p>
-          </div>
           {link && (
             <span className={styles.visit}>
               {placeLabel(link)}

@@ -36,7 +36,8 @@ export function CommunityDesigns({
             placeholders.map((name) => (
               <li key={name} aria-hidden className={styles.skeleton}>
                 <span className={`${styles.bar} h-5 w-36`} />
-                <span className={`${styles.bar} mt-3 h-3 w-24`} />
+                <span className={`${styles.bar} mt-4 h-3 w-24`} />
+                <span className={`${styles.bar} mt-5 h-11 w-full rounded-[14px]!`} />
               </li>
             ))}
           {designs.map((design) => (

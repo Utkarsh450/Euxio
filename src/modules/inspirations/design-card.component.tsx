@@ -11,7 +11,6 @@ interface DesignCardProps {
   title: string;
   /** Without one, the card leads to its maker, if we know where. */
   url: string | null;
-  /** Stands below the name when nobody is named as the maker. */
   idea: string | null;
   /** Who made it, and where to find them. */
   by?: string;
@@ -51,34 +50,24 @@ export function DesignCard({
       onPointerLeave={hover(false)}
       className={styles.card}
     >
-      <DesignFace
-        picture={picture}
-        over={
-          <>
-            <div className={styles.corner}>
-              <DesignCounts slug={slug} title={title} />
-            </div>
-            {over}
-          </>
-        }
-      >
+      <DesignFace picture={picture} over={over}>
+        <p className={styles.name}>{title}</p>
+        {idea && <p className={styles.idea}>{idea}</p>}
+        <p className={styles.by}>{by ? `By ${by}` : 'Our pick'}</p>
+        {children}
         <div className={styles.foot}>
-          <div className="min-w-0">
-            <p className={styles.name}>{title}</p>
-            <p className={styles.by}>{by ? `By ${by}` : idea}</p>
-          </div>
+          <DesignCounts slug={slug} title={title} />
           {goal && (
             <a href={goal} target="_blank" rel="noreferrer nofollow ugc" className={styles.visit}>
               <span>
                 <span className="sr-only">{title}: </span>
-                {url ? 'Visit' : placeLabel(goal)}
+                {url ? 'Visit website' : placeLabel(goal)}
                 <span className="sr-only"> (opens in a new tab)</span>
               </span>
               <ArrowUpRight aria-hidden className={styles.arrow} />
             </a>
           )}
         </div>
-        {children}
       </DesignFace>
     </li>
   );
