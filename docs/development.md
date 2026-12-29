@@ -29,7 +29,7 @@ Build with `VITE_SITE_URL=https://name.com` and `VITE_API_URL=https://api.name.c
 
 ## Checks on GitHub
 
-`.github/workflows/check.yml` runs everything for each pull request and each change on `main`: types, lint, format, all tests, the server with a real database, Chrome in four parts, and an installation of every component. The steps that jobs share are in `.github/actions`. Before each commit, Lefthook checks format and lint of the changed files.
+`.github/workflows/check.yml` runs everything for each pull request and each change on `main`: types, lint, format, all tests, the server with a real database, Chrome in four parts, and an installation of every component. GitHub's machines have no graphics card, so tests with the tag `@graphics` are left out there. Run them on your own computer before you merge a change to a component: `pnpm test:e2e --grep @graphics`. The steps that jobs share are in `.github/actions`. Before each commit, Lefthook checks format and lint of the changed files.
 
 ## Login server
 

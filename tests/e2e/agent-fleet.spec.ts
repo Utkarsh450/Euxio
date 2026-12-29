@@ -77,30 +77,34 @@ test('rows glide to their new places', async ({ page }) => {
   expect(Math.max(...steps)).toBeLessThan(60);
 });
 
-test('60 agents stay smooth, and the keys reach the last one', async ({ page }) => {
-  await open(page);
-  await choose(page, '60');
-  await expect(rows(page)).toHaveCount(60);
-  await expect(rows(page).filter({ hasText: 'Done' }).first()).toBeAttached();
-  const slow = await page.evaluate(async () => {
-    const gaps: number[] = [];
-    let last = performance.now();
-    for (let at = 0; at < 120; at += 1) {
-      // oxlint-disable-next-line no-await-in-loop -- one frame after the other
-      const now = await new Promise<number>((done) => {
-        requestAnimationFrame(done);
-      });
-      gaps.push(now - last);
-      last = now;
-    }
-    return gaps.toSorted((one, other) => one - other)[60] ?? 0;
-  });
-  expect(slow).toBeLessThan(34);
-  await rows(page).first().getByRole('button').first().focus();
-  await page.keyboard.press('End');
-  await expect(rows(page).last().getByRole('button').first()).toBeFocused();
-  await expect(rows(page).last()).toBeInViewport();
-});
+test(
+  '60 agents stay smooth, and the keys reach the last one',
+  { tag: '@graphics' },
+  async ({ page }) => {
+    await open(page);
+    await choose(page, '60');
+    await expect(rows(page)).toHaveCount(60);
+    await expect(rows(page).filter({ hasText: 'Done' }).first()).toBeAttached();
+    const slow = await page.evaluate(async () => {
+      const gaps: number[] = [];
+      let last = performance.now();
+      for (let at = 0; at < 120; at += 1) {
+        // oxlint-disable-next-line no-await-in-loop -- one frame after the other
+        const now = await new Promise<number>((done) => {
+          requestAnimationFrame(done);
+        });
+        gaps.push(now - last);
+        last = now;
+      }
+      return gaps.toSorted((one, other) => one - other)[60] ?? 0;
+    });
+    expect(slow).toBeLessThan(34);
+    await rows(page).first().getByRole('button').first().focus();
+    await page.keyboard.press('End');
+    await expect(rows(page).last().getByRole('button').first()).toBeFocused();
+    await expect(rows(page).last()).toBeInViewport();
+  },
+);
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`long names, 60 agents and none fit a phone in ${colorScheme}`, async ({ page }) => {

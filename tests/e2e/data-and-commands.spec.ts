@@ -76,7 +76,7 @@ test('covers follow a drag, and letting go chooses no cover by accident', async 
   await expect(group).toHaveAccessibleName('Night Garden, 1 of 5');
 });
 
-test('covers turn around halfway without a jump', async ({ page }) => {
+test('covers turn around halfway without a jump', { tag: '@graphics' }, async ({ page }) => {
   await open(page, 'cover-flow');
   const group = stage(page).getByRole('group');
   await group.focus();

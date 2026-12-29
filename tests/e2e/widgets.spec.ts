@@ -42,34 +42,38 @@ test('the tall slider follows the finger, and stretches only while you hold it',
     .toBe(Math.round(box.height));
 });
 
-test('the boarding pass can turn back halfway, without a jump', async ({ page }) => {
-  await page.goto('/components/boarding-widget/');
-  const pass = live(page).getByRole('button', { name: /C07/ });
-  await pass.waitFor();
-  const turns = await live(page)
-    .locator('[data-card]')
-    .evaluate(async (card) => {
-      const seen: number[] = [];
-      const button = card.closest('button');
-      const start = performance.now();
-      let clicks = 0;
-      while (performance.now() - start < 1200) {
-        const time = performance.now() - start;
-        if (clicks === 0 || (clicks === 1 && time > 130)) {
-          button?.click();
-          clicks += 1;
+test(
+  'the boarding pass can turn back halfway, without a jump',
+  { tag: '@graphics' },
+  async ({ page }) => {
+    await page.goto('/components/boarding-widget/');
+    const pass = live(page).getByRole('button', { name: /C07/ });
+    await pass.waitFor();
+    const turns = await live(page)
+      .locator('[data-card]')
+      .evaluate(async (card) => {
+        const seen: number[] = [];
+        const button = card.closest('button');
+        const start = performance.now();
+        let clicks = 0;
+        while (performance.now() - start < 1200) {
+          const time = performance.now() - start;
+          if (clicks === 0 || (clicks === 1 && time > 130)) {
+            button?.click();
+            clicks += 1;
+          }
+          await new Promise((done) => requestAnimationFrame(done));
+          const { m11 } = new DOMMatrix(getComputedStyle(card).transform);
+          seen.push(m11);
         }
-        await new Promise((done) => requestAnimationFrame(done));
-        const { m11 } = new DOMMatrix(getComputedStyle(card).transform);
-        seen.push(m11);
-      }
-      return seen;
-    });
-  const steps = turns.slice(1).map((turn, index) => Math.abs(turn - (turns[index] ?? 0)));
-  expect(Math.min(...turns)).toBeLessThan(0.98);
-  expect(Math.max(...steps)).toBeLessThan(0.75);
-  expect(turns.at(-1)).toBeCloseTo(1, 1);
-});
+        return seen;
+      });
+    const steps = turns.slice(1).map((turn, index) => Math.abs(turn - (turns[index] ?? 0)));
+    expect(Math.min(...turns)).toBeLessThan(0.98);
+    expect(Math.max(...steps)).toBeLessThan(0.75);
+    expect(turns.at(-1)).toBeCloseTo(1, 1);
+  },
+);
 
 test('a widget page lists the other widgets, and changes its color', async ({ page }) => {
   await page.goto('/components/water-widget/?show=widgets');

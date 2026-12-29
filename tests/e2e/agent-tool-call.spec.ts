@@ -27,42 +27,46 @@ test('a call fails halfway, the row waits, and a retry finishes it', async ({ pa
   });
 });
 
-test('it opens and closes without a jump, also when you change your mind', async ({ page }) => {
-  await open(page);
-  // All done: the calls fold into one line, and open again from there.
-  const summary = stage(page).getByRole('button', { name: /^Used 3 tools/ });
-  await expect(summary).toHaveAttribute('aria-expanded', 'false', { timeout: 15_000 });
-  await summary.click();
-  await page.waitForTimeout(700);
-  const seen = await call(page, 'search_web').evaluate(async (section) => {
-    const frames: { time: number; height: number }[] = [];
-    let looks = true;
-    const look = (time: number) => {
-      frames.push({ time, height: section.getBoundingClientRect().height });
-      if (looks) requestAnimationFrame(look);
-    };
-    requestAnimationFrame(look);
-    for (let click = 0; click < 6; click += 1) {
-      section.querySelector('button')?.click();
+test(
+  'it opens and closes without a jump, also when you change your mind',
+  { tag: '@graphics' },
+  async ({ page }) => {
+    await open(page);
+    // All done: the calls fold into one line, and open again from there.
+    const summary = stage(page).getByRole('button', { name: /^Used 3 tools/ });
+    await expect(summary).toHaveAttribute('aria-expanded', 'false', { timeout: 15_000 });
+    await summary.click();
+    await page.waitForTimeout(700);
+    const seen = await call(page, 'search_web').evaluate(async (section) => {
+      const frames: { time: number; height: number }[] = [];
+      let looks = true;
+      const look = (time: number) => {
+        frames.push({ time, height: section.getBoundingClientRect().height });
+        if (looks) requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
+      for (let click = 0; click < 6; click += 1) {
+        section.querySelector('button')?.click();
+        await new Promise((done) => {
+          setTimeout(done, 110);
+        });
+      }
       await new Promise((done) => {
-        setTimeout(done, 110);
+        setTimeout(done, 700);
       });
-    }
-    await new Promise((done) => {
-      setTimeout(done, 700);
+      looks = false;
+      return frames;
     });
-    looks = false;
-    return frames;
-  });
-  expect(seen.at(-1)?.height).toBeCloseTo(seen[0]?.height ?? 0, 0);
-  expect(new Set(seen.map(({ height }) => Math.round(height))).size).toBeGreaterThan(8);
-  // Pixels in a sixtieth of a second, so a frame that a busy computer left out is no jump.
-  const steps = seen.slice(1).map(({ time, height }, at) => {
-    const before = seen[at] ?? { time, height };
-    return Math.abs(height - before.height) / Math.max(1, (time - before.time) / (1000 / 60));
-  });
-  expect(Math.max(...steps)).toBeLessThan(70);
-});
+    expect(seen.at(-1)?.height).toBeCloseTo(seen[0]?.height ?? 0, 0);
+    expect(new Set(seen.map(({ height }) => Math.round(height))).size).toBeGreaterThan(8);
+    // Pixels in a sixtieth of a second, so a frame that a busy computer left out is no jump.
+    const steps = seen.slice(1).map(({ time, height }, at) => {
+      const before = seen[at] ?? { time, height };
+      return Math.abs(height - before.height) / Math.max(1, (time - before.time) / (1000 / 60));
+    });
+    expect(Math.max(...steps)).toBeLessThan(70);
+  },
+);
 
 test('60 fast calls all finish', async ({ page }) => {
   await open(page);

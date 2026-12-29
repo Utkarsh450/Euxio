@@ -104,44 +104,48 @@ async function open(page: Page, slug: string) {
 }
 
 for (const slug of backgrounds) {
-  test(`${slug} moves, follows the pointer, and gives everything back`, async ({ page }) => {
-    const errors: string[] = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    page.on('console', (message) => {
-      if (/webgl/i.test(message.text())) errors.push(message.text());
-    });
-    await open(page, slug);
-    const stage = live(page);
-    await expect(stage.locator('[data-plain]')).toHaveCount(0);
-    const before = await picture(stage);
-    await expect.poll(() => picture(stage)).not.toBe(before);
+  test(
+    `${slug} moves, follows the pointer, and gives everything back`,
+    { tag: '@graphics' },
+    async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      page.on('console', (message) => {
+        if (/webgl/i.test(message.text())) errors.push(message.text());
+      });
+      await open(page, slug);
+      const stage = live(page);
+      await expect(stage.locator('[data-plain]')).toHaveCount(0);
+      const before = await picture(stage);
+      await expect.poll(() => picture(stage)).not.toBe(before);
 
-    // Standing still, only the pointer can change the picture.
-    await page.getByRole('slider', { name: 'Speed' }).fill('0');
-    await page.mouse.move(1, 1);
-    await page.waitForTimeout(1800);
-    const still = await picture(stage);
-    expect(await changeBetween(page, still, await picture(stage))).toBeLessThan(VISIBLE);
-    const box = await boxOf(stage);
-    await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.7, { steps: 4 });
-    await expect.poll(() => picture(stage)).not.toBe(still);
+      // Standing still, only the pointer can change the picture.
+      await page.getByRole('slider', { name: 'Speed' }).fill('0');
+      await page.mouse.move(1, 1);
+      await page.waitForTimeout(1800);
+      const still = await picture(stage);
+      expect(await changeBetween(page, still, await picture(stage))).toBeLessThan(VISIBLE);
+      const box = await boxOf(stage);
+      await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.7, { steps: 4 });
+      await expect.poll(() => picture(stage)).not.toBe(still);
 
-    // A tap and a hold are felt too, and then it is calm again.
-    await page.waitForTimeout(1200);
-    const near = await picture(stage);
-    await page.mouse.down();
-    await page.waitForTimeout(700);
-    expect(await picture(stage)).not.toBe(near);
-    await page.mouse.up();
-    await page.mouse.move(1, 1);
-    await page.waitForTimeout(4200);
-    const calm = await picture(stage);
-    expect(await changeBetween(page, calm, await picture(stage))).toBeLessThan(VISIBLE);
+      // A tap and a hold are felt too, and then it is calm again.
+      await page.waitForTimeout(1200);
+      const near = await picture(stage);
+      await page.mouse.down();
+      await page.waitForTimeout(700);
+      expect(await picture(stage)).not.toBe(near);
+      await page.mouse.up();
+      await page.mouse.move(1, 1);
+      await page.waitForTimeout(4200);
+      const calm = await picture(stage);
+      expect(await changeBetween(page, calm, await picture(stage))).toBeLessThan(VISIBLE);
 
-    await page.getByRole('link', { name: 'Introduction' }).first().click();
-    await expect(page.locator('canvas.absolute.-z-1')).toHaveCount(0);
-    expect(errors).toEqual([]);
-  });
+      await page.getByRole('link', { name: 'Introduction' }).first().click();
+      await expect(page.locator('canvas.absolute.-z-1')).toHaveCount(0);
+      expect(errors).toEqual([]);
+    },
+  );
 }
 
 test('a background follows the theme, and stands still for people who prefer that', async ({
@@ -302,23 +306,27 @@ test('echoes swing away from the pointer, and a click throws them out', async ({
   expect(Math.abs(word.x - (await boxOf(last)).x - before)).toBeLessThan(3);
 });
 
-test('a picture gets rings where you tap it, also after it was changed', async ({ page }) => {
-  await open(page, 'water-picture');
-  const water = live(page).locator('canvas').locator('..');
-  await expect(water.locator('img')).toHaveCSS('opacity', '0');
-  await page.getByRole('radio', { name: 'Peak' }).click({ force: true });
-  await expect(water.getByRole('img', { name: 'A pink mountain' })).toBeAttached();
-  await page.getByRole('slider', { name: 'Swell' }).fill('0');
-  await page.mouse.move(1, 1);
-  await page.waitForTimeout(1500);
-  const calm = await picture(water);
-  expect(await picture(water)).toBe(calm);
-  await water.click();
-  await page.waitForTimeout(400);
-  expect(await picture(water)).not.toBe(calm);
-  await page.mouse.move(1, 1);
-  await expect.poll(() => picture(water), { timeout: 8000 }).toBe(calm);
-});
+test(
+  'a picture gets rings where you tap it, also after it was changed',
+  { tag: '@graphics' },
+  async ({ page }) => {
+    await open(page, 'water-picture');
+    const water = live(page).locator('canvas').locator('..');
+    await expect(water.locator('img')).toHaveCSS('opacity', '0');
+    await page.getByRole('radio', { name: 'Peak' }).click({ force: true });
+    await expect(water.getByRole('img', { name: 'A pink mountain' })).toBeAttached();
+    await page.getByRole('slider', { name: 'Swell' }).fill('0');
+    await page.mouse.move(1, 1);
+    await page.waitForTimeout(1500);
+    const calm = await picture(water);
+    expect(await picture(water)).toBe(calm);
+    await water.click();
+    await page.waitForTimeout(400);
+    expect(await picture(water)).not.toBe(calm);
+    await page.mouse.move(1, 1);
+    await expect.poll(() => picture(water), { timeout: 8000 }).toBe(calm);
+  },
+);
 
 test('letters fall, rest, follow the hand and fly when thrown', async ({ page }) => {
   test.slow();
@@ -595,25 +603,29 @@ test('a click sends a rocket, holding makes a larger one, and then the sky is em
 });
 
 for (const slug of ['silk-ribbons', 'magnet-field']) {
-  test(`${slug} follows the pointer and a click, and rests at speed 0`, async ({ page }) => {
-    await open(page, slug);
-    const stage = live(page);
-    await page.getByRole('slider', { name: 'Speed' }).fill('0');
-    await page.mouse.move(1, 1);
-    await expect.poll(() => isResting(stage), { timeout: 25_000 }).toBe(true);
-    const rest = await picture(stage);
-    const box = await boxOf(stage);
-    await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.35, { steps: 5 });
-    await expect.poll(() => picture(stage)).not.toBe(rest);
-    await page.waitForTimeout(1500);
-    const near = await picture(stage);
-    await page.mouse.down();
-    await page.waitForTimeout(300);
-    expect(await picture(stage)).not.toBe(near);
-    await page.mouse.up();
-    await page.mouse.move(1, 1);
-    await expect.poll(() => isResting(stage), { timeout: 25_000 }).toBe(true);
-  });
+  test(
+    `${slug} follows the pointer and a click, and rests at speed 0`,
+    { tag: '@graphics' },
+    async ({ page }) => {
+      await open(page, slug);
+      const stage = live(page);
+      await page.getByRole('slider', { name: 'Speed' }).fill('0');
+      await page.mouse.move(1, 1);
+      await expect.poll(() => isResting(stage), { timeout: 25_000 }).toBe(true);
+      const rest = await picture(stage);
+      const box = await boxOf(stage);
+      await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.35, { steps: 5 });
+      await expect.poll(() => picture(stage)).not.toBe(rest);
+      await page.waitForTimeout(1500);
+      const near = await picture(stage);
+      await page.mouse.down();
+      await page.waitForTimeout(300);
+      expect(await picture(stage)).not.toBe(near);
+      await page.mouse.up();
+      await page.mouse.move(1, 1);
+      await expect.poll(() => isResting(stage), { timeout: 25_000 }).toBe(true);
+    },
+  );
 }
 
 test('a neon letter goes dark with a click, and comes back with the next', async ({ page }) => {
