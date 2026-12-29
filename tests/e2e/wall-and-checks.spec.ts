@@ -72,6 +72,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
       'sun-slider',
       'living-globe',
       'rope-flow',
+      'cited-answer',
+      'agent-context',
+      'agent-memory',
+      'agent-budget',
     ]) {
       await page.goto(`/components/${slug}/`);
       const start = live(page).getByRole('button', { name: /^(Sign out|Pause membership)/ });
@@ -143,4 +147,28 @@ test('the threads go from one state to the next', async ({ page }) => {
     .getByRole('button', { name: /next state/ })
     .press('Enter');
   await expect(live(page).getByRole('status')).toHaveText('Thinking');
+});
+
+test('a line of the memory keeps its place while it is corrected', async ({ page }) => {
+  await open(page, 'agent-memory');
+  const line = live(page).getByRole('button', { name: /^Prices are/ });
+  const before = await boxOf(line);
+  await line.press('Enter');
+  const field = live(page).getByRole('textbox', { name: 'Correct this' });
+  const now = await boxOf(field);
+  expect(Math.abs(now.y - before.y)).toBeLessThan(1.5);
+  expect(Math.abs(now.height - before.height)).toBeLessThan(1.5);
+  await page.keyboard.type(', always');
+  await page.keyboard.press('Enter');
+  await expect(live(page).getByRole('button', { name: /always$/ })).toBeFocused();
+});
+
+test('a run stops at its budget, and goes on with a higher one', async ({ page }) => {
+  await open(page, 'agent-budget');
+  await expect(live(page).getByText('Stopped at the limit of $10.')).toBeVisible({
+    timeout: 20_000,
+  });
+  await live(page).getByRole('button', { name: 'Raise to $15' }).press('Enter');
+  await expect(live(page).getByText(/^Stopped/)).toHaveCount(0);
+  await expect(live(page).getByText('of $15')).toBeVisible();
 });

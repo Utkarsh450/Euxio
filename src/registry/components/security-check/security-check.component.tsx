@@ -1,7 +1,9 @@
-import { Check, LoaderCircle } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useId, useRef, useState } from 'react';
+import { Action } from '@/registry/core/agent-action';
 import { useAsyncAction } from '@/registry/core/async-status';
+import { tints } from '@/registry/core/hues';
 import { instant, spring } from '@/registry/core/motion';
 import { playSound } from '@/registry/core/sound';
 import { TextSwap } from '@/registry/core/text-swap';
@@ -55,20 +57,21 @@ export function SecurityCheck({
     }
     const word = isBusy && busy === id ? 'Working' : action;
     return (
-      <button
-        ref={(button) => {
-          if (button) buttons.current.set(id, button);
-          else buttons.current.delete(id);
-        }}
-        type="button"
-        aria-disabled={isBusy}
-        aria-label={`${word}: ${label}`}
-        onClick={() => void solve(id)}
-        className={styles.solve}
-      >
-        {word === 'Working' && <LoaderCircle aria-hidden className={styles.busy} />}
-        {word}
-      </button>
+      <span className={styles.side}>
+        <Action
+          ref={(button) => {
+            if (button) buttons.current.set(id, button);
+            else buttons.current.delete(id);
+          }}
+          look="outline"
+          busy={word === 'Working'}
+          waits={isBusy}
+          label={`${word}: ${label}`}
+          onClick={() => void solve(id)}
+        >
+          {word}
+        </Action>
+      </span>
     );
   }
 
@@ -87,7 +90,9 @@ export function SecurityCheck({
           </p>
           <span className={styles.account}>{account}</span>
         </div>
-        <span className={styles.count}>{`${closed.length} of ${issues.length}`}</span>
+        <span
+          className={cn(styles.count, tints[open.length === 0 ? 'green' : 'amber'])}
+        >{`${closed.length} of ${issues.length}`}</span>
       </div>
       <ul className={styles.list}>
         {issues.map((issue) => (

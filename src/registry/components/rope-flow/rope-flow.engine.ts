@@ -71,9 +71,9 @@ export function createRopeFlow({
     const { pen } = stage;
     pen.lineCap = 'round';
     pen.lineJoin = 'round';
-    pen.lineWidth = 2;
+    pen.lineWidth = 2.25;
     pen.strokeStyle = ink;
-    pen.globalAlpha = 0.2;
+    pen.globalAlpha = 0.32;
     trace(pen, rope, 0, 1);
     if (fill > 0.01) {
       pen.globalAlpha = 1;

@@ -39,6 +39,10 @@ import { VoiceThreads } from '@/components/voice-threads';
 import { SunSlider } from '@/components/sun-slider';
 import { LivingGlobe } from '@/components/living-globe';
 import { RopeFlow } from '@/components/rope-flow';
+import { CitedAnswer } from '@/components/cited-answer';
+import { AgentContext } from '@/components/agent-context';
+import { AgentMemory } from '@/components/agent-memory';
+import { AgentBudget } from '@/components/agent-budget';
 import { BentWall } from '@/components/bent-wall';
 import { SecurityCheck } from '@/components/security-check';
 import { PausePlan } from '@/components/pause-plan';
@@ -244,6 +248,18 @@ export function App() {
         label="Flow"
         steps={[{ id: 'a', label: 'Read', state: 'running', x: 50, y: 50 }]}
         links={[]}
+      />
+      <CitedAnswer
+        text="Hello. [1]"
+        sources={[{ title: 'A', site: 'a.com', quote: 'Hello' }]}
+      />
+      <AgentContext title="Agent" parts={[{ id: 'a', label: 'Chat', tokens: 900 }]} limit={1000} />
+      <AgentMemory items={[{ id: 'a', text: 'Hello' }]} onItemsChange={() => {}} />
+      <AgentBudget
+        title="Run"
+        lines={[{ id: 'a', label: 'Model', amount: 1 }]}
+        limit={5}
+        status="running"
       />
       <BentWall label="Wall" tiles={[{ id: 'a', label: 'A', content: 'Hello' }]} />
       <SecurityCheck

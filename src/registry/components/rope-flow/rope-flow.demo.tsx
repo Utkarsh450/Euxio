@@ -6,16 +6,51 @@ import { ropeFlowMeta } from './rope-flow.meta';
 import type { FlowState } from './rope-flow.types';
 
 const first = [
-  { id: 'inbox', label: 'New tickets', done: '12 found', icon: <Inbox />, x: 14, y: 46 },
-  { id: 'read', label: 'Read them all', done: '12 read', icon: <Search />, x: 39, y: 24 },
-  { id: 'sort', label: 'Find topics', done: '3 topics', icon: <GitBranch />, x: 39, y: 72 },
-  { id: 'write', label: 'Write replies', done: '9 drafts', icon: <Sparkles />, x: 65, y: 46 },
-  { id: 'send', label: 'Send them', done: '9 sent', icon: <Mail />, x: 86, y: 22 },
+  {
+    id: 'inbox',
+    label: 'New tickets',
+    done: '12 found',
+    icon: <Inbox className="text-[#1f6bff]" />,
+    x: 14,
+    y: 46,
+  },
+  {
+    id: 'read',
+    label: 'Read them all',
+    done: '12 read',
+    icon: <Search className="text-[#00a3a3]" />,
+    x: 39,
+    y: 24,
+  },
+  {
+    id: 'sort',
+    label: 'Find topics',
+    done: '3 topics',
+    icon: <GitBranch className="text-[#ff7a1a]" />,
+    x: 39,
+    y: 72,
+  },
+  {
+    id: 'write',
+    label: 'Write replies',
+    done: '9 drafts',
+    icon: <Sparkles className="text-[#f5a300]" />,
+    x: 65,
+    y: 46,
+  },
+  {
+    id: 'send',
+    label: 'Send them',
+    done: '9 sent',
+    icon: <Mail className="text-[#e8437f]" />,
+    x: 86,
+    y: 22,
+  },
   {
     id: 'tell',
     label: 'Tell the team',
     done: 'In #support',
-    icon: <MessageSquare />,
+    icon: <MessageSquare className="text-[#12a150]" />,
     x: 86,
     y: 76,
   },
@@ -31,10 +66,10 @@ const links = [
 /** Which steps run at the same time, one group after the other. */
 const groups = [['inbox'], ['read', 'sort'], ['write'], ['send', 'tell']];
 const colors = [
-  { value: '#2f7cf6', label: 'Blue', color: '#2f7cf6' },
-  { value: '#0d9f6e', label: 'Green', color: '#0d9f6e' },
-  { value: '#8b5cf6', label: 'Violet', color: '#8b5cf6' },
-  { value: '#e8590c', label: 'Orange', color: '#e8590c' },
+  { value: '#1f6bff', label: 'Blue', color: '#1f6bff' },
+  { value: '#12a150', label: 'Green', color: '#12a150' },
+  { value: '#e8437f', label: 'Pink', color: '#e8437f' },
+  { value: '#ff7a1a', label: 'Orange', color: '#ff7a1a' },
 ] as const;
 
 export function RopeFlowDemo() {

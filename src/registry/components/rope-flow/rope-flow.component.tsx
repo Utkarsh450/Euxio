@@ -36,7 +36,7 @@ export function RopeFlow({
   links,
   onStepMove,
   slack = 0.16,
-  color = '#2f7cf6',
+  color = '#1f6bff',
   className,
   style,
   ...props

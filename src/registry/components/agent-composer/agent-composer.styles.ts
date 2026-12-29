@@ -4,15 +4,15 @@ const tool =
   'relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[color,background-color] duration-150 before:absolute before:-inset-y-1.5 before:inset-x-0 hover:bg-foreground/6 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none *:[svg]:size-4';
 
 export const agentComposerStyles = {
-  root: `${agentCard} relative w-full max-w-md text-[0.8125rem] leading-5 has-[textarea:focus-visible]:outline has-[textarea:focus-visible]:outline-foreground/50 has-[textarea:disabled]:opacity-60`,
+  root: `${agentCard} relative w-full max-w-md text-sm leading-5.5 has-[textarea:focus-visible]:outline has-[textarea:focus-visible]:outline-foreground/50 has-[textarea:disabled]:opacity-60`,
   /* Many files scroll in here, so the text keeps its place. */
   files: 'relative flex max-h-29 flex-wrap gap-1.5 overflow-y-auto overscroll-contain p-2 pb-0',
   file: 'relative flex h-11 max-w-full min-w-0 items-center gap-2 overflow-hidden rounded-xl border border-border/80 pr-1 pl-2.5',
   fileFailed: 'border-red-500/40',
   fileIcon: 'size-4 shrink-0 text-muted-foreground',
   fileWords: 'min-w-0',
-  fileName: 'block max-w-40 truncate text-xs leading-4 font-medium',
-  fileNote: 'block max-w-40 truncate text-xs leading-4 text-muted-foreground tabular-nums',
+  fileName: 'block max-w-40 truncate text-[0.8125rem] leading-4 font-medium',
+  fileNote: 'block max-w-40 truncate text-[0.8125rem] leading-4 text-muted-foreground tabular-nums',
   fileError: 'text-red-700 dark:text-red-300',
   fileTools: 'flex shrink-0 items-center',
   fileTool: `${tool} size-6 rounded-md *:[svg]:size-3.5`,
@@ -32,7 +32,7 @@ export const agentComposerStyles = {
   errorText: 'min-w-0 wrap-anywhere',
   bottom: 'flex items-center gap-0.5 p-2',
   tool,
-  note: 'mr-1.5 ml-auto min-w-0 truncate text-xs text-muted-foreground tabular-nums',
+  note: 'mr-1.5 ml-auto min-w-0 truncate text-[0.8125rem] text-muted-foreground tabular-nums',
   noteLoud: 'text-red-700 dark:text-red-300',
   hint: 'pointer-coarse:hidden',
   send: 'relative flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-foreground text-background outline-none transition-[background-color,opacity,scale] duration-150 before:absolute before:-inset-1.5 before:rounded-full hover:bg-foreground/88 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card active:scale-95 aria-disabled:cursor-default aria-disabled:bg-foreground/12 aria-disabled:text-foreground/55 aria-disabled:active:scale-100 *:[svg]:size-4',

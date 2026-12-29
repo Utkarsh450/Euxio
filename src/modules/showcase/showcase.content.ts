@@ -40,6 +40,10 @@ import { agentApprovalMeta } from '@/registry/components/agent-approval/agent-ap
 import { agentComposerMeta } from '@/registry/components/agent-composer/agent-composer.meta';
 import { agentFleetMeta } from '@/registry/components/agent-fleet/agent-fleet.meta';
 import { agentDiffMeta } from '@/registry/components/agent-diff/agent-diff.meta';
+import { citedAnswerMeta } from '@/registry/components/cited-answer/cited-answer.meta';
+import { agentContextMeta } from '@/registry/components/agent-context/agent-context.meta';
+import { agentMemoryMeta } from '@/registry/components/agent-memory/agent-memory.meta';
+import { agentBudgetMeta } from '@/registry/components/agent-budget/agent-budget.meta';
 import { agentPlanMeta } from '@/registry/components/agent-plan/agent-plan.meta';
 import { agentToolCallMeta } from '@/registry/components/agent-tool-call/agent-tool-call.meta';
 import { pinNotesMeta } from '@/registry/components/pin-notes/pin-notes.meta';
@@ -212,6 +216,10 @@ const listed = [
   { ...agentComposerMeta, group: 'blocks', height: 408 },
   { ...agentFleetMeta, group: 'blocks', height: 408 },
   { ...agentDiffMeta, group: 'blocks', height: 408 },
+  { ...citedAnswerMeta, group: 'blocks', height: 408 },
+  { ...agentContextMeta, group: 'blocks', height: 408 },
+  { ...agentMemoryMeta, group: 'blocks', height: 408 },
+  { ...agentBudgetMeta, group: 'blocks', height: 408 },
   { ...agentPlanMeta, group: 'blocks', height: 408 },
   { ...agentToolCallMeta, group: 'blocks', height: 408 },
   { ...agentTaskMeta, group: 'blocks', height: 408 },

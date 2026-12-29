@@ -298,6 +298,19 @@ const loaders: Record<string, LoadDemo> = {
   'agent-diff': async () => ({
     default: (await import('@/registry/components/agent-diff/agent-diff.demo')).AgentDiffDemo,
   }),
+  'cited-answer': async () => ({
+    default: (await import('@/registry/components/cited-answer/cited-answer.demo')).CitedAnswerDemo,
+  }),
+  'agent-context': async () => ({
+    default: (await import('@/registry/components/agent-context/agent-context.demo'))
+      .AgentContextDemo,
+  }),
+  'agent-memory': async () => ({
+    default: (await import('@/registry/components/agent-memory/agent-memory.demo')).AgentMemoryDemo,
+  }),
+  'agent-budget': async () => ({
+    default: (await import('@/registry/components/agent-budget/agent-budget.demo')).AgentBudgetDemo,
+  }),
   'agent-plan': async () => ({
     default: (await import('@/registry/components/agent-plan/agent-plan.demo')).AgentPlanDemo,
   }),

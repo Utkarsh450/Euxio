@@ -1,10 +1,10 @@
 import { agentCard } from '@/registry/core/agent-status';
 
 export const agentFleetStyles = {
-  root: `${agentCard} w-full max-w-md overflow-clip text-[0.8125rem] leading-5 outline-none focus-visible:ring-2 focus-visible:ring-ring`,
+  root: `${agentCard} w-full max-w-md overflow-clip text-sm leading-5.5 outline-none focus-visible:ring-2 focus-visible:ring-ring`,
   head: 'px-3.5 pt-2.5 pb-2',
-  label: 'text-sm font-medium text-pretty wrap-anywhere',
-  summary: 'text-xs leading-4.5 text-muted-foreground tabular-nums',
+  label: 'text-[0.9375rem] font-medium text-pretty wrap-anywhere',
+  summary: 'text-[0.8125rem] leading-5 text-muted-foreground tabular-nums',
   /* Rows change places here, so the browser must not scroll after one of them. */
   list: 'relative max-h-80 max-sm:max-h-64 overflow-x-clip overflow-y-auto overscroll-contain px-1.5 pb-1.5 [overflow-anchor:none] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
   row: 'relative flex items-center rounded-xl bg-card pr-1 transition-[background-color] duration-150',
@@ -13,11 +13,11 @@ export const agentFleetStyles = {
     'bg-[color-mix(in_oklab,var(--foreground)_6%,var(--card))] hover:bg-[color-mix(in_oklab,var(--foreground)_6%,var(--card))]',
   main: 'flex min-w-0 grow items-center gap-2.5 rounded-xl py-1.5 pr-1.5 pl-2 text-left',
   pick: 'cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
-  face: 'size-7 text-xs',
+  face: 'size-7 text-[0.8125rem]',
   words: 'block min-w-0 grow',
   top: 'flex min-h-5.5 items-center gap-2',
   name: 'min-w-0 grow truncate font-medium',
-  bottom: 'flex items-baseline gap-2 text-xs leading-4.5 text-muted-foreground',
+  bottom: 'flex items-baseline gap-2 text-[0.8125rem] leading-5 text-muted-foreground',
   line: 'min-w-0 grow truncate',
   /* A person has to read this one, so it may take a second line. */
   need: 'min-w-0 grow line-clamp-2 text-foreground wrap-anywhere',

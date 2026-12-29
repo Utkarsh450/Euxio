@@ -10,10 +10,10 @@ import { SecurityCheck } from './security-check.component';
 import { securityCheckMeta } from './security-check.meta';
 
 const colors = [
-  { value: 'var(--color-success)', label: 'Green', color: 'var(--color-success)' },
+  { value: '#12a150', label: 'Green', color: '#12a150' },
   { value: 'var(--color-foreground)', label: 'Ink', color: 'var(--color-foreground)' },
-  { value: '#2f7cf6', label: 'Blue', color: '#2f7cf6' },
-  { value: '#e8590c', label: 'Orange', color: '#e8590c' },
+  { value: '#1f6bff', label: 'Blue', color: '#1f6bff' },
+  { value: '#e8437f', label: 'Pink', color: '#e8437f' },
 ] as const;
 const all = [
   {

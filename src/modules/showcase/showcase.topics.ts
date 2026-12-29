@@ -368,6 +368,30 @@ const info: Readonly<Record<string, TopicInfo>> = {
     round: 20,
     workspace: true,
   },
+  'cited-answer': {
+    topic: 'feedback',
+    keywords: 'ai chat sources citations references footnotes rag quote',
+    round: 25,
+    workspace: true,
+  },
+  'agent-context': {
+    topic: 'feedback',
+    keywords: 'ai context window tokens model memory limit compact',
+    round: 25,
+    workspace: true,
+  },
+  'agent-memory': {
+    topic: 'feedback',
+    keywords: 'ai remember preferences facts forget edit personalization',
+    round: 25,
+    workspace: true,
+  },
+  'agent-budget': {
+    topic: 'feedback',
+    keywords: 'ai cost tokens spend limit usage money billing cap',
+    round: 25,
+    workspace: true,
+  },
   'agent-plan': {
     topic: 'feedback',
     keywords: 'ai steps todo review approve reorder drag edit human in the loop',

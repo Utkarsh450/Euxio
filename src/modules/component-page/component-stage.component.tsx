@@ -19,6 +19,7 @@ export function ComponentStage({ slug, name, settings, control }: ComponentStage
   const place = useMemo(() => ({ settings }), [settings]);
   return (
     <div
+      data-stage=""
       data-backdrop={look.backdrop}
       data-theme={look.theme === 'page' ? undefined : look.theme}
       className={styles.stage}

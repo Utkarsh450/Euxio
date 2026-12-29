@@ -1,8 +1,10 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { useId, useState } from 'react';
+import { Action } from '@/registry/core/agent-action';
 import { useAsyncAction } from '@/registry/core/async-status';
 import { useContentHeight } from '@/registry/core/content-height';
 import { addMonths } from '@/registry/core/dates';
+import { tints } from '@/registry/core/hues';
 import { instant, spring } from '@/registry/core/motion';
 import { playSound } from '@/registry/core/sound';
 import { TextSwap } from '@/registry/core/text-swap';
@@ -65,8 +67,8 @@ export function PausePlan({
               </p>
               {note && <p className={styles.note}>{note}</p>}
             </div>
-            <span className={styles.badge}>
-              <span aria-hidden data-paused={paused > 0 ? '' : undefined} className={styles.dot} />
+            <span className={cn(styles.badge, tints[paused > 0 ? 'amber' : 'green'])}>
+              <span aria-hidden className={styles.dot} />
               <TextSwap id={paused > 0 ? 'paused' : 'active'}>
                 {paused > 0 ? 'Paused' : 'Active'}
               </TextSwap>
@@ -87,14 +89,14 @@ export function PausePlan({
           </div>
           {months === null ? (
             <div className={styles.actions}>
-              <button
-                type="button"
-                aria-disabled={saving}
+              <Action
+                look={paused > 0 ? 'approve' : 'outline'}
+                busy={saving}
+                waits={saving}
                 onClick={() => (paused > 0 ? void save(0) : choose(choices[0] ?? 1))}
-                className={paused > 0 ? styles.main : styles.quiet}
               >
                 {paused > 0 ? (saving ? 'One moment…' : 'Resume now') : 'Pause membership'}
-              </button>
+              </Action>
             </div>
           ) : (
             <>
@@ -108,17 +110,17 @@ export function PausePlan({
                 still={still}
               />
               <div className={styles.actions}>
-                <button type="button" onClick={() => choose(null)} className={styles.quiet}>
+                <Action look="outline" onClick={() => choose(null)}>
                   Keep plan
-                </button>
-                <button
-                  type="button"
-                  aria-disabled={saving}
+                </Action>
+                <Action
+                  look="approve"
+                  busy={saving}
+                  waits={saving}
                   onClick={() => void save(months)}
-                  className={styles.main}
                 >
                   {saving ? 'Pausing…' : `Pause ${monthsText(months)}`}
-                </button>
+                </Action>
               </div>
             </>
           )}

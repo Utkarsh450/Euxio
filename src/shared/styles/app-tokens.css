@@ -53,3 +53,13 @@
     --input: light-dark(#424245, #d2d2d7);
   }
 }
+
+/* Where components are shown. White cards stand on a quiet gray, and dark ones are lighter than it. */
+[data-stage] {
+  --background: light-dark(#f4f4f5, #1a1a1a);
+  --foreground: light-dark(#18181b, #ededed);
+  --card: light-dark(#ffffff, #292929);
+  --muted: light-dark(#f4f4f5, #1f1f1f);
+  --muted-foreground: light-dark(#56565c, #aeaeb3);
+  --border: light-dark(#e2e2e6, #3f3f42);
+}

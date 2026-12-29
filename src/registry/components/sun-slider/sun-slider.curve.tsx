@@ -36,10 +36,14 @@ export function Curve({ minutes, sunrise, sunset }: CurveProps) {
         <clipPath id={`${id}-day`}>
           <rect width={WIDE} height={horizon} />
         </clipPath>
+        <clipPath id={`${id}-past`}>
+          <rect width={x} height={horizon} />
+        </clipPath>
         <clipPath id={`${id}-night`}>
           <rect y={horizon} width={WIDE} height="132" />
         </clipPath>
       </defs>
+      <path d={path} clipPath={`url(#${id}-past)`} className={styles.light} />
       <line x1={INSET} x2={WIDE - INSET} y1={horizon} y2={horizon} className={styles.horizon} />
       <path d={path} clipPath={`url(#${id}-night)`} className={styles.night} />
       <path d={path} clipPath={`url(#${id}-day)`} className={styles.day} />
@@ -54,8 +58,8 @@ export function Curve({ minutes, sunrise, sunset }: CurveProps) {
         />
       ))}
       <line x1={x} x2={x} y1={y} y2="130" className={styles.plumb} />
-      <circle cx={x} cy={y} r="11" className={styles.gap} />
-      <circle cx={x} cy={y} r="7" data-day={isDay ? '' : undefined} className={styles.sun} />
+      <circle cx={x} cy={y} r="11.5" className={styles.gap} />
+      <circle cx={x} cy={y} r="8" data-day={isDay ? '' : undefined} className={styles.sun} />
     </svg>
   );
 }
