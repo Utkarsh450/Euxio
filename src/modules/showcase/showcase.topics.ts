@@ -392,6 +392,24 @@ const info: Readonly<Record<string, TopicInfo>> = {
     round: 25,
     workspace: true,
   },
+  'agent-map': {
+    topic: 'feedback',
+    keywords: 'ai team graph network orchestrator tools calls traffic pixel',
+    round: 26,
+    workspace: true,
+  },
+  'agent-connections': {
+    topic: 'feedback',
+    keywords: 'ai mcp servers tools permissions integrations connect settings pixel',
+    round: 26,
+    workspace: true,
+  },
+  'live-runs': {
+    topic: 'feedback',
+    keywords: 'ai jobs tasks monitor status activity pulse queue pixel',
+    round: 26,
+    workspace: true,
+  },
   'agent-plan': {
     topic: 'feedback',
     keywords: 'ai steps todo review approve reorder drag edit human in the loop',

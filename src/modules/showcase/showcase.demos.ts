@@ -311,6 +311,16 @@ const loaders: Record<string, LoadDemo> = {
   'agent-budget': async () => ({
     default: (await import('@/registry/components/agent-budget/agent-budget.demo')).AgentBudgetDemo,
   }),
+  'agent-map': async () => ({
+    default: (await import('@/registry/components/agent-map/agent-map.demo')).AgentMapDemo,
+  }),
+  'agent-connections': async () => ({
+    default: (await import('@/registry/components/agent-connections/agent-connections.demo'))
+      .AgentConnectionsDemo,
+  }),
+  'live-runs': async () => ({
+    default: (await import('@/registry/components/live-runs/live-runs.demo')).LiveRunsDemo,
+  }),
   'agent-plan': async () => ({
     default: (await import('@/registry/components/agent-plan/agent-plan.demo')).AgentPlanDemo,
   }),

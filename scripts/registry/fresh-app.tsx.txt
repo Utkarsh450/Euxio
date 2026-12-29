@@ -43,6 +43,9 @@ import { CitedAnswer } from '@/components/cited-answer';
 import { AgentContext } from '@/components/agent-context';
 import { AgentMemory } from '@/components/agent-memory';
 import { AgentBudget } from '@/components/agent-budget';
+import { AgentMap } from '@/components/agent-map';
+import { AgentConnections } from '@/components/agent-connections';
+import { LiveRuns } from '@/components/live-runs';
 import { BentWall } from '@/components/bent-wall';
 import { SecurityCheck } from '@/components/security-check';
 import { PausePlan } from '@/components/pause-plan';
@@ -261,6 +264,17 @@ export function App() {
         limit={5}
         status="running"
       />
+      <AgentMap
+        title="Team"
+        columns={[
+          { title: 'Agents', nodes: [{ id: 'a', label: 'Scout', role: 'Search', icon: 'S' }] },
+        ]}
+        links={[]}
+        selected={null}
+        onSelectedChange={() => {}}
+      />
+      <AgentConnections connections={[]} onToggle={() => {}} onAccessChange={() => {}} />
+      <LiveRuns runs={[]} onOpen={() => {}} />
       <BentWall label="Wall" tiles={[{ id: 'a', label: 'A', content: 'Hello' }]} />
       <SecurityCheck
         account="Acme"

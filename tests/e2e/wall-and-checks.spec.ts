@@ -76,6 +76,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
       'agent-context',
       'agent-memory',
       'agent-budget',
+      'agent-map',
+      'agent-connections',
+      'live-runs',
     ]) {
       await page.goto(`/components/${slug}/`);
       const start = live(page).getByRole('button', { name: /^(Sign out|Pause membership)/ });
@@ -160,7 +163,7 @@ test('a line of the memory keeps its place while it is corrected', async ({ page
   expect(Math.abs(now.height - before.height)).toBeLessThan(1.5);
   await page.keyboard.type(', always');
   await page.keyboard.press('Enter');
-  await expect(live(page).getByRole('button', { name: /always$/ })).toBeFocused();
+  await expect(live(page).getByRole('button', { name: /^Prices.*always$/ })).toBeFocused();
 });
 
 test('a run stops at its budget, and goes on with a higher one', async ({ page }) => {
@@ -171,4 +174,43 @@ test('a run stops at its budget, and goes on with a higher one', async ({ page }
   await live(page).getByRole('button', { name: 'Raise to $15' }).press('Enter');
   await expect(live(page).getByText(/^Stopped/)).toHaveCount(0);
   await expect(live(page).getByText('of $15')).toBeVisible();
+});
+
+test('the lines of the agent map end at the cards, also on a phone', async ({ page }) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/components/agent-map/');
+    const map = live(page).locator('section');
+    await expect(map.locator('path[data-lit]')).toHaveCount(2);
+    const far = await map.evaluate((card) => {
+      const path = card.querySelector('path[data-lit]');
+      const node = card.querySelector('[data-node="scout"]');
+      if (!(path instanceof SVGPathElement) || !node) throw new Error('Nothing to measure');
+      const end = path
+        .getPointAtLength(path.getTotalLength())
+        .matrixTransform(path.getScreenCTM() ?? undefined);
+      return Math.abs(end.x - node.getBoundingClientRect().left);
+    });
+    expect(far).toBeLessThan(2);
+  }
+});
+
+test('a server connects, and its pixels gather into a check', async ({ page }) => {
+  await open(page, 'agent-connections');
+  const mark = live(page)
+    .getByRole('listitem')
+    .filter({ hasText: 'Calendar' })
+    .locator('svg[viewBox="0 0 19 19"]');
+  await expect(live(page).getByText('3 of 5 on')).toBeVisible();
+  await live(page).getByRole('switch', { name: 'Calendar' }).press('Space');
+  await expect(live(page).getByText('Connecting…', { exact: true })).toBeVisible();
+  await expect(live(page).getByText('4 of 5 on')).toBeVisible();
+  await expect(mark).toHaveCSS('fill', 'rgb(18, 161, 80)');
+  await expect(mark.locator('rect').nth(4)).toHaveCSS('opacity', '1');
+});
+
+test('a run that hangs is called stuck', async ({ page }) => {
+  await open(page, 'live-runs');
+  await page.getByRole('checkbox', { name: /gets stuck/ }).check({ force: true });
+  await expect(live(page).getByText('Nothing has happened for a while')).toBeVisible();
 });
