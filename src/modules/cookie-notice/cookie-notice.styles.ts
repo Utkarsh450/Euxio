@@ -1,5 +1,5 @@
 export const cookieNoticeStyles = {
-  root: 'fixed inset-x-4 bottom-4 z-40 rounded-card border border-border bg-card p-5 text-card-foreground shadow-2xl outline-none! transition-[opacity,translate,display] transition-discrete duration-[280ms] ease-out-soft sm:right-auto sm:w-[400px] [&[hidden]]:pointer-events-none [&[hidden]]:opacity-0 motion-safe:[&[hidden]]:translate-y-4 starting:opacity-0 motion-safe:starting:translate-y-4',
+  root: 'fixed inset-x-4 bottom-4 z-40 floating rounded-card p-5 shadow-2xl outline-none! transition-[opacity,translate,display] transition-discrete duration-[280ms] ease-out-soft sm:right-auto sm:w-[400px] [&[hidden]]:pointer-events-none [&[hidden]]:opacity-0 motion-safe:[&[hidden]]:translate-y-4 starting:opacity-0 motion-safe:starting:translate-y-4',
   title: 'font-semibold',
   text: 'mt-1.5 text-small text-pretty text-muted-foreground',
   link: 'text-foreground underline underline-offset-3',

@@ -34,11 +34,10 @@ export function CommunityDesigns({
         <ul className={styles.grid}>
           {first === 'loading' &&
             placeholders.map((name) => (
-              <li key={name} aria-hidden className={`${styles.card} motion-safe:animate-pulse`}>
-                <span className={styles.frame} />
-                <span className={`${styles.bar} mx-2.5 mt-4.5 h-4 w-32`} />
-                <span className={`${styles.bar} mx-2.5 mt-3 h-3 w-44`} />
-                <span className={styles.foot} />
+              <li key={name} aria-hidden className={styles.skeleton}>
+                <span className={`${styles.bar} h-5 w-36`} />
+                <span className={`${styles.bar} mt-4 h-3 w-24`} />
+                <span className={`${styles.bar} mt-5 h-11 w-full rounded-[14px]!`} />
               </li>
             ))}
           {designs.map((design) => (

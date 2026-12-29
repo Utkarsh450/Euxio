@@ -1,5 +1,10 @@
 /** What to do first. Many components rest until someone touches them. */
 export const hints: Readonly<Record<string, string>> = {
+  'standing-cards': 'Point at a card, click it to tip the row, or drag to walk around.',
+  'card-fan': 'Drag or flick the fan, or click a card.',
+  'card-toss': 'Click a pile, or drag the cards across.',
+  'ribbed-glass': 'Move to slide the glass, tap it for a shiver, or hold for wide ribs.',
+  'glass-keys': 'Press a key, or type E, U, X, I, O and Space.',
   jellyfish: 'Hold still and they come to you, or click to startle them.',
   'domino-ring': 'Click any domino to tip it.',
   'paper-marbling': 'Move to comb the paint, click for a drop, or hold for rings.',

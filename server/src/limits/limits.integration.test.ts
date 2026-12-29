@@ -34,6 +34,14 @@ it('gives every visitor behind the proxy of the host a limit of their own', asyn
   expect((await askOften(test, 20, from('203.0.113.2')))(429)).toBe(0);
 });
 
+it('counts proxies whose addresses change, and believes no more of them', async () => {
+  const test = await start({ ...testEnv, trustedProxies: 2 });
+  // The visitor, then the first proxy. The second one is the sender itself.
+  expect((await askOften(test, 25, from('203.0.113.1, 192.0.2.7')))(429)).toBe(5);
+  expect((await askOften(test, 20, from('203.0.113.2, 192.0.2.8')))(429)).toBe(0);
+  expect((await askOften(test, 5, from('198.51.100.1, 203.0.113.1, 192.0.2.7')))(429)).toBe(5);
+});
+
 it('does not believe a visitor who names another address', async () => {
   const test = await start({ ...testEnv, trustedProxies: ['10.0.0.0/8'] });
   const answers = await Promise.all(
@@ -102,12 +110,15 @@ const sendSlowly = async (port: number, beginning: string) =>
     socket.on('close', () => resolve({ answer, seconds: (performance.now() - began) / 1000 }));
   });
 
-it('hangs up on visitors who never finish their request', { timeout: 25_000 }, async () => {
+it('hangs up on visitors who never finish their request', async () => {
   const { app } = await start();
   await app.listen({ host: '127.0.0.1', port: 0 });
   const address = app.server.address();
   if (!address || typeof address === 'string') throw new Error('No port');
   const { port } = address;
+  expect(app.server).toMatchObject({ headersTimeout: 10_000, requestTimeout: 120_000 });
+  // The real times would make this test wait for two minutes.
+  Object.assign(app.server, { headersTimeout: 500, requestTimeout: 1000 });
   const [head, body] = await Promise.all([
     sendSlowly(port, 'GET /health HTTP/1.1\r\nHost: here\r\n'),
     sendSlowly(
@@ -116,7 +127,7 @@ it('hangs up on visitors who never finish their request', { timeout: 25_000 }, a
     ),
   ]);
   expect(head.answer).toContain('408');
-  expect(head.seconds).toBeLessThan(14);
+  expect(head.seconds).toBeLessThan(4.5);
   expect(body.answer).toContain('408');
-  expect(body.seconds).toBeLessThan(19);
+  expect(body.seconds).toBeLessThan(4.5);
 });

@@ -33,7 +33,7 @@ export function CommandSearchPanel({ items, topics, onClose }: CommandSearchPane
           aria-controls={`${id}-list`}
           aria-autocomplete="list"
           aria-activedescendant={hasResults && active >= 0 ? optionId(active) : undefined}
-          placeholder="Search components"
+          placeholder="Search components, e.g. slider, toast, chart"
           autoComplete="off"
           value={query}
           onChange={(event) => search.changeQuery(event.target.value)}
@@ -67,7 +67,7 @@ export function CommandSearchPanel({ items, topics, onClose }: CommandSearchPane
         {hasResults && (
           <div className={styles.head()}>
             <p className={styles.title()}>
-              {isStart ? (isRecent ? 'Recently viewed' : 'New') : `${results.length} found`}
+              {isStart ? (isRecent ? 'Recently viewed' : 'Newest') : `${results.length} found`}
             </p>
             {isStart && isRecent && (
               <button type="button" onClick={search.clearRecent} className={styles.clear()}>
@@ -80,6 +80,7 @@ export function CommandSearchPanel({ items, topics, onClose }: CommandSearchPane
           id={`${id}-list`}
           optionId={optionId}
           items={results}
+          topics={topics}
           active={active}
           look={isStart ? 'pictures' : 'rows'}
           onPoint={search.setActive}

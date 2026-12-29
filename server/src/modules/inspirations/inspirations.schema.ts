@@ -1,11 +1,11 @@
 import { z } from 'zod';
 import { cursorSchema } from '../../shared/cursor.ts';
 import { slugSchema } from '../../shared/slug.ts';
-import { lineOf, pictureSchema, publicUrl } from './inspirations.input.ts';
+import { lineOf, pictureSchema, publicUrl, videoSchema } from './inspirations.input.ts';
 
 export const PAGE_SIZE = 12;
-/** Base64 is a third longer than the picture. The rest is room for the text. */
-export const REQUEST_BYTES = 540_000;
+/** Base64 is a third longer than the picture and the video. The rest is room for the text. */
+export const REQUEST_BYTES = 10_950_000;
 
 export const slugParams = z.object({ slug: slugSchema });
 export const pageQuery = z.object({ cursor: cursorSchema.optional() });
@@ -14,11 +14,13 @@ const count = z.number().int().nonnegative();
 export const countsSchema = z.object({ slug: z.string(), likes: count, views: count });
 export const designSchema = countsSchema.extend({
   title: z.string(),
-  url: z.string(),
-  idea: z.string(),
+  /** Only older requests have these two. */
+  url: z.string().nullable(),
+  idea: z.string().nullable(),
   /** Who made it, and where to find them. */
   by: z.string(),
   byUrl: z.string().nullable(),
+  hasVideo: z.boolean(),
 });
 
 /** The newest first. `next` is null on the last page. */
@@ -40,21 +42,29 @@ export const viewsBody = z.object({
 
 export const requestBody = z.object({
   title: lineOf(2, 60),
-  url: publicUrl,
-  idea: lineOf(10, 160),
   /** Who gets the credit: a person or a studio. */
   maker: lineOf(1, 60),
   /** A profile or a website of theirs. */
   makerUrl: publicUrl.nullable(),
   picture: pictureSchema,
+  /** With a video, the picture is what people see before it plays. */
+  video: videoSchema.nullable().default(null),
   /** The person says that it is theirs, or that they may show it. */
   mayShow: z.literal(true),
+});
+
+/** What an admin can change on a design that everyone sees. */
+export const changeBody = z.object({
+  title: lineOf(2, 60),
+  maker: lineOf(1, 60),
+  makerUrl: publicUrl.nullable(),
+  url: publicUrl.nullable(),
+  idea: lineOf(10, 160).nullable(),
 });
 
 export const requestSchema = z.object({
   slug: z.string(),
   title: z.string(),
-  url: z.string(),
   status: z.enum(['pending', 'approved', 'declined']),
   reason: z.string().nullable(),
   createdAt: z.iso.datetime(),
@@ -72,6 +82,7 @@ export const reviewBody = z.discriminatedUnion('decision', [
 export type Counts = z.infer<typeof countsSchema>;
 export type Design = z.infer<typeof designSchema>;
 export type DesignsPage = z.infer<typeof designsResponse>;
+export type DesignChange = z.infer<typeof changeBody>;
 export type NewRequest = z.infer<typeof requestBody>;
 export type OwnRequest = z.infer<typeof requestSchema>;
 export type Review = z.infer<typeof reviewBody>;

@@ -7,6 +7,11 @@ const MOST_LIKED = 1000;
 const KEEP_DAYS = 2;
 const CLEAN_AT_ONCE = 1000;
 
+/** Finds it by its key, so it costs a list next to nothing. */
+export const HAS_VIDEO = `exists (
+  select 1 from inspiration_videos where inspiration_id = inspirations.id
+) as "hasVideo"`;
+
 type DesignRow = Design & { id: string; time: string };
 
 export async function listTeam(db: Queryable): Promise<Counts[]> {
@@ -23,7 +28,7 @@ export async function listCommunity(
   { after, limit }: { after: Cursor | undefined; limit: number },
 ): Promise<DesignRow[]> {
   const { rows } = await db.query<DesignRow>(
-    `select id, slug, title, url, idea, maker as by, maker_url as "byUrl", likes,
+    `select id, slug, title, url, idea, maker as by, maker_url as "byUrl", ${HAS_VIDEO}, likes,
        views::float8 as views, (extract(epoch from approved_at) * 1000000)::bigint::text as time
      from inspirations
      where status = 'approved' and source = 'community'
@@ -40,7 +45,7 @@ export async function listCommunity(
 /** One that everyone may see, or null. */
 export async function findDesign(db: Queryable, slug: string): Promise<Design | null> {
   const { rows } = await db.query<Design>(
-    `select slug, title, url, idea, maker as by, maker_url as "byUrl", likes,
+    `select slug, title, url, idea, maker as by, maker_url as "byUrl", ${HAS_VIDEO}, likes,
        views::float8 as views
      from inspirations
      where slug = $1 and status = 'approved' and source = 'community'`,

@@ -9,6 +9,12 @@ interface InspirationsState {
   /** What people asked for, the newest first. */
   designs: readonly CommunityDesign[];
   next: string | null;
+  /** The one that an admin is changing. */
+  editing: CommunityDesign | null;
+  /** What an admin changed since the page was opened. Null stands for deleted. */
+  changed: Readonly<Record<string, CommunityDesign | null>>;
+  setEditing: (design: CommunityDesign | null) => void;
+  showChange: (slug: string, design: CommunityDesign | null) => void;
   setCounts: (list: readonly (Counts & { slug: string })[]) => void;
   setCountsFailed: () => void;
   setLiked: (slugs: readonly string[]) => void;
@@ -27,6 +33,14 @@ export const useInspirationsStore = create<InspirationsState>()((set) => ({
   liked: [],
   designs: [],
   next: null,
+  editing: null,
+  changed: {},
+  setEditing: (editing) => set({ editing }),
+  showChange: (slug, design) =>
+    set(({ designs, changed }) => ({
+      changed: { ...changed, [slug]: design },
+      designs: designs.flatMap((one) => (one.slug === slug ? (design ?? []) : one)),
+    })),
   setCounts: (list) => set(({ counts }) => ({ counts: { ...counts, ...bySlug(list) } })),
   setCountsFailed: () => set({ countsFailed: true }),
   setLiked: (liked) => set({ liked }),

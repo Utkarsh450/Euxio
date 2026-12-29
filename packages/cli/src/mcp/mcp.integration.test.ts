@@ -4,14 +4,12 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { Client } from '@modelcontextprotocol/client';
 import { InMemoryTransport } from '@modelcontextprotocol/server';
-import { afterEach, beforeAll, beforeEach, expect, it } from 'vitest';
-import { buildLibrary } from '../../tests/build-library.ts';
+import { afterEach, beforeEach, expect, it } from 'vitest';
 import { makeServer } from './mcp.server.ts';
 
 let app: string;
 let client: Client;
 
-beforeAll(buildLibrary, 60_000);
 beforeEach(async () => {
   app = await mkdtemp(path.join(tmpdir(), 'mcp-'));
   await mkdir(path.join(app, 'src'));

@@ -25,7 +25,7 @@ const TEAM = 'inspirations:team';
 export const forgetLists = async (cache: Cache) =>
   Promise.all([cache.forget(FIRST), cache.forget(TEAM)]);
 
-const noDesign = () => new AppError(404, 'no_such_design', 'This design is not here');
+export const noDesign = () => new AppError(404, 'no_such_design', 'This design is not here');
 
 export function makeInspirations(database: Database, cache: Cache, secret: string) {
   async function page(after?: Cursor): Promise<DesignsPage> {

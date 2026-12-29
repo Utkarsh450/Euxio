@@ -1,5 +1,5 @@
 import { accountRequest, apiUrl } from '@/modules/account';
-import type { Counts, CommunityDesign, DesignsPage } from './inspirations.types';
+import type { Counts, CommunityDesign, DesignChange, DesignsPage } from './inspirations.types';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
@@ -21,17 +21,18 @@ function readCounts(value: unknown): (Counts & { slug: string })[] {
 
 function readDesign(value: unknown): (CommunityDesign & Counts)[] {
   if (!isRecord(value)) return [];
-  const { title, url, idea, by, byUrl } = value;
-  const isText = [title, url, idea, by].every((text) => typeof text === 'string');
-  // The address becomes a link, so it has to be one that is safe to follow.
-  if (!isText || !String(url).startsWith('https://')) return [];
+  const { title, url, idea, by, byUrl, hasVideo } = value;
+  const isText = [title, by].every((text) => typeof text === 'string');
+  if (!isText) return [];
   return readCounts(value).map((counts) => ({
     ...counts,
     title: String(title),
-    url: String(url),
-    idea: String(idea),
+    // The address becomes a link, so it has to be one that is safe to follow.
+    url: typeof url === 'string' && url.startsWith('https://') ? url : null,
+    idea: typeof idea === 'string' ? idea : null,
     by: String(by),
     byUrl: typeof byUrl === 'string' && byUrl.startsWith('https://') ? byUrl : null,
+    hasVideo: hasVideo === true,
   }));
 }
 
@@ -79,5 +80,26 @@ export async function sendViews(slugs: readonly string[]): Promise<void> {
   });
 }
 
+const pathOf = (slug: string) => `/inspirations/${encodeURIComponent(slug)}`;
+
+/** Only for admins. The server checks it too. */
+export async function changeDesign(
+  slug: string,
+  { title, url, idea, by, byUrl }: DesignChange,
+): Promise<void> {
+  await accountRequest(pathOf(slug), {
+    method: 'PUT',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ title, url, idea, maker: by, makerUrl: byUrl }),
+  });
+}
+
+/** For good. Only for admins, like the one above. */
+export async function deleteDesign(slug: string): Promise<void> {
+  await accountRequest(pathOf(slug), { method: 'DELETE' });
+}
+
 export const pictureUrl = (slug: string) =>
   `${apiUrl}/inspirations/${encodeURIComponent(slug)}/picture`;
+export const videoUrl = (slug: string) =>
+  `${apiUrl}/inspirations/${encodeURIComponent(slug)}/video`;

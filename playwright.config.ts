@@ -1,10 +1,15 @@
 import { defineConfig } from '@playwright/test';
 
+// GitHub's machines have no graphics card, so they draw only a few pictures a second.
+const isOnGitHub = Boolean(process.env['GITHUB_ACTIONS']);
+
 // Uses the installed Google Chrome, so no separate browser download is needed.
 export default defineConfig({
   testDir: './tests/e2e',
   fullyParallel: true,
-  reporter: 'list',
+  reporter: isOnGitHub ? [['list'], ['github']] : 'list',
+  // Tests that measure how smooth something looks run on our own computers.
+  ...(isOnGitHub && { grepInvert: /@graphics/, timeout: 60_000 }),
   use: {
     baseURL: 'http://localhost:4173',
     channel: 'chrome',

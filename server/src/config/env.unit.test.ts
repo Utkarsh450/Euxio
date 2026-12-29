@@ -41,11 +41,19 @@ it('wants to know the proxies in production', () => {
     readEnv({ ...live, TRUSTED_PROXIES: 'loopback, 10.0.0.0/8, fd00::/8, 192.0.2.4' })
       .trustedProxies,
   ).toEqual(['loopback', '10.0.0.0/8', 'fd00::/8', '192.0.2.4']);
+  expect(readEnv({ ...live, TRUSTED_PROXIES: 'hops:2' }).trustedProxies).toBe(2);
 });
 
-it.each(['true', '1', '', 'example.com', '0.0.0.0/0', '::/0', 'none, 10.0.0.1'])(
-  'does not take "%s" for a proxy',
-  (value) => {
-    expect(() => readEnv({ ...live, TRUSTED_PROXIES: value })).toThrow(/TRUSTED_PROXIES/);
-  },
-);
+it.each([
+  'true',
+  '1',
+  '',
+  'example.com',
+  '0.0.0.0/0',
+  '::/0',
+  'none, 10.0.0.1',
+  'hops:0',
+  'hops:9',
+])('does not take "%s" for a proxy', (value) => {
+  expect(() => readEnv({ ...live, TRUSTED_PROXIES: value })).toThrow(/TRUSTED_PROXIES/);
+});

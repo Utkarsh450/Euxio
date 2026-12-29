@@ -29,7 +29,7 @@ Build with `VITE_SITE_URL=https://name.com` and `VITE_API_URL=https://api.name.c
 
 ## Checks on GitHub
 
-`.github/workflows/check.yml` runs everything for each pull request and each change on `main`: types, lint, format, all tests, the server with a real database, Chrome in four parts, and an installation of every component. CodeRabbit reviews each pull request with the rules in `.coderabbit.yaml`.
+`.github/workflows/check.yml` runs everything for each pull request and each change on `main`: types, lint, format, all tests, the server with a real database, Chrome in four parts, and an installation of every component. GitHub's machines have no graphics card, so tests with the tag `@graphics` are left out there. Run them on your own computer before you merge a change to a component: `pnpm test:e2e --grep @graphics`. The steps that jobs share are in `.github/actions`. Before each commit, Lefthook checks format and lint of the changed files.
 
 ## Login server
 
@@ -54,7 +54,7 @@ The website and the server note what goes wrong in the table `error_reports`, wi
 
 ### Backup
 
-`pnpm --dir server backup` saves the database in one checked file and deletes those older than two weeks. It needs the Postgres tools (`pg_dump`), at least as new as the database. The files hold names and email addresses, so keep them private, and on another machine than the database. Run it every night on the live server, for example with cron:
+`pnpm --dir server backup` saves the database in one checked file and deletes those older than two weeks. It needs the Postgres tools (`pg_dump`), of the same main version as the database: older ones can't save it, and newer ones can't always put it back. The files hold names and email addresses, so keep them private, and on another machine than the database. Run it every night on the live server, for example with cron:
 
 ```
 0 3 * * * cd /path/to/project && pnpm --dir server backup /mnt/backups

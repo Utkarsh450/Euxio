@@ -324,7 +324,7 @@ for (const [scheme, width] of [
     await page.getByRole('button', { name: 'Search components' }).click();
     const dialog = page.getByRole('dialog', { name: 'Search components' });
     const options = dialog.getByRole('option');
-    await expect(options).toHaveText(['Dock', 'Marquee']);
+    await expect(options).toHaveText([/^Dock/, /^Marquee/]);
     await expect(options.first().locator('img:visible')).toHaveJSProperty('complete', true);
     await settled(page.locator('dialog[open]'));
     expect((await new AxeBuilder({ page }).include('dialog[open]').analyze()).violations).toEqual(
@@ -358,7 +358,7 @@ for (const [scheme, width] of [
 
     await category.click();
     await dialog.getByRole('button', { name: 'Clear' }).click();
-    await expect(dialog.getByText('New', { exact: true })).toBeVisible();
+    await expect(dialog.getByText('Newest', { exact: true })).toBeVisible();
     // Opened again halfway through closing, it is simply open.
     await page.keyboard.press('Escape');
     await page.keyboard.press('ControlOrMeta+k');

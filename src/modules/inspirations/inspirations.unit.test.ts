@@ -32,23 +32,21 @@ const design = {
   idea: 'The light moves',
   by: 'Ada',
   byUrl: 'https://social.design/@ada',
+  hasVideo: true,
   likes: 2,
   views: 9,
 };
 
 it('leaves out designs that look wrong or lead somewhere unsafe', () => {
-  const broken = [
-    { ...design, url: 'javascript:alert(1)' },
-    { ...design, likes: -1 },
-    { ...design, title: 7 },
-    null,
-  ];
+  const broken = [{ ...design, likes: -1 }, { ...design, title: 7 }, null];
   expect(readPage({ designs: [design, ...broken], next: 'x' })).toEqual({
     designs: [design],
     next: 'x',
   });
-  const [unsafe] = readPage({ designs: [{ ...design, byUrl: 'javascript:alert(1)' }] }).designs;
-  expect(unsafe?.byUrl).toBeNull();
+  const [unsafe] = readPage({
+    designs: [{ ...design, url: 'javascript:alert(1)', byUrl: 'javascript:alert(1)' }],
+  }).designs;
+  expect(unsafe).toMatchObject({ url: null, byUrl: null });
   expect(readPage({ designs: [], next: 3 }).next).toBeNull();
   expect(() => readPage({})).toThrow('no designs');
 });

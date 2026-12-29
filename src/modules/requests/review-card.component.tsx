@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { DesignPicture } from '@/modules/inspirations';
-import { pictureUrl } from './requests.api';
+import { TextField } from '@/shared/ui/text-field';
+import { pictureUrl, videoUrl } from './requests.api';
 import { requestsStyles as styles } from './requests.styles';
 import type { WaitingRequest } from './requests.types';
-import { TextField } from './text-field.component';
 
 interface ReviewCardProps {
   request: WaitingRequest;
@@ -17,7 +17,7 @@ const hostOf = (url: string) => (URL.canParse(url) ? new URL(url).hostname : url
 const focusField = (form: HTMLFormElement | null) => form?.querySelector('textarea')?.focus();
 
 export function ReviewCard({ request, onDecide }: ReviewCardProps) {
-  const { slug, title, url, idea, by, byUrl } = request;
+  const { slug, title, url, idea, by, byUrl, hasVideo } = request;
   /** Null until the admin wants to decline. */
   const [reason, setReason] = useState<string | null>(null);
   const [problem, setProblem] = useState<string>();
@@ -36,22 +36,38 @@ export function ReviewCard({ request, onDecide }: ReviewCardProps) {
   return (
     <li className={styles.review}>
       <span className={styles.frame}>
-        <DesignPicture src={pictureUrl(slug)} title={title} alt={`Sent for ${title}`} />
+        {hasVideo ? (
+          <video
+            controls
+            loop
+            muted
+            playsInline
+            preload="none"
+            aria-label={`Sent for ${title}`}
+            poster={pictureUrl(slug)}
+            src={videoUrl(slug)}
+            className={styles.video}
+          />
+        ) : (
+          <DesignPicture src={pictureUrl(slug)} title={title} alt={`Sent for ${title}`} />
+        )}
       </span>
       <div className={styles.reviewBody}>
         <p className="font-medium wrap-anywhere">{title}</p>
-        <p className={styles.reason}>{idea}</p>
+        {idea && <p className={styles.reason}>{idea}</p>}
         <p className={styles.reviewLinks}>
-          <a
-            href={url}
-            title={url}
-            target="_blank"
-            rel="noreferrer nofollow ugc"
-            className={styles.link}
-          >
-            {hostOf(url)}
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
+          {url && (
+            <a
+              href={url}
+              title={url}
+              target="_blank"
+              rel="noreferrer nofollow ugc"
+              className={styles.link}
+            >
+              {hostOf(url)}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
           {byUrl ? (
             <a
               href={byUrl}

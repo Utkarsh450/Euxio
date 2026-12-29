@@ -10,6 +10,7 @@ import {
 import { CommandSearch } from '@/modules/command-search';
 import { useWaitingCount } from '@/modules/requests';
 import { kindPath, newestRound, showcaseItems, topics } from '@/modules/showcase';
+import { takesDesigns } from '@/shared/config/design-uploads';
 import { NavMenu } from '@/shared/ui/nav-menu';
 import { PreviewPicture } from '@/shared/ui/preview-picture';
 import { SiteHeader } from '@/shared/ui/site-header';
@@ -92,7 +93,7 @@ const searchItems = showcaseItems.map(({ slug, name, description, keywords, topi
 export function AppHeader() {
   const waiting = useWaitingCount();
   const items =
-    waiting === null
+    waiting === null || !takesDesigns
       ? library
       : [...library, waiting > 0 ? { ...approvals, badge: `${waiting} new` } : approvals];
   return (

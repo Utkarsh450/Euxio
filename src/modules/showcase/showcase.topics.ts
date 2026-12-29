@@ -27,6 +27,31 @@ const info: Readonly<Record<string, TopicInfo>> = {
   'decoding-text': { topic: 'text', keywords: 'scramble encrypted matrix headline', round: 5 },
   'word-flip': { topic: 'text', keywords: 'rotating words typewriter headline', round: 5 },
 
+  'standing-cards': {
+    topic: 'kinetic',
+    keywords: '3d gallery domino pictures photos topple fall row vertical drag orbit',
+    round: 22,
+  },
+  'card-fan': {
+    topic: 'kinetic',
+    keywords: '3d gallery pictures photos hand swipe drag carousel flick',
+    round: 22,
+  },
+  'card-toss': {
+    topic: 'kinetic',
+    keywords: '3d gallery pictures pile stack flip throw fly drag',
+    round: 22,
+  },
+  'ribbed-glass': {
+    topic: 'media',
+    keywords: 'fluted reeded refraction photo image reveal compare shader webgl',
+    round: 22,
+  },
+  'glass-keys': {
+    topic: 'kinetic',
+    keywords: 'keyboard keycap refraction 3d button press shader webgl links hero',
+    round: 22,
+  },
   jellyfish: {
     topic: 'backgrounds',
     keywords: 'sea ocean water glow swim deep animal canvas hero',

@@ -85,8 +85,8 @@ describe('CommandSearch', () => {
   it('starts with the newest, and chooses nothing for you', async () => {
     renderSearch();
     await open();
-    expect(screen.getByText('New')).toBeVisible();
-    expect(names()).toEqual(['Toast']);
+    expect(screen.getByText('Newest')).toBeVisible();
+    expect(names()).toEqual(['Toast Feedback']);
     await userEvent.keyboard('{Enter}');
     expect(screen.getByRole('dialog')).toBeVisible();
     await userEvent.keyboard('{ArrowRight}{Enter}');
@@ -99,9 +99,9 @@ describe('CommandSearch', () => {
     renderSearch();
     await open();
     expect(screen.getByText('Recently viewed')).toBeVisible();
-    expect(names()).toEqual(['File upload', 'Toast']);
+    expect(names()).toEqual(['File upload Forms', 'Toast Feedback']);
     await userEvent.click(screen.getByRole('button', { name: 'Clear' }));
-    expect(screen.getByText('New')).toBeVisible();
+    expect(screen.getByText('Newest')).toBeVisible();
     expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
   });
 
@@ -119,7 +119,7 @@ describe('CommandSearch', () => {
       'aria-pressed',
       'false',
     );
-    expect(names()).toEqual(['Toast']);
+    expect(names()).toEqual(['Toast Feedback']);
   });
 
   it('explains when nothing matches, and Enter does nothing', async () => {
@@ -137,7 +137,7 @@ describe('CommandSearch', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Close' }));
     await open();
     expect(screen.getByRole('combobox')).toHaveValue('');
-    expect(names()).toEqual(['Toast']);
+    expect(names()).toEqual(['Toast Feedback']);
   });
 
   it('has no automatic accessibility violations while open', async () => {

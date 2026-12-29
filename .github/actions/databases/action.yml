@@ -1,0 +1,10 @@
+name: Databases
+description: Starts Postgres and Redis, and waits until both answer.
+runs:
+  using: composite
+  steps:
+    - run: docker compose --file "$GITHUB_ACTION_PATH/compose.yml" up --detach --wait
+      shell: bash
+    # The tests connect without a name, like on a computer of ours.
+    - run: echo "PGUSER=postgres" >> "$GITHUB_ENV"
+      shell: bash

@@ -30,26 +30,28 @@ test('like button opens for the first like and closes again, without a jump', as
   expect((await boxOf(like)).width).toBeGreaterThan(before + 10);
 });
 
-test('star rating pours the color to the pointer and keeps where the drag ends', async ({
-  page,
-}) => {
-  await openPage(page, 'star-rating');
-  const bar = await boxOf(page.locator('[data-stars]'));
-  const y = bar.y + bar.height / 2;
-  const at = (part: number) => bar.x + bar.width * part;
-  const samples = await record(page.locator('[data-fill]'), 'clipRight', async () => {
-    await page.mouse.move(at(0.1), y);
-    await page.mouse.down();
-    await page.mouse.move(at(0.95), y, { steps: 12 });
-    await page.mouse.move(at(0.7), y, { steps: 6 });
-    await page.mouse.up();
-    await page.mouse.move(0, 0);
-  });
-  // Percent of the bar. One star is 20.
-  expect(biggestStep(samples)).toBeLessThan(20);
-  expect(samples.at(-1)?.[1]).toBeCloseTo(20, 0);
-  await expect(page.getByRole('radio', { name: /^4 stars/ })).toBeChecked();
-});
+test(
+  'star rating pours the color to the pointer and keeps where the drag ends',
+  { tag: '@graphics' },
+  async ({ page }) => {
+    await openPage(page, 'star-rating');
+    const bar = await boxOf(page.locator('[data-stars]'));
+    const y = bar.y + bar.height / 2;
+    const at = (part: number) => bar.x + bar.width * part;
+    const samples = await record(page.locator('[data-fill]'), 'clipRight', async () => {
+      await page.mouse.move(at(0.1), y);
+      await page.mouse.down();
+      await page.mouse.move(at(0.95), y, { steps: 12 });
+      await page.mouse.move(at(0.7), y, { steps: 6 });
+      await page.mouse.up();
+      await page.mouse.move(0, 0);
+    });
+    // Percent of the bar. One star is 20.
+    expect(biggestStep(samples)).toBeLessThan(20);
+    expect(samples.at(-1)?.[1]).toBeCloseTo(20, 0);
+    await expect(page.getByRole('radio', { name: /^4 stars/ })).toBeChecked();
+  },
+);
 
 test('music card slides the record out and turns it with the hand', async ({ page }) => {
   await openPage(page, 'music-card');

@@ -37,6 +37,11 @@ import { AgentToolCall } from '@/components/agent-tool-call';
 import { AgentTask } from '@/components/agent-task';
 import { Jellyfish } from '@/components/jellyfish';
 import { DominoRing } from '@/components/domino-ring';
+import { CardFan } from '@/components/card-fan';
+import { CardToss } from '@/components/card-toss';
+import { GlassKeys } from '@/components/glass-keys';
+import { RibbedGlass } from '@/components/ribbed-glass';
+import { StandingCards } from '@/components/standing-cards';
 import { HorizonGlow } from '@/components/horizon-glow';
 import { InkDrift } from '@/components/ink-drift';
 import { LightCurtain } from '@/components/light-curtain';
@@ -225,6 +230,11 @@ export function App() {
       />
       <Jellyfish className="h-40" count={3} />
       <DominoRing className="h-40">Hello</DominoRing>
+      <StandingCards label="Row" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
+      <CardFan label="Fan" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
+      <CardToss label="Piles" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
+      <RibbedGlass src="/a.webp" alt="A" className="h-40" />
+      <GlassKeys keys={[{ letter: 'A', name: 'About' }]} bar={{ name: 'Space' }} />
       <HorizonGlow className="h-40">Hello</HorizonGlow>
       <InkDrift className="h-40">Hello</InkDrift>
       <LightCurtain className="h-40" height={1.2} />

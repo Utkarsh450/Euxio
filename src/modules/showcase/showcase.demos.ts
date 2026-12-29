@@ -7,6 +7,22 @@ const loaders: Record<string, LoadDemo> = {
   jellyfish: async () => ({
     default: (await import('@/registry/components/jellyfish/jellyfish.demo')).JellyfishDemo,
   }),
+  'standing-cards': async () => ({
+    default: (await import('@/registry/components/standing-cards/standing-cards.demo'))
+      .StandingCardsDemo,
+  }),
+  'card-fan': async () => ({
+    default: (await import('@/registry/components/card-fan/card-fan.demo')).CardFanDemo,
+  }),
+  'card-toss': async () => ({
+    default: (await import('@/registry/components/card-toss/card-toss.demo')).CardTossDemo,
+  }),
+  'ribbed-glass': async () => ({
+    default: (await import('@/registry/components/ribbed-glass/ribbed-glass.demo')).RibbedGlassDemo,
+  }),
+  'glass-keys': async () => ({
+    default: (await import('@/registry/components/glass-keys/glass-keys.demo')).GlassKeysDemo,
+  }),
   'domino-ring': async () => ({
     default: (await import('@/registry/components/domino-ring/domino-ring.demo')).DominoRingDemo,
   }),

@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { siteConfig } from '@/shared/config/site.config';
-import { SiteMark } from '../site-mark';
+import { SiteName } from '../site-name';
 import { siteHeaderStyles as styles } from './site-header.styles';
 
 interface HeaderLink {
@@ -25,8 +24,7 @@ export function SiteHeader({ menu, links, status, search, controls }: SiteHeader
       <div className={styles.inner}>
         <div className={styles.start}>
           <Link to="/" className={styles.brand}>
-            <SiteMark className={styles.mark} />
-            <span className={styles.brandName}>{siteConfig.name}</span>
+            <SiteName className={styles.name} />
           </Link>
           <nav aria-label="Main" className={styles.nav}>
             {menu}

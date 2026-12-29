@@ -2,8 +2,7 @@ import { existsSync } from 'node:fs';
 import { appendFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { buildLibrary } from '../tests/build-library.ts';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { run } from './run.ts';
 
 let app = '';
@@ -20,7 +19,6 @@ const uses = (...packages: string[]) =>
     JSON.stringify({ dependencies: Object.fromEntries(packages.map((name) => [name, '*'])) }),
   );
 
-beforeAll(buildLibrary, 60_000);
 beforeEach(async () => {
   said = [];
   app = await mkdtemp(path.join(tmpdir(), 'cli-'));

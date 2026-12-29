@@ -18,13 +18,13 @@ const page = (inside) => `<style>
 * { box-sizing: border-box; margin: 0 }
 body { width: 1200px; height: 630px; overflow: hidden; background: #0a0a0a; color: #f5f5f7; font-family: Inter; display: flex; align-items: center; gap: 56px; padding: 0 56px 0 72px }
 .words { flex: 1; min-width: 0 }
-.mark { width: 44px; display: block; margin-bottom: 36px }
+.name { margin-bottom: 40px; font-size: 40px; line-height: 1; letter-spacing: -.045em; font-weight: 600 }
 h1 { font-size: 60px; line-height: 1.04; letter-spacing: -.032em; font-weight: 600; text-wrap: balance }
 p { margin-top: 22px; font-size: 27px; line-height: 1.36; letter-spacing: -.012em; color: #a1a1a6; text-wrap: pretty }
 img { display: block; border-radius: 28px; border: 1px solid #333336 }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 620px }
 .grid img { width: 100%; border-radius: 20px }
-</style><body><div class="words"><svg class="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#f5f5f7"/><path d="M9.5 16.5l4.5 4.5 8.5-9.5" fill="none" stroke="#0a0a0a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>${inside}`;
+</style><body><div class="words"><div class="name">Euxio</div>${inside}`;
 
 const files = await Promise.all(
   (await readdir('public/r')).map(async (name) =>
