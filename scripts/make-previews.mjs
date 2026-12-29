@@ -10,6 +10,9 @@ const backgrounds = new Set([
   'standing-cards',
   'card-fan',
   'bent-wall',
+  'voice-threads',
+  'living-globe',
+  'rope-flow',
   'card-toss',
   'ribbed-glass',
   'glass-keys',
@@ -95,6 +98,7 @@ const notOnHome = [
   'agent-fleet',
   'security-check',
   'pause-plan',
+  'sun-slider',
 ];
 
 /** Widgets are photographed on their own page, where they stand large and alone. */
@@ -114,7 +118,7 @@ async function widgets(colorScheme, art) {
     if (only.length > 0 && !only.includes(slug)) continue;
     await page.goto(`${address}/components/${slug}`);
     const stage = page.getByRole('region', { name: /, live$/ });
-    await stage.locator('article, section, form').first().waitFor();
+    await stage.locator('article, section, form, input').first().waitFor();
     await page.addStyleTag({
       content: `header, [aria-labelledby="cookie-title"], [data-backdrop]::before { visibility: hidden !important }`,
     });
@@ -151,6 +155,9 @@ const moving = {
   'standing-cards': [0.42, 0.45],
   'card-fan': [0.5, 0.5],
   'bent-wall': [0.5, 0.5],
+  'voice-threads': [0.1, 0.1],
+  'living-globe': [0.05, 0.05],
+  'rope-flow': [0.5, 0.95],
   'card-toss': [0.3, 0.6, 'tap'],
   'ribbed-glass': [0.45, 0.5],
   'glass-keys': [0.34, 0.3],

@@ -32,6 +32,27 @@ const info: Readonly<Record<string, TopicInfo>> = {
     keywords: '3d gallery domino pictures photos topple fall row vertical drag orbit',
     round: 22,
   },
+  'voice-threads': {
+    topic: 'kinetic',
+    keywords: 'ai agent assistant orb microphone speech audio wave listening',
+    round: 24,
+  },
+  'sun-slider': {
+    topic: 'input',
+    keywords: 'time picker range day night daylight dial schedule',
+    round: 24,
+  },
+  'living-globe': {
+    topic: 'data',
+    keywords: 'world map earth 3d dots cities locations day night',
+    round: 24,
+  },
+  'rope-flow': {
+    topic: 'work',
+    keywords: 'ai agent workflow canvas nodes graph automation pipeline steps',
+    round: 24,
+    workspace: true,
+  },
   'bent-wall': {
     topic: 'kinetic',
     keywords: '3d gallery grid curved lens drag pan canvas infinite tiles zoom',

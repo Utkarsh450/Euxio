@@ -35,6 +35,10 @@ import { AgentToolCall } from '@/components/agent-tool-call';
 import { AgentTask } from '@/components/agent-task';
 import { Jellyfish } from '@/components/jellyfish';
 import { DominoRing } from '@/components/domino-ring';
+import { VoiceThreads } from '@/components/voice-threads';
+import { SunSlider } from '@/components/sun-slider';
+import { LivingGlobe } from '@/components/living-globe';
+import { RopeFlow } from '@/components/rope-flow';
 import { BentWall } from '@/components/bent-wall';
 import { SecurityCheck } from '@/components/security-check';
 import { PausePlan } from '@/components/pause-plan';
@@ -230,6 +234,17 @@ export function App() {
       <Jellyfish className="h-40" count={3} />
       <DominoRing className="h-40">Hello</DominoRing>
       <StandingCards label="Row" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
+      <VoiceThreads state="listening" level={() => 0.5} />
+      <SunSlider label="Alarm" value={time} onValueChange={setTime} />
+      <LivingGlobe
+        label="Orders"
+        places={[{ id: 'rio', label: 'Rio', latitude: -23, longitude: -43 }]}
+      />
+      <RopeFlow
+        label="Flow"
+        steps={[{ id: 'a', label: 'Read', state: 'running', x: 50, y: 50 }]}
+        links={[]}
+      />
       <BentWall label="Wall" tiles={[{ id: 'a', label: 'A', content: 'Hello' }]} />
       <SecurityCheck
         account="Acme"

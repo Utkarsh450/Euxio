@@ -65,6 +65,10 @@ import { questionCardsMeta } from '@/registry/components/question-cards/question
 import { weatherCardMeta } from '@/registry/components/weather-card/weather-card.meta';
 import { jellyfishMeta } from '@/registry/components/jellyfish/jellyfish.meta';
 import { dominoRingMeta } from '@/registry/components/domino-ring/domino-ring.meta';
+import { voiceThreadsMeta } from '@/registry/components/voice-threads/voice-threads.meta';
+import { sunSliderMeta } from '@/registry/components/sun-slider/sun-slider.meta';
+import { livingGlobeMeta } from '@/registry/components/living-globe/living-globe.meta';
+import { ropeFlowMeta } from '@/registry/components/rope-flow/rope-flow.meta';
 import { bentWallMeta } from '@/registry/components/bent-wall/bent-wall.meta';
 import { securityCheckMeta } from '@/registry/components/security-check/security-check.meta';
 import { pausePlanMeta } from '@/registry/components/pause-plan/pause-plan.meta';
@@ -125,6 +129,10 @@ const listed = [
   { ...zipperRevealMeta, group: 'components', height: 328 },
   { ...fireworksMeta, group: 'components', height: 328 },
   { ...silkRibbonsMeta, group: 'components', height: 328 },
+  { ...voiceThreadsMeta, group: 'components', height: 328 },
+  { ...sunSliderMeta, group: 'components', height: 328 },
+  { ...livingGlobeMeta, group: 'components', height: 408 },
+  { ...ropeFlowMeta, group: 'components', height: 408 },
   { ...bentWallMeta, group: 'components', height: 328 },
   { ...magnetFieldMeta, group: 'components', height: 328 },
   { ...kaleidoscopeMeta, group: 'components', height: 328 },

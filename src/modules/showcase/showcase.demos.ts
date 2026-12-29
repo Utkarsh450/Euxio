@@ -11,6 +11,19 @@ const loaders: Record<string, LoadDemo> = {
     default: (await import('@/registry/components/standing-cards/standing-cards.demo'))
       .StandingCardsDemo,
   }),
+  'voice-threads': async () => ({
+    default: (await import('@/registry/components/voice-threads/voice-threads.demo'))
+      .VoiceThreadsDemo,
+  }),
+  'sun-slider': async () => ({
+    default: (await import('@/registry/components/sun-slider/sun-slider.demo')).SunSliderDemo,
+  }),
+  'living-globe': async () => ({
+    default: (await import('@/registry/components/living-globe/living-globe.demo')).LivingGlobeDemo,
+  }),
+  'rope-flow': async () => ({
+    default: (await import('@/registry/components/rope-flow/rope-flow.demo')).RopeFlowDemo,
+  }),
   'bent-wall': async () => ({
     default: (await import('@/registry/components/bent-wall/bent-wall.demo')).BentWallDemo,
   }),

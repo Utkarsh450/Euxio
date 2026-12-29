@@ -58,14 +58,23 @@ test('the plan card changes its height without a jump', async ({ page }) => {
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {
-  test(`the new cards are readable in ${colorScheme} mode and fit a phone`, async ({ page }) => {
+  test(`they are all readable in ${colorScheme} mode and fit a phone`, async ({ page }) => {
+    test.slow();
     await showTheme(page, colorScheme);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 375, height: 812 });
     await open(page, 'bent-wall');
-    for (const slug of ['bent-wall', 'security-check', 'pause-plan']) {
+    for (const slug of [
+      'bent-wall',
+      'security-check',
+      'pause-plan',
+      'voice-threads',
+      'sun-slider',
+      'living-globe',
+      'rope-flow',
+    ]) {
       await page.goto(`/components/${slug}/`);
-      const start = live(page).getByRole('button', { name: /^(Sign out|Pause)/ });
+      const start = live(page).getByRole('button', { name: /^(Sign out|Pause membership)/ });
       if ((await start.count()) > 0) await start.first().click();
       await page.waitForTimeout(400);
       const { violations } = await new AxeBuilder({ page }).include('main').analyze();
@@ -75,3 +84,61 @@ for (const colorScheme of ['light', 'dark'] as const) {
     }
   });
 }
+
+test('the sun follows the finger, and the arrow keys', async ({ page }) => {
+  await open(page, 'sun-slider');
+  const slider = live(page).getByRole('slider');
+  const box = await boxOf(slider);
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  const noon = await slider.inputValue();
+  expect(Math.abs(Number(noon) - 720)).toBeLessThan(40);
+  await page.keyboard.press('ArrowRight');
+  await expect(slider).toHaveValue(String(Number(noon) + 5));
+});
+
+test('the earth turns with the hand, and shows a city that was chosen', async ({ page }) => {
+  await open(page, 'living-globe');
+  await page.getByRole('slider', { name: 'Speed' }).fill('0');
+  const globe = live(page).getByRole('region', { name: 'Orders in the last hour' });
+  const city = (name: string) => live(page).locator('[data-place]').filter({ hasText: name });
+  await live(page).getByRole('button', { name: /Tokyo/ }).focus();
+  await page.keyboard.press('Enter');
+  await expect(city('Tokyo')).toHaveCSS('opacity', '1');
+  const box = await boxOf(globe);
+  const middle = box.x + box.width / 2;
+  await expect
+    .poll(async () => Math.abs(((await city('Tokyo').boundingBox())?.x ?? 0) - middle))
+    .toBeLessThan(6);
+  // New York is on the other side.
+  await expect(city('New York')).toHaveCSS('opacity', '0');
+  await page.mouse.move(middle - 60, box.y + box.height * 0.8);
+  await page.mouse.down();
+  await page.mouse.move(middle + 20, box.y + box.height * 0.8, { steps: 8 });
+  await page.mouse.up();
+  expect((await boxOf(city('Tokyo'))).x).toBeGreaterThan(middle + 30);
+});
+
+test('a card of the rope flow moves with the hand and the keys, and its rope comes along', async ({
+  page,
+}) => {
+  await open(page, 'rope-flow');
+  await live(page).getByRole('button', { name: 'Pause Rope flow demo' }).click();
+  const card = live(page).getByRole('button', { name: /Find topics/ });
+  const box = await boxOf(card);
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 50, y + 30, { steps: 8 });
+  await expect.poll(async () => (await boxOf(card)).x).toBeCloseTo(box.x + 50, -0.5);
+  await page.mouse.up();
+  const before = await boxOf(card);
+  await card.press('ArrowUp');
+  await expect.poll(async () => (await boxOf(card)).y).toBeLessThan(before.y - 5);
+});
+
+test('the threads go from one state to the next', async ({ page }) => {
+  await open(page, 'voice-threads');
+  await expect(live(page).getByRole('status')).toHaveText('Listening');
+  await live(page).getByRole('button', { name: 'Next state' }).press('Enter');
+  await expect(live(page).getByRole('status')).toHaveText('Thinking');
+});
