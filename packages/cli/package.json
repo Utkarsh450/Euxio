@@ -1,5 +1,5 @@
 {
-  "name": "euxio",
+  "name": "euxio-ui",
   "version": "0.1.0",
   "description": "React components for apps with AI agents, and for everything else. One command copies the source into your project, so the code is yours.",
   "keywords": [
@@ -23,7 +23,7 @@
     "directory": "packages/cli"
   },
   "bin": {
-    "euxio": "dist/cli.js"
+    "euxio-ui": "dist/cli.js"
   },
   "files": [
     "dist",

@@ -35,7 +35,7 @@ test('AI tools can read the list and each component', async ({ request }) => {
   const link = /\[Agent plan\]\(([^)]+)\)/.exec(list)?.[1] ?? '';
   const guide = await (await request.get(link.replace(site, ''))).text();
   expect(guide).toContain('# Agent plan');
-  expect(guide).toContain('npx euxio add agent-plan');
+  expect(guide).toContain('npx euxio-ui add agent-plan');
 });
 
 test('a problem on the website reaches the admin, who marks it as fixed', async ({

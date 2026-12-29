@@ -8,7 +8,7 @@ test('the installation steps follow the framework and package manager, and remem
   await page.getByRole('radio', { name: 'Vue' }).check({ force: true });
   await page.getByRole('radio', { name: 'pnpm' }).first().check({ force: true });
   await expect(steps).toContainText('pnpm create vite@latest my-app --template vue-ts');
-  await expect(steps).toContainText('pnpm dlx euxio add');
+  await expect(steps).toContainText('pnpm dlx euxio-ui add');
   await expect(page.getByRole('region', { name: 'Example' })).toContainText('/vue');
 
   await page.reload();

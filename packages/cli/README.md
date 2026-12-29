@@ -1,10 +1,10 @@
 # Our components, in your project
 
 ```bash
-npx euxio add dock
-pnpm dlx euxio add dock
-yarn dlx euxio add dock
-bunx --bun euxio add dock
+npx euxio-ui add dock
+pnpm dlx euxio-ui add dock
+yarn dlx euxio-ui add dock
+bunx --bun euxio-ui add dock
 ```
 
 One of these is enough: use the package manager of your project.
@@ -41,10 +41,10 @@ Outside React, the packages `react` and `react-dom` come along and run only insi
 
 ## For your coding agent
 
-`npx euxio mcp` is an MCP server. Your agent can search the components, read how each one works, and add them to your project. For Claude Code:
+`npx euxio-ui mcp` is an MCP server. Your agent can search the components, read how each one works, and add them to your project. For Claude Code:
 
 ```bash
-claude mcp add euxio -- npx -y euxio mcp
+claude mcp add euxio -- npx -y euxio-ui mcp
 ```
 
 In Cursor, put this in `.cursor/mcp.json`. In VS Code, put it in `.mcp.json`:
@@ -54,7 +54,7 @@ In Cursor, put this in `.cursor/mcp.json`. In VS Code, put it in `.mcp.json`:
   "mcpServers": {
     "euxio": {
       "command": "npx",
-      "args": ["-y", "euxio", "mcp"]
+      "args": ["-y", "euxio-ui", "mcp"]
     }
   }
 }
@@ -63,7 +63,7 @@ In Cursor, put this in `.cursor/mcp.json`. In VS Code, put it in `.mcp.json`:
 For Codex:
 
 ```bash
-codex mcp add euxio -- npx -y euxio mcp
+codex mcp add euxio -- npx -y euxio-ui mcp
 ```
 
 ## Updates
