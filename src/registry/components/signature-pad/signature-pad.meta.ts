@@ -1,0 +1,8 @@
+import type { ComponentMeta } from '@/registry/demo-kit';
+
+export const signaturePadMeta: ComponentMeta = {
+  slug: 'signature-pad',
+  name: 'Signature pad',
+  description: 'Ink thins as you speed up, and Clear takes it back. Or type your name',
+  version: '0.1.0',
+};

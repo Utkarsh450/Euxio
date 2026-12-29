@@ -1,0 +1,33 @@
+import { Component, computed, signal } from '@angular/core';
+import { AgentComposer } from '../components/agent-composer';
+import { ShowComponent } from '../components/interaction-core/angular';
+import { KoiPond } from '../components/koi-pond';
+
+@Component({
+  selector: 'app-root',
+  imports: [ShowComponent],
+  template: `
+    @if (shown()) {
+      <div [component]="KoiPond" [props]="pond">
+        <button type="button" (click)="clicks.set(clicks() + 1)">Clicked {{ clicks() }}</button>
+      </div>
+    }
+    <div [component]="AgentComposer" [props]="edit()"></div>
+    <output>{{ name() }}</output>
+    <button type="button" (click)="shown.set(false)">Hide</button>
+  `,
+})
+export class App {
+  readonly KoiPond = KoiPond;
+  readonly AgentComposer = AgentComposer;
+  readonly name = signal('Ada');
+  readonly clicks = signal(0);
+  readonly shown = signal(true);
+  readonly pond = { class: 'h-60', fish: 3 };
+  readonly edit = computed(() => ({
+    label: 'Name',
+    value: this.name(),
+    onSend: () => {},
+    onValueChange: (next: string) => this.name.set(next),
+  }));
+}

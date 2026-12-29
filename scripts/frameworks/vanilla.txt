@@ -1,0 +1,38 @@
+import './style.css';
+import { AgentComposer } from './components/agent-composer';
+import { mount } from './components/interaction-core/mount';
+import { KoiPond } from './components/koi-pond';
+
+const find = <Kind extends Element>(selector: string) => {
+  const found = document.querySelector<Kind>(selector);
+  if (!found) throw new Error(`No ${selector}`);
+  return found;
+};
+find('#app').innerHTML = `<div id="pond"><button type="button" id="count">Clicked 0</button></div>
+<div id="edit"></div><output>Ada</output><button type="button" id="hide">Hide</button>`;
+
+let clicks = 0;
+find('#count').addEventListener('click', () => {
+  clicks += 1;
+  find('#count').textContent = `Clicked ${clicks}`;
+});
+const pond = mount(KoiPond, find('#pond'), { class: 'h-60', fish: 3 });
+const edit = mount(AgentComposer, find('#edit'), {
+  label: 'Name',
+  value: 'Ada',
+  onSend() {},
+  onValueChange(value) {
+    find('output').textContent = value;
+    edit.update({ value });
+  },
+});
+find('#hide').addEventListener('click', () => {
+  pond.unmount();
+  find('#pond').remove();
+});
+
+// The check opens this address to see the whole example at once.
+if (window.location.hash === '#all') {
+  const place = document.body.appendChild(document.createElement('div'));
+  void import('./all').then(({ default: All }) => mount(All, place, {}));
+}

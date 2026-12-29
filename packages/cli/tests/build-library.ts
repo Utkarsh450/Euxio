@@ -1,0 +1,12 @@
+import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/** The components inside the package are generated, so a fresh checkout has none yet. */
+export function buildLibrary(): void {
+  const root = fileURLToPath(new URL('../../../', import.meta.url));
+  if (existsSync(path.join(root, 'packages/cli/library/page/index.json'))) return;
+  execFileSync('node', ['scripts/build-registry.ts'], { cwd: root });
+  execFileSync('node', ['scripts/build-frameworks.ts'], { cwd: root });
+}

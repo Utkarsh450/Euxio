@@ -1,0 +1,79 @@
+# Working on this library
+
+| Command                                    | What it does                                                                                                   |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                                 | Start the site                                                                                                 |
+| `pnpm check`                               | Types, lint, format, unit and integration tests                                                                |
+| `pnpm test:unit` / `pnpm test:integration` | One test suite                                                                                                 |
+| `pnpm test:e2e`                            | Build, then test in Google Chrome                                                                              |
+| `pnpm build`                               | Write the static site to `build/client`, with a Brotli file beside each text file                              |
+| `pnpm build:registry`                      | Write the install files to `public/r` (also runs with `dev` and `build`)                                       |
+| `pnpm test:registry`                       | Install every component into a fresh app and build it                                                          |
+| `pnpm test:frameworks`                     | The same in Vue, Svelte, Angular, vanilla, Next.js, a Laravel layout and a plain page; `--only next` tries one |
+| `pnpm server`                              | Start the login server on port 4100                                                                            |
+| `pnpm previews` / `pnpm share-pictures`    | Make the pictures of the components, and those for shared links                                                |
+| `pnpm demo`                                | Make `docs/demo.gif`                                                                                           |
+| `pnpm test:server`                         | Test the server with a local Postgres database of its own                                                      |
+
+See [the architecture decision](decisions/0001-architecture.md) for the folder rules.
+
+## Brotli on your host
+
+The build writes `file.br` beside every page, script and style. Vercel, Netlify and Cloudflare pack files by themselves. For your own nginx, turn on `brotli_static`.
+
+## Before you publish
+
+Build with `VITE_SITE_URL=https://name.com` and `VITE_API_URL=https://api.name.com`. The first one adds `sitemap.xml`, the true address of each page and the pictures for shared links. Then add the site to Google Search Console and send it `sitemap.xml`.
+
+`llms.txt` and `components/<name>.md` are written for AI tools with every build.
+
+## Checks on GitHub
+
+`.github/workflows/check.yml` runs everything for each pull request and each change on `main`: types, lint, format, all tests, the server with a real database, Chrome in four parts, and an installation of every component. CodeRabbit reviews each pull request with the rules in `.coderabbit.yaml`.
+
+## Login server
+
+`server/` is a Fastify server with one folder per feature: `health`, `users`, `sessions`, `auth`, `saved`, `inspirations` and `errors`.
+
+1. `createdb component_library`
+2. Copy `server/.env.example` to `server/.env` and fill it in.
+3. In Google Cloud Console, add `http://localhost:4100/auth/google/callback` to the authorized redirect URIs.
+4. `pnpm --dir server migrate`, then `pnpm server`.
+
+### Requests, likes and views
+
+People send their design on `/request`. An admin sees what is waiting on the same page and approves or declines it. To make someone an admin, let them log in once, then run `pnpm --dir server make-admin name@example.com`. It counts within a minute.
+
+A like needs a login and counts once per person. A view counts once a day per person. The numbers live beside each design, so no list ever counts rows. Our own picks are in both `inspirations.content.ts` and a migration, with the same slugs. A new pick needs both.
+
+The strip above the header is `src/modules/sale/sale.content.ts`. Add `from` and `until` when the days are certain, or set it to `null` to remove it.
+
+### Problems
+
+The website and the server note what goes wrong in the table `error_reports`, without who it was. The same problem is one row with a count. An admin reads them on `/errors`. Set `ERROR_WEBHOOK_URL` to a Slack or Discord webhook to hear about new ones at once, ten an hour at most.
+
+### Backup
+
+`pnpm --dir server backup` saves the database in one checked file and deletes those older than two weeks. It needs the Postgres tools (`pg_dump`), at least as new as the database. The files hold names and email addresses, so keep them private, and on another machine than the database. Run it every night on the live server, for example with cron:
+
+```
+0 3 * * * cd /path/to/project && pnpm --dir server backup /mnt/backups
+```
+
+To go back to one, stop the server and run `pnpm --dir server restore <file> --replace <name of the database>`. Try this once before you need it.
+
+### Settings
+
+`REDIS_URL` is optional. With it, the person behind a login and their saved list are kept in Redis for a minute, and changes clear them at once. Without Redis, or when it stops, every answer comes from Postgres. Changes made by hand in the database can take a minute to show.
+
+Each visitor may ask 200 times a minute, and 20 times for the login. Redis counts for all servers together. Without it, each server counts by itself. On a host, set `TRUSTED_PROXIES` to the addresses of its proxy: visitors are told apart by the address it passes on. Wrong ones make all visitors share one limit, and in production the server does not start without this setting.
+
+`/health` says that it runs, `/health/ready` that the database answers too. The website finds the server through `VITE_API_URL` at build time. In development it uses `http://localhost:4100`. The website and the server must be on the same site (for example `example.com` and `api.example.com`), because the login cookie does not travel further.
+
+## The installer
+
+The command is our own package in `packages/cli`. Every component travels inside it, so installing needs no website. `pnpm build:cli` builds it, and `pnpm test:registry` adds every component to a new app.
+
+Before publishing: choose the name in `packages/cli/package.json` (`name` and `bin`) and in `src/shared/config/site.config.ts`, then remove `private` from the package.
+
+`src/shared/vendor/react-bits` is for our website only. Its license does not allow offering it as an installable component.

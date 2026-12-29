@@ -1,0 +1,16 @@
+export const salesBarsStyles = {
+  head: 'flex items-center gap-3',
+  icon: 'flex size-10 shrink-0 items-center justify-center rounded-[11px] bg-(--widget-tint-fill,#e08a00) text-white',
+  words: 'min-w-0 flex-1',
+  quiet: 'text-[11px] tracking-[0.06em] uppercase opacity-60',
+  total: 'mt-0.5 text-[17px] font-medium tracking-[-0.01em]',
+  goal: 'text-right text-[17px] font-medium tracking-[-0.01em]',
+  bars: 'm-0 mt-4 flex list-none justify-between p-0',
+  hour: 'group flex flex-1 flex-col items-center gap-2 text-[11px] tabular-nums',
+  track: 'relative h-24 w-2 overflow-hidden rounded-full bg-current/12',
+  bar: 'absolute inset-0 origin-bottom rounded-full bg-current/30 transition-colors duration-200',
+  strong: 'bg-(--widget-tint-fill,var(--fill-yellow))',
+  pointed: 'bg-current',
+  name: 'opacity-60',
+  root: 'px-5 pt-5 pb-4',
+} as const;

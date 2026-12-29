@@ -1,0 +1,18 @@
+<script setup lang="ts">
+import { ref } from 'vue';
+import { KoiPond } from './components/koi-pond/vue';
+import { AgentComposer } from './components/agent-composer/vue';
+
+const name = ref('Ada');
+const clicks = ref(0);
+const shown = ref(true);
+</script>
+
+<template>
+  <KoiPond v-if="shown" class="h-60" :fish="3">
+    <button type="button" @click="clicks += 1">Clicked {{ clicks }}</button>
+  </KoiPond>
+  <AgentComposer label="Name" :value="name" :on-send="() => {}" @value-change="(next: string) => { name = next }" />
+  <output>{{ name }}</output>
+  <button type="button" @click="shown = false">Hide</button>
+</template>

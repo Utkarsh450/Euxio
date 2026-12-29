@@ -1,0 +1,62 @@
+import { expect, test } from '@playwright/test';
+import { person } from './person';
+
+const site = 'https://library.test';
+
+test('search engines find every public page, and no private one', async ({ request }) => {
+  expect(await (await request.get('/robots.txt')).text()).toContain(`${site}/sitemap.xml`);
+  const map = await (await request.get('/sitemap.xml')).text();
+  const pages = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, address]) => address ?? '');
+  expect(pages.length).toBeGreaterThan(130);
+  expect(pages).toContain(`${site}/components/agent-approval/`);
+  expect(pages.filter((page) => /saved|devices|review|errors/.test(page))).toEqual([]);
+  const answers = await Promise.all(
+    pages.map(async (page) => {
+      const html = await (await request.get(page.replace(site, ''))).text();
+      return html.includes(`rel="canonical" href="${page}"`);
+    }),
+  );
+  expect(answers.every(Boolean)).toBe(true);
+});
+
+test('a shared link has a picture, a title and a text', async ({ page, request }) => {
+  await page.goto('/components/agent-approval/');
+  await expect(page).toHaveTitle(/^Agent approval React component/);
+  const picture = await page.locator('meta[property="og:image"]').getAttribute('content');
+  const answer = await request.get(picture?.replace(site, '') ?? '');
+  expect(answer.headers()['content-type']).toBe('image/jpeg');
+  // The page and its title stay right when people go on without a reload.
+  await page.goto('/pricing/');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${site}/pricing/`);
+});
+
+test('AI tools can read the list and each component', async ({ request }) => {
+  const list = await (await request.get('/llms.txt')).text();
+  const link = /\[Agent plan\]\(([^)]+)\)/.exec(list)?.[1] ?? '';
+  const guide = await (await request.get(link.replace(site, ''))).text();
+  expect(guide).toContain('# Agent plan');
+  expect(guide).toContain('npx euxio add agent-plan');
+});
+
+test('a problem on the website reaches the admin, who marks it as fixed', async ({
+  browser,
+  page,
+}) => {
+  const words = `Broken on purpose ${Date.now().toString(36)}`;
+  await page.goto('/pricing/');
+  await page.waitForLoadState('networkidle');
+  const sent = page.waitForResponse((answer) => answer.url().endsWith('/errors'));
+  await page.evaluate((text) => {
+    setTimeout(() => {
+      throw new Error(text);
+    });
+  }, words);
+  expect((await sent).status()).toBe(204);
+
+  const admin = await person(browser, 'admin', '/errors/');
+  const row = admin.getByRole('listitem').filter({ hasText: words });
+  await expect(row).toContainText('Website · /pricing/ · Chrome');
+  await row.getByRole('button', { name: `Fixed: Error: ${words}` }).click();
+  await expect(row).toHaveCount(0);
+  await expect(admin.getByRole('heading', { name: 'Errors' })).toBeFocused();
+});

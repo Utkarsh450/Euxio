@@ -1,0 +1,100 @@
+import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
+import { z } from 'zod';
+import type { Cache } from '../../cache/cache.ts';
+import type { Env } from '../../config/env.ts';
+import type { Database } from '../../database/database.ts';
+import { makeGuard } from '../auth/auth.guard.ts';
+import { makeSessions } from '../sessions/sessions.service.ts';
+import {
+  REQUEST_BYTES,
+  requestBody,
+  requestsResponse,
+  reviewBody,
+  slugParams,
+  waitingResponse,
+} from './inspirations.schema.ts';
+import { makeRequests } from './requests.service.ts';
+
+interface RequestsOptions {
+  env: Env;
+  database: Database;
+  cache: Cache;
+}
+
+const perMinute = (max: number) => ({ rateLimit: { max, timeWindow: '1 minute' } });
+
+/* oxlint-disable oxc/no-async-endpoint-handlers -- Fastify waits for them, Express would not */
+
+/** People ask us to show their design, and an admin decides. */
+export const requestsRoutes: FastifyPluginAsyncZod<RequestsOptions> = async (
+  app,
+  { env, database, cache },
+) => {
+  const { requireUser, requireAdmin, findUser } = makeGuard(env, makeSessions(database, cache));
+  const requests = makeRequests(database, cache);
+
+  app.addHook('onSend', async (_request, reply) => {
+    if (!reply.hasHeader('cache-control')) reply.header('cache-control', 'no-store');
+  });
+
+  app.post(
+    '/inspirations/requests',
+    {
+      schema: { body: requestBody, response: { 204: z.null() } },
+      bodyLimit: REQUEST_BYTES,
+      config: perMinute(10),
+      // Before the body is read, so nobody can make us read large ones without a login.
+      onRequest: async (request) => {
+        await requireUser(request);
+      },
+    },
+    async (request, reply) => {
+      await requests.add((await requireUser(request)).id, request.body);
+      return reply.code(204).send(null);
+    },
+  );
+
+  app.get(
+    '/inspirations/requests',
+    { schema: { response: { 200: requestsResponse } } },
+    async (request) => ({ requests: await requests.own((await requireUser(request)).id) }),
+  );
+
+  app.get(
+    '/inspirations/waiting',
+    { schema: { response: { 200: waitingResponse } } },
+    async (request) => {
+      await requireAdmin(request);
+      return { requests: await requests.waiting() };
+    },
+  );
+
+  app.patch(
+    '/inspirations/:slug',
+    { schema: { params: slugParams, body: reviewBody, response: { 204: z.null() } } },
+    async (request, reply) => {
+      const { id } = await requireAdmin(request);
+      await requests.review(id, request.params.slug, request.body);
+      return reply.code(204).send(null);
+    },
+  );
+
+  app.get(
+    '/inspirations/:slug/picture',
+    // A page shows many at once.
+    { schema: { params: slugParams }, config: perMinute(600) },
+    async (request, reply) => {
+      const find = async () => findUser(request);
+      const { type, bytes, isPublic } = await requests.picture(request.params.slug, find);
+      return (
+        reply
+          .type(type)
+          // A day at most, so one that we take down is soon gone everywhere.
+          .header('cache-control', isPublic ? 'public, max-age=86400' : 'private, no-store')
+          // The website has another address on the same site.
+          .header('cross-origin-resource-policy', 'same-site')
+          .send(bytes)
+      );
+    },
+  );
+};

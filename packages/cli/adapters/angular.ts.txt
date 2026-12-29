@@ -1,0 +1,52 @@
+import {
+  Directive,
+  ElementRef,
+  inject,
+  Input,
+  NgZone,
+  type OnChanges,
+  type OnDestroy,
+} from '@angular/core';
+import type { ComponentType } from 'react';
+import { mount, type Mounted, type MountProps } from './mount';
+
+/** Shows one of our components: `<div [component]="Dock" [props]="{ items }"></div>`. */
+@Directive({ selector: '[component][props]', standalone: true })
+export class ShowComponent<Props extends object> implements OnChanges, OnDestroy {
+  @Input({ required: true }) component!: ComponentType<Props>;
+  @Input({ required: true }) props!: MountProps<Props>;
+
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly zone = inject(NgZone);
+  private shown: ComponentType<Props> | undefined;
+  private mounted: Mounted<Props> | undefined;
+
+  /** Pictures that move must not make Angular check the whole page on every frame. */
+  ngOnChanges() {
+    const props = this.withZone(this.props);
+    this.zone.runOutsideAngular(() => {
+      if (this.mounted && this.shown === this.component) {
+        this.mounted.replace(props);
+        return;
+      }
+      this.mounted?.unmount();
+      this.shown = this.component;
+      this.mounted = mount(this.component, this.element, props);
+    });
+  }
+
+  ngOnDestroy() {
+    this.mounted?.unmount();
+  }
+
+  /** What people do in a component still reaches Angular. */
+  private withZone(props: MountProps<Props>): MountProps<Props> {
+    const entries = Object.entries<unknown>(props).map(([name, value]) => [
+      name,
+      typeof value === 'function' && /^on[A-Z]/.test(name)
+        ? (...values: unknown[]) => this.zone.run((): unknown => Reflect.apply(value, null, values))
+        : value,
+    ]);
+    return Object.fromEntries(entries) as MountProps<Props>;
+  }
+}

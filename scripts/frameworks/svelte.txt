@@ -1,0 +1,18 @@
+<script lang="ts">
+  import './style.css';
+  import { koiPond } from './components/koi-pond/svelte';
+  import { agentComposer } from './components/agent-composer/svelte';
+
+  let name = $state('Ada');
+  let clicks = $state(0);
+  let shown = $state(true);
+</script>
+
+{#if shown}
+  <div use:koiPond={{ class: 'h-60', fish: 3 }}>
+    <button type="button" onclick={() => (clicks += 1)}>Clicked {clicks}</button>
+  </div>
+{/if}
+<div use:agentComposer={{ label: 'Name', value: name, onSend: () => {}, onValueChange: (next: string) => { name = next; } }}></div>
+<output>{name}</output>
+<button type="button" onclick={() => (shown = false)}>Hide</button>

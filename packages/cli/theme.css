@@ -1,0 +1,89 @@
+/* Neutral colors for our components. Set a variable with the same name in your own
+   style sheet, below the imports, and yours is used instead. */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #1c1c1f;
+  --card: #ffffff;
+  --card-foreground: #1c1c1f;
+  --popover: #ffffff;
+  --popover-foreground: #1c1c1f;
+  --primary: #1c1c1f;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f0f2;
+  --secondary-foreground: #1c1c1f;
+  --muted: #f6f6f7;
+  --muted-foreground: #626268;
+  --accent: #f0f0f2;
+  --accent-foreground: #1c1c1f;
+  --destructive: #c8102e;
+  --border: #dedee2;
+  --input: #8a8a90;
+  --ring: #2f6fed;
+  --success: #0b7a2b;
+  --success-foreground: #ffffff;
+  --chart-1: #2f6fed;
+  --chart-2: #9b45d1;
+  --chart-3: #c9560b;
+  --chart-4: #997000;
+  --chart-5: #0b8541;
+}
+
+/* dark:start */
+.dark {
+  color-scheme: dark;
+  --background: #0b0b0c;
+  --foreground: #f4f4f5;
+  --card: #19191b;
+  --card-foreground: #f4f4f5;
+  --popover: #19191b;
+  --popover-foreground: #f4f4f5;
+  --primary: #f4f4f5;
+  --primary-foreground: #1c1c1f;
+  --secondary: #2a2a2d;
+  --secondary-foreground: #f4f4f5;
+  --muted: #19191b;
+  --muted-foreground: #a2a2a9;
+  --accent: #2a2a2d;
+  --accent-foreground: #f4f4f5;
+  --destructive: #ff6b63;
+  --border: #38383c;
+  --input: #8a8a90;
+  --ring: #6d9bff;
+  --success: #3ddc6d;
+  --success-foreground: #0b0b0c;
+  --chart-1: #6d9bff;
+  --chart-2: #c98bff;
+  --chart-3: #ff9a4d;
+  --chart-4: #f5c835;
+  --chart-5: #3ddc6d;
+}
+/* dark:end */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}

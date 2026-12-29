@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches: [main]
+  path_filters:
+    - '!pnpm-lock.yaml'
+    - '!public/**'
+    - '!docs/demo.gif'
+    - '!src/shared/vendor/**'
+  path_instructions:
+    - path: 'src/registry/**'
+      instructions: >-
+        People install this code in their own projects. It must never import from modules, shared or
+        app, and never use Zustand or React Router. Check keyboard use, focus, reduced motion, light
+        and dark mode, and that listeners, timers and animation frames are cleaned up.
+    - path: 'src/modules/**'
+      instructions: >-
+        Modules import each other only through index.ts. Markup lives in .component.tsx, classes in
+        .styles.ts, state in .hook.ts or .store.ts, and requests in .api.ts.
+    - path: 'server/**'
+      instructions: >-
+        Every route needs a Zod schema for what comes in and goes out, a rate limit when it writes,
+        and the right guard. SQL uses parameters only. Lists are paginated and use an index. Nothing
+        personal or secret may reach a log or an answer.
+    - path: 'server/migrations/**'
+      instructions: Migrations that were applied are never edited. A change is a new file.
+    - path: '**/*.test.*'
+      instructions: Tests describe what people see or get. Point out ones that can pass by chance.

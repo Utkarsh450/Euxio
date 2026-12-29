@@ -1,0 +1,490 @@
+/** What a component is for. The order is the order in the sidebar. */
+export const topics = [
+  { value: 'text', label: 'Text effects' },
+  { value: 'backgrounds', label: 'Backgrounds' },
+  { value: 'kinetic', label: 'Kinetic & 3D' },
+  { value: 'input', label: 'Forms & input' },
+  { value: 'work', label: 'Work & teams' },
+  { value: 'data', label: 'Data & charts' },
+  { value: 'feedback', label: 'Loading & feedback' },
+  { value: 'media', label: 'Sound & pictures' },
+  { value: 'widgets', label: 'Widgets' },
+] as const;
+
+export type Topic = (typeof topics)[number]['value'];
+
+export interface TopicInfo {
+  topic: Topic;
+  /** Other words people may search for. */
+  keywords: string;
+  /** In which round it was added. A higher number is newer. */
+  round: number;
+  /** Fits a dashboard, an admin page or another tool people work in all day. */
+  workspace?: true;
+}
+
+const info: Readonly<Record<string, TopicInfo>> = {
+  'decoding-text': { topic: 'text', keywords: 'scramble encrypted matrix headline', round: 5 },
+  'word-flip': { topic: 'text', keywords: 'rotating words typewriter headline', round: 5 },
+
+  jellyfish: {
+    topic: 'backgrounds',
+    keywords: 'sea ocean water glow swim deep animal canvas hero',
+    round: 19,
+  },
+  'domino-ring': {
+    topic: 'backgrounds',
+    keywords: 'chain reaction tiles fall physics wave colorful canvas',
+    round: 19,
+  },
+  'horizon-glow': {
+    topic: 'backgrounds',
+    keywords: 'planet arc sunrise light glow shader webgl hero',
+    round: 18,
+  },
+  'ink-drift': {
+    topic: 'backgrounds',
+    keywords: 'fluid smoke shader webgl gradient hero',
+    round: 12,
+  },
+  'light-curtain': { topic: 'backgrounds', keywords: 'aurora glow shader webgl hero', round: 12 },
+  'contour-map': {
+    topic: 'backgrounds',
+    keywords: 'topographic lines terrain shader webgl hero',
+    round: 12,
+  },
+  'dot-sea': {
+    topic: 'backgrounds',
+    keywords: 'halftone dots waves grid shader webgl hero',
+    round: 12,
+  },
+  'sand-text': { topic: 'text', keywords: 'particles dissolve scatter headline canvas', round: 12 },
+  'weight-wave': { topic: 'text', keywords: 'variable font proximity hover headline', round: 12 },
+  'pixel-swap': {
+    topic: 'kinetic',
+    keywords: 'image transition hover card reveal mosaic',
+    round: 12,
+  },
+
+  quicksilver: {
+    topic: 'backgrounds',
+    keywords: 'liquid metal chrome metaballs blobs shader webgl hero',
+    round: 13,
+  },
+  'star-rush': {
+    topic: 'backgrounds',
+    keywords: 'space galaxy warp hyperspace starfield shader webgl hero',
+    round: 13,
+  },
+  'harp-strings': {
+    topic: 'backgrounds',
+    keywords: 'music lines vibrate pluck sound canvas hero',
+    round: 13,
+  },
+  'echo-text': { topic: 'text', keywords: 'layers extrude shadow 3d headline', round: 13 },
+  'water-picture': {
+    topic: 'kinetic',
+    keywords: 'image ripple liquid photo hover distortion webgl',
+    round: 13,
+  },
+  'letter-pit': {
+    topic: 'kinetic',
+    keywords: 'physics gravity falling balls throw drag',
+    round: 13,
+  },
+
+  kaleidoscope: {
+    topic: 'backgrounds',
+    keywords: 'mirror pattern stained glass mosaic shader webgl hero',
+    round: 14,
+  },
+  'fairy-lights': {
+    topic: 'backgrounds',
+    keywords: 'christmas string bulbs garland party rope physics canvas hero',
+    round: 14,
+  },
+  'soap-bubbles': {
+    topic: 'backgrounds',
+    keywords: 'foam float pop blow physics canvas hero',
+    round: 14,
+  },
+  'jelly-text': {
+    topic: 'text',
+    keywords: 'wobble squash stretch gooey elastic headline',
+    round: 14,
+  },
+  'sequin-wall': {
+    topic: 'kinetic',
+    keywords: 'glitter sparkle flip reversible fabric canvas',
+    round: 14,
+  },
+  'foggy-window': {
+    topic: 'kinetic',
+    keywords: 'image steam rain glass wipe scratch reveal photo',
+    round: 14,
+  },
+
+  fireworks: {
+    topic: 'backgrounds',
+    keywords: 'celebrate confetti rocket particles sparks party canvas hero',
+    round: 15,
+  },
+  'silk-ribbons': {
+    topic: 'backgrounds',
+    keywords: 'cursor trail follow flow curves fabric canvas hero',
+    round: 15,
+  },
+  'magnet-field': {
+    topic: 'backgrounds',
+    keywords: 'compass needles lines vector grid cursor canvas hero',
+    round: 15,
+  },
+  'neon-text': {
+    topic: 'text',
+    keywords: 'sign glow light tube flicker headline retro',
+    round: 15,
+  },
+  'shatter-picture': {
+    topic: 'kinetic',
+    keywords: 'image broken glass explode pieces crack photo',
+    round: 15,
+  },
+
+  'koi-pond': {
+    topic: 'backgrounds',
+    keywords: 'fish water feed ripple animals calm canvas hero',
+    round: 16,
+  },
+  dandelion: {
+    topic: 'backgrounds',
+    keywords: 'flower seeds wind blow nature wish canvas hero',
+    round: 16,
+  },
+  'zen-garden': {
+    topic: 'backgrounds',
+    keywords: 'sand rake stones calm draw relax canvas hero',
+    round: 16,
+  },
+  'zipper-reveal': {
+    topic: 'kinetic',
+    keywords: 'open cover cloth teeth slider unveil surprise drag',
+    round: 16,
+  },
+
+  'paper-marbling': {
+    topic: 'backgrounds',
+    keywords: 'paint ink ebru drops comb colorful abstract canvas hero',
+    round: 17,
+  },
+  butterflies: {
+    topic: 'backgrounds',
+    keywords: 'insects animals flock nature fly canvas hero',
+    round: 17,
+  },
+  meadow: {
+    topic: 'backgrounds',
+    keywords: 'grass flowers poppies wind field nature canvas hero',
+    round: 17,
+  },
+  'sky-lanterns': {
+    topic: 'backgrounds',
+    keywords: 'paper light glow night float festival canvas hero',
+    round: 17,
+  },
+  'blinds-picture': {
+    topic: 'kinetic',
+    keywords: 'image slats flip compare louver billboard two photo',
+    round: 17,
+  },
+
+  'tilt-card': { topic: 'kinetic', keywords: '3d hover perspective parallax', round: 5 },
+  'card-stack': { topic: 'kinetic', keywords: '3d carousel gallery slider swipe', round: 1 },
+  dock: { topic: 'kinetic', keywords: 'mac navigation magnify icons toolbar', round: 5 },
+  'cover-flow': { topic: 'kinetic', keywords: '3d carousel album gallery swipe music', round: 6 },
+  marquee: { topic: 'kinetic', keywords: 'infinite scroll logos ticker carousel', round: 5 },
+  'glow-border': { topic: 'kinetic', keywords: 'hover spotlight shine gradient card', round: 5 },
+  'liquid-tabs': {
+    topic: 'kinetic',
+    keywords: 'navigation bottom bar gooey bead mobile',
+    round: 7,
+  },
+  'expandable-list': { topic: 'kinetic', keywords: 'accordion details card expand', round: 5 },
+
+  'expanding-search': { topic: 'input', keywords: 'autocomplete combobox find', round: 2 },
+  'command-menu': {
+    topic: 'input',
+    keywords: 'palette cmdk search shortcut launcher',
+    round: 6,
+    workspace: true,
+  },
+  'tag-picker': {
+    topic: 'input',
+    keywords: 'combobox multi select chips labels',
+    round: 6,
+    workspace: true,
+  },
+  'date-picker': { topic: 'input', keywords: 'calendar day month', round: 4, workspace: true },
+  'inline-edit': { topic: 'input', keywords: 'rename text field', round: 1, workspace: true },
+  'one-time-code': { topic: 'input', keywords: 'otp pin verification login', round: 1 },
+  'slide-to-confirm': { topic: 'input', keywords: 'swipe drag button delete pay', round: 1 },
+  'discount-field': { topic: 'input', keywords: 'coupon promo checkout price', round: 1 },
+  'signature-pad': { topic: 'input', keywords: 'sign draw canvas contract', round: 2 },
+  'vanishing-input': { topic: 'input', keywords: 'chat prompt particles ai send', round: 5 },
+
+  toggle: {
+    topic: 'input',
+    keywords: 'switch on off settings checkbox',
+    round: 7,
+    workspace: true,
+  },
+  'elastic-slider': { topic: 'input', keywords: 'range volume brightness rubber', round: 7 },
+  'delete-button': {
+    topic: 'input',
+    keywords: 'trash bin remove undo gulp',
+    round: 7,
+    workspace: true,
+  },
+  'paper-plane': {
+    topic: 'input',
+    keywords: 'contact form message feedback letter send fold',
+    round: 7,
+  },
+
+  huddle: { topic: 'work', keywords: 'call meeting avatars people', round: 2 },
+  'create-menu': { topic: 'work', keywords: 'dropdown add new plus', round: 2, workspace: true },
+  'assignee-picker': { topic: 'work', keywords: 'people avatars', round: 2, workspace: true },
+  'emoji-reactions': { topic: 'work', keywords: 'like comment chat', round: 1 },
+  'task-board': { topic: 'work', keywords: 'kanban drag drop cards', round: 4, workspace: true },
+  'reorder-list': {
+    topic: 'work',
+    keywords: 'drag drop sort handle queue',
+    round: 7,
+    workspace: true,
+  },
+  'avatar-group': { topic: 'work', keywords: 'people faces stack team', round: 7, workspace: true },
+  checklist: { topic: 'work', keywords: 'todo tasks', round: 2, workspace: true },
+  'progress-tracker': { topic: 'work', keywords: 'steps wizard', round: 4, workspace: true },
+
+  'area-chart': {
+    topic: 'data',
+    keywords: 'graph line analytics dashboard',
+    round: 6,
+    workspace: true,
+  },
+  'tree-table': { topic: 'data', keywords: 'rows files nested grid', round: 4, workspace: true },
+  'usage-meter': { topic: 'data', keywords: 'quota storage', round: 2, workspace: true },
+  'data-table': {
+    topic: 'data',
+    keywords: 'grid rows sort filter select',
+    round: 6,
+    workspace: true,
+  },
+
+  'pin-notes': {
+    topic: 'work',
+    keywords: 'feedback comment annotate review design markup ai prompt element',
+    round: 21,
+    workspace: true,
+  },
+  'color-loupe': {
+    topic: 'input',
+    keywords: 'color picker eyedropper pixel magnifier palette hex oklch image',
+    round: 21,
+    workspace: true,
+  },
+  'type-lens': {
+    topic: 'work',
+    keywords: 'typography font inspector size contrast accessibility css design',
+    round: 21,
+    workspace: true,
+  },
+  'agent-approval': {
+    topic: 'feedback',
+    keywords: 'ai human in the loop permission confirm risky command allow deny',
+    round: 20,
+    workspace: true,
+  },
+  'agent-composer': {
+    topic: 'feedback',
+    keywords: 'ai chat prompt input message mention attach files upload send stop',
+    round: 20,
+    workspace: true,
+  },
+  'agent-fleet': {
+    topic: 'feedback',
+    keywords: 'ai agents list board many team overview status stop retry monitor',
+    round: 20,
+    workspace: true,
+  },
+  'agent-diff': {
+    topic: 'feedback',
+    keywords: 'ai code review patch git changes files approve reject accept human in the loop',
+    round: 20,
+    workspace: true,
+  },
+  'agent-plan': {
+    topic: 'feedback',
+    keywords: 'ai steps todo review approve reorder drag edit human in the loop',
+    round: 20,
+    workspace: true,
+  },
+  'agent-tool-call': {
+    topic: 'feedback',
+    keywords: 'ai function call input output json arguments result retry mcp',
+    round: 20,
+    workspace: true,
+  },
+  'agent-task': {
+    topic: 'feedback',
+    keywords: 'ai subtasks progress retry branch crew card',
+    round: 11,
+    workspace: true,
+  },
+  'agent-trace': {
+    topic: 'feedback',
+    keywords: 'ai steps thinking tools chat',
+    round: 6,
+    workspace: true,
+  },
+  loader: { topic: 'feedback', keywords: 'spinner cat waiting', round: 3 },
+  'loading-card': { topic: 'feedback', keywords: 'skeleton placeholder shimmer', round: 3 },
+  toast: { topic: 'feedback', keywords: 'notification alert undo message', round: 1 },
+  'feature-tour': { topic: 'feedback', keywords: 'onboarding guide', round: 4, workspace: true },
+
+  'voice-note': { topic: 'media', keywords: 'audio record microphone', round: 1 },
+  'image-compare': { topic: 'media', keywords: 'before after slider photo', round: 2 },
+  'time-scrubber': { topic: 'media', keywords: 'clock schedule wheel', round: 2 },
+
+  'like-button': { topic: 'work', keywords: 'heart favorite count social burst', round: 8 },
+  'star-rating': { topic: 'input', keywords: 'stars review score feedback', round: 8 },
+  'music-card': { topic: 'media', keywords: 'player vinyl record album song disc', round: 8 },
+  'share-drops': { topic: 'media', keywords: 'gooey liquid melt photo social copy link', round: 8 },
+  'notification-pile': {
+    topic: 'feedback',
+    keywords: 'inbox messages stack swipe dismiss',
+    round: 8,
+    workspace: true,
+  },
+  'event-calendar': {
+    topic: 'work',
+    keywords: 'month schedule agenda date morph',
+    round: 8,
+    workspace: true,
+  },
+  'cohort-chart': {
+    topic: 'data',
+    keywords: 'retention heatmap analytics table',
+    round: 8,
+    workspace: true,
+  },
+
+  'color-wheel': { topic: 'input', keywords: 'color picker hue palette hex swatch', round: 9 },
+  'context-menu': { topic: 'work', keywords: 'right click actions submenu long press', round: 9 },
+  'activity-rings': {
+    topic: 'data',
+    keywords: 'progress goals health fitness radial',
+    round: 9,
+    workspace: true,
+  },
+  'sankey-chart': {
+    topic: 'data',
+    keywords: 'flow streams analytics funnel',
+    round: 9,
+    workspace: true,
+  },
+  'question-cards': {
+    topic: 'input',
+    keywords: 'survey form quiz steps wizard onboarding agent',
+    round: 9,
+    workspace: true,
+  },
+  'weather-card': {
+    topic: 'media',
+    keywords: 'forecast rain snow sun storm temperature',
+    round: 9,
+  },
+
+  'live-stream': {
+    topic: 'widgets',
+    keywords: 'widget viewers chart audience broadcast',
+    round: 10,
+    workspace: true,
+  },
+  'switch-widget': { topic: 'widgets', keywords: 'widget toggle wifi settings tile', round: 10 },
+  'boarding-widget': {
+    topic: 'widgets',
+    keywords: 'widget flight pass ticket gate flip',
+    round: 10,
+  },
+  'clock-widget': { topic: 'widgets', keywords: 'widget analog time watch hands', round: 10 },
+  'water-widget': { topic: 'widgets', keywords: 'widget drink health waves hydration', round: 10 },
+  'incoming-call': { topic: 'widgets', keywords: 'widget phone answer decline ring', round: 10 },
+  'flight-widget': {
+    topic: 'widgets',
+    keywords: 'widget plane travel arrival progress',
+    round: 10,
+  },
+  'habit-widget': { topic: 'widgets', keywords: 'widget ring streak routine goal', round: 10 },
+  'trend-widget': { topic: 'widgets', keywords: 'widget sparkline percent performance', round: 10 },
+  'calorie-gauge': { topic: 'widgets', keywords: 'widget fitness goal ring burn', round: 10 },
+  'deploy-status': {
+    topic: 'widgets',
+    keywords: 'widget release pipeline ci steps rocket',
+    round: 10,
+    workspace: true,
+  },
+  'control-center': {
+    topic: 'widgets',
+    keywords: 'widget volume slider brightness toggle',
+    round: 10,
+  },
+  'order-widget': { topic: 'widgets', keywords: 'widget coffee stepper amount cart', round: 10 },
+  'live-pill': {
+    topic: 'widgets',
+    keywords: 'widget live activity island status courier',
+    round: 10,
+  },
+  'todo-widget': { topic: 'widgets', keywords: 'widget checklist tasks today', round: 10 },
+  'battery-widget': { topic: 'widgets', keywords: 'widget charge power level energy', round: 10 },
+  'now-playing': { topic: 'widgets', keywords: 'widget music player song equalizer', round: 10 },
+  'compass-widget': { topic: 'widgets', keywords: 'widget direction heading north', round: 10 },
+  'world-time': { topic: 'widgets', keywords: 'widget timezone clock city', round: 10 },
+  'stat-pill': { topic: 'widgets', keywords: 'widget counter likes followers steps', round: 10 },
+  'focus-timer': { topic: 'widgets', keywords: 'widget pomodoro countdown pause', round: 10 },
+  'agenda-widget': {
+    topic: 'widgets',
+    keywords: 'widget calendar events today schedule',
+    round: 10,
+    workspace: true,
+  },
+  'sales-bars': {
+    topic: 'widgets',
+    keywords: 'widget revenue chart hours store',
+    round: 10,
+    workspace: true,
+  },
+  'recorder-pill': { topic: 'widgets', keywords: 'widget audio podcast level meter', round: 10 },
+  'countdown-pill': { topic: 'widgets', keywords: 'widget meeting join timer', round: 10 },
+  'trip-widget': { topic: 'widgets', keywords: 'widget run distance drive progress', round: 10 },
+  'streak-grid': {
+    topic: 'widgets',
+    keywords: 'widget commits heatmap contributions',
+    round: 10,
+    workspace: true,
+  },
+  'workout-calendar': { topic: 'widgets', keywords: 'widget month fitness days habit', round: 10 },
+  'file-transfer': {
+    topic: 'widgets',
+    keywords: 'widget upload progress speed',
+    round: 10,
+    workspace: true,
+  },
+};
+
+export function topicOf(slug: string): TopicInfo {
+  const found = info[slug];
+  if (!found) throw new Error(`Give "${slug}" a topic in showcase.topics.ts`);
+  return found;
+}
+
+export const newestRound = Math.max(...Object.values(info).map(({ round }) => round));

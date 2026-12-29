@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "rootDir": "../../src/registry"
+  },
+  "include": ["../../src/registry/core", "../../src/registry/components", "../../src/*.d.ts"],
+  "exclude": ["../../src/registry/**/*.test.*", "../../src/registry/**/*.demo.tsx"]
+}

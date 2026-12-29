@@ -1,0 +1,27 @@
+{
+  "name": "euxio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Adds components from our library to your project, and lets your coding agent do it. The code is yours.",
+  "homepage": "https://github.com/Utkarsh450/Euxio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Utkarsh450/Euxio.git",
+    "directory": "packages/cli"
+  },
+  "bin": {
+    "euxio": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "library"
+  ],
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}

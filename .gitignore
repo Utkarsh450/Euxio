@@ -1,0 +1,16 @@
+node_modules/
+build/
+public/r/
+packages/cli/dist/
+packages/cli/library/
+.react-router/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+# Backups hold names and email addresses.
+server/backups/
+*.dump
+.env*
+!.env.example
+.DS_Store

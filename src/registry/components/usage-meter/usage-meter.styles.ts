@@ -1,0 +1,18 @@
+export const usageMeterStyles = {
+  root: 'w-80 max-w-full rounded-2xl bg-card p-5 text-card-foreground ring-1 ring-border',
+  header: 'flex min-h-9 items-center justify-between gap-4',
+  title: 'text-sm font-medium',
+  amount: 'mt-1 flex items-baseline gap-2',
+  number: 'text-3xl font-semibold',
+  unit: 'min-w-0 truncate text-sm text-muted-foreground',
+  bar: 'mt-3 flex h-10 gap-0.5 overflow-hidden rounded-lg',
+  part: 'min-w-1 basis-0 rounded-xs transition-opacity duration-200',
+  empty: 'min-w-0 opacity-0',
+  dim: 'opacity-30',
+  free: 'basis-0 rounded-xs bg-secondary',
+  legend: 'mt-3 flex flex-wrap gap-1.5',
+  chip: 'inline-flex h-8 cursor-pointer items-center gap-2 rounded-full bg-secondary px-3 text-xs font-medium text-secondary-foreground outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-foreground/60 aria-pressed:ring-inset',
+  dot: 'size-2.5 rounded-xs',
+  note: 'mt-3 text-xs text-muted-foreground',
+  over: 'text-destructive',
+} as const;

@@ -1,0 +1,179 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "jsx-a11y", "import", "vitest", "unicorn", "oxc"],
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "env": { "browser": true, "node": true, "es2024": true },
+  "ignorePatterns": ["build", "public/r", "src/shared/vendor", ".react-router"],
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "import/no-cycle": "error",
+    "import/no-unassigned-import": [
+      "error",
+      { "allow": ["**/*.css", "@testing-library/jest-dom/vitest"] }
+    ],
+    "typescript/no-explicit-any": "error",
+    "typescript/consistent-type-imports": "error",
+    "no-console": "error"
+  },
+  "overrides": [
+    {
+      // A searchable list has no native HTML equivalent, so it needs listbox and option roles.
+      "files": [
+        "src/modules/command-search/command-search-results.component.tsx",
+        "src/registry/components/expanding-search/expanding-search.component.tsx",
+        "src/registry/components/command-menu/*.tsx",
+        "src/registry/components/tag-picker/*.tsx"
+      ],
+      "rules": { "jsx-a11y/prefer-tag-over-role": "off" }
+    },
+    {
+      // A <progress> can not hold a bar that moves with a spring.
+      "files": ["src/registry/components/file-transfer/*.tsx"],
+      "rules": { "jsx-a11y/prefer-tag-over-role": "off" }
+    },
+    {
+      // The stack and the marquee only listen for events that bubble up from their items. A fieldset is for forms.
+      "files": [
+        "src/registry/components/card-stack/card-stack.component.tsx",
+        "src/registry/components/cover-flow/cover-flow.component.tsx",
+        "src/registry/components/marquee/marquee.component.tsx"
+      ],
+      "rules": {
+        "jsx-a11y/prefer-tag-over-role": "off",
+        "jsx-a11y/no-noninteractive-element-interactions": "off"
+      }
+    },
+    {
+      // A calendar grid, a popup that does not block the page, a board and a tree of rows have no native HTML equivalent.
+      "files": [
+        "src/registry/components/date-picker/*.tsx",
+        "src/registry/components/feature-tour/*.tsx",
+        "src/registry/components/task-board/*.tsx",
+        "src/registry/components/tree-table/*.tsx"
+      ],
+      "rules": {
+        "jsx-a11y/prefer-tag-over-role": "off",
+        "jsx-a11y/no-noninteractive-element-to-interactive-role": "off"
+      }
+    },
+    {
+      "files": ["src/app/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/modules/*/**", "**/modules/*/**"],
+                "message": "Import a module through its index.ts."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/modules/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/app/**", "**/app/**"],
+                "message": "Modules must not import from app."
+              },
+              {
+                "group": ["@/modules/*/**", "../../**"],
+                "message": "Import another module through its index.ts, using @/."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/shared/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/app/**",
+                  "@/modules/**",
+                  "@/registry/**",
+                  "**/app/**",
+                  "**/modules/**",
+                  "**/registry/**"
+                ],
+                "message": "shared is the lowest app layer."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/registry/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/app/**",
+                  "@/modules/**",
+                  "@/shared/**",
+                  "**/app/**",
+                  "**/modules/**",
+                  "**/shared/**"
+                ],
+                "message": "Installable code must not depend on our website."
+              },
+              {
+                "group": ["zustand", "zustand/**", "react-router"],
+                "message": "Do not force this dependency on people who install components."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/registry/core/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "@/app/**",
+                  "@/modules/**",
+                  "@/shared/**",
+                  "@/registry/components/**",
+                  "@/registry/demo-kit/**",
+                  "**/app/**",
+                  "**/modules/**",
+                  "**/shared/**",
+                  "**/components/**",
+                  "**/demo-kit/**"
+                ],
+                "message": "core is the lowest installable layer."
+              },
+              {
+                "group": ["zustand", "zustand/**", "react-router"],
+                "message": "Do not force this dependency on people who install components."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

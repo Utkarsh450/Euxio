@@ -1,0 +1,72 @@
+/* The colors of each season. A small script in the head sets data-season before anything is drawn.
+   deep: the strip above the header, where white words must stay readable everywhere.
+   shine: the light that runs around the main buttons.
+   glow: the light behind the headline. It is paler on a white page. */
+/* A number can't use light-dark(), so the strength follows the theme here. */
+:root {
+  --season-glow: 0.62;
+  --season-deep-1: #0b1c38;
+  --season-deep-2: #17457c;
+  --season-shine-1: #5aa9ff;
+  --season-shine-2: #b7a5ff;
+  --season-glow-1: light-dark(#a9d4ff, #1f5fb8);
+  --season-glow-2: light-dark(#cfc6ff, #5647b0);
+  --season-glow-3: light-dark(#b5ecf7, #1a7f97);
+}
+
+:root[data-theme='dark'] {
+  --season-glow: 0.42;
+}
+
+:root[data-season='spring'] {
+  --season-deep-1: #45122f;
+  --season-deep-2: #96305f;
+  --season-shine-1: #ff86b3;
+  --season-shine-2: #8fd48a;
+  --season-glow-1: light-dark(#ffc2d8, #a83a6b);
+  --season-glow-2: light-dark(#ffdcc4, #a3563f);
+  --season-glow-3: light-dark(#cdeec4, #3f7f4a);
+}
+
+:root[data-season='summer'] {
+  --season-deep-1: #063844;
+  --season-deep-2: #0c6a78;
+  --season-shine-1: #2fc6e6;
+  --season-shine-2: #ffc13b;
+  --season-glow-1: light-dark(#a5ebf5, #0e7f94);
+  --season-glow-2: light-dark(#ffe7a3, #a9761a);
+  --season-glow-3: light-dark(#b4f0d3, #1c8763);
+}
+
+:root[data-season='autumn'] {
+  --season-deep-1: #3a120b;
+  --season-deep-2: #8f3a12;
+  --season-shine-1: #ffab3d;
+  --season-shine-2: #f0562a;
+  --season-glow-1: light-dark(#ffd19a, #b0601a);
+  --season-glow-2: light-dark(#ffb9a3, #a33a26);
+  --season-glow-3: light-dark(#ffe9ad, #96701c);
+}
+
+/* A wide, low light, like the sky before sunrise. It is wider than the page, so no round edge shows,
+   and strongest below the words, so they stay easy to read. */
+@utility season-light {
+  opacity: var(--season-glow);
+  background: linear-gradient(
+    100deg in oklab,
+    var(--season-glow-2),
+    var(--season-glow-1) 48%,
+    var(--season-glow-3)
+  );
+  mask: radial-gradient(
+    88% 56% at 50% 76%,
+    #000,
+    rgb(0 0 0 / 90%) 14%,
+    rgb(0 0 0 / 70%) 28%,
+    rgb(0 0 0 / 46%) 43%,
+    rgb(0 0 0 / 25%) 59%,
+    rgb(0 0 0 / 10%) 75%,
+    rgb(0 0 0 / 2%) 90%,
+    transparent
+  );
+}

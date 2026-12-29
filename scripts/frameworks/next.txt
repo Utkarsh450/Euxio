@@ -1,0 +1,27 @@
+'use client';
+
+import { useState } from 'react';
+import { AgentComposer } from '@/components/agent-composer';
+import { KoiPond } from '@/components/koi-pond';
+
+export default function Page() {
+  const [name, setName] = useState('Ada');
+  const [clicks, setClicks] = useState(0);
+  const [shown, setShown] = useState(true);
+  return (
+    <main>
+      {shown && (
+        <KoiPond className="h-60" fish={3}>
+          <button type="button" onClick={() => setClicks(clicks + 1)}>
+            Clicked {clicks}
+          </button>
+        </KoiPond>
+      )}
+      <AgentComposer label="Name" value={name} onValueChange={setName} onSend={() => {}} />
+      <output>{name}</output>
+      <button type="button" onClick={() => setShown(false)}>
+        Hide
+      </button>
+    </main>
+  );
+}

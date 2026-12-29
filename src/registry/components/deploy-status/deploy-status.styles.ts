@@ -1,0 +1,20 @@
+export const deployStatusStyles = {
+  head: 'flex items-start justify-between',
+  target: 'text-[13px] opacity-60',
+  version:
+    'mt-0.5 flex items-baseline gap-2 text-[36px] leading-tight font-medium tracking-[-0.022em]',
+  summary: 'text-[17px] font-normal tracking-[-0.01em] opacity-60',
+  rocket: 'text-(--widget-tint-fill,var(--widget-yellow))',
+  steps: 'm-0 mt-5 flex list-none justify-between p-0',
+  step: 'flex w-12 flex-col items-center gap-2.5 text-xs',
+  icon: 'relative flex size-5 items-center justify-center',
+  mark: 'absolute flex size-5 items-center justify-center rounded-full',
+  waiting: 'bg-current/20',
+  running: 'border-2 border-current/20 border-t-(--widget-yellow) motion-safe:animate-spin',
+  done: 'bg-(--widget-green)',
+  failed: 'bg-(--widget-red)',
+  tick: 'size-3 text-black',
+  time: 'font-medium tabular-nums',
+  root: 'p-5',
+  name: 'opacity-70',
+} as const;

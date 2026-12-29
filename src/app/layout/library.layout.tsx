@@ -1,0 +1,16 @@
+import { Outlet, useLocation } from 'react-router';
+import { LibraryShell } from '@/modules/library-nav';
+import { slugAt } from '@/modules/showcase';
+import { SeasonFall } from '@/modules/seasons';
+
+/** The side navigation stays in place while you move between these pages. In winter it snows on the components. */
+export default function LibraryLayout() {
+  const { pathname } = useLocation();
+  return (
+    <SeasonFall place="library" on={slugAt(pathname) !== null}>
+      <LibraryShell>
+        <Outlet />
+      </LibraryShell>
+    </SeasonFall>
+  );
+}

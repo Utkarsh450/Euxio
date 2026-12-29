@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Login</title>
+    <style>
+      body {
+        min-height: 90dvh;
+        margin: 0;
+        display: grid;
+        place-content: center;
+        padding: 24px;
+        font:
+          17px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+      }
+      a {
+        color: LinkText;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- The small login window ends here. It tells the website how it went, and closes itself. -->
+    <main>
+      <p>You can close this window now.</p>
+      <p><a href="/">Go to the website</a></p>
+    </main>
+    <script>
+      const channel = new BroadcastChannel('account-login');
+      channel.postMessage(new URLSearchParams(location.search).get('login'));
+      channel.close();
+      window.close();
+    </script>
+  </body>
+</html>

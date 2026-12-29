@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "printWidth": 100,
+  "sortTailwindcss": { "functions": ["tv", "cn"], "stylesheet": "./src/shared/styles/app.css" },
+  "ignorePatterns": [
+    "build",
+    "public/r",
+    "packages/cli/dist",
+    "packages/cli/library",
+    "src/shared/vendor",
+    ".react-router",
+    "pnpm-lock.yaml"
+  ]
+}

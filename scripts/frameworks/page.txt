@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Plain page</title>
+    <link rel="stylesheet" href="components/interaction-core/styles.css" />
+    <style>
+      .my-pond {
+        height: 240px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>My own heading</h1>
+    <div id="pond"><h2>My words</h2><button type="button" id="count">Clicked 0</button></div>
+    <div id="edit"></div>
+    <output>Ada</output>
+    <button type="button" id="hide">Hide</button>
+    <script type="module">
+      import { AgentComposer, mount } from './components/agent-composer/agent-composer.js';
+      import { KoiPond } from './components/koi-pond/koi-pond.js';
+
+      const find = (selector) => document.querySelector(selector);
+      let clicks = 0;
+      find('#count').addEventListener('click', () => {
+        clicks += 1;
+        find('#count').textContent = `Clicked ${clicks}`;
+      });
+      const pond = mount(KoiPond, find('#pond'), { class: 'my-pond', fish: 3 });
+      const edit = mount(AgentComposer, find('#edit'), {
+        label: 'Name',
+        value: 'Ada',
+        onSend() {},
+        onValueChange(value) {
+          find('output').textContent = value;
+          edit.update({ value });
+        },
+      });
+      find('#hide').addEventListener('click', () => {
+        pond.unmount();
+        find('#pond').remove();
+      });
+    </script>
+  </body>
+</html>

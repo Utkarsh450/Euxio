@@ -1,0 +1,329 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter/opsz.css';
+@import '@fontsource-variable/geist-mono';
+@import './app-tokens.css';
+@import './seasons.css';
+
+@custom-variant dark {
+  &:where([data-theme='dark'] *:not(:root [data-theme='light'] *)) {
+    @slot;
+  }
+}
+
+/* Arial in the measures of Inter, so no line moves when Inter arrives. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 107.12%;
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-raised: var(--raised);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-link: var(--link);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@theme {
+  --font-sans:
+    'Inter Variable', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.34;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.43;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.47;
+  --text-lead: clamp(1.1875rem, 1rem + 0.9vw, 1.75rem);
+  --text-lead--line-height: 1.25;
+  --text-callout: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-callout--line-height: 1.15;
+  --text-headline: clamp(2rem, 1.5rem + 2.2vw, 3rem);
+  --text-headline--line-height: 1.1;
+  --text-section: clamp(1.875rem, 1.45rem + 1.35vw, 2.5rem);
+  --text-section--line-height: 1.15;
+  --text-section--letter-spacing: -0.025em;
+  --text-title: clamp(2.25rem, 1.5rem + 2.8vw, 3.5rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.025em;
+  --text-hero: clamp(2.75rem, 1.6rem + 5.1vw, 5rem);
+  --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.015em;
+
+  --radius-control: 12px;
+  --radius-card: 18px;
+  --radius-panel: 28px;
+
+  --spacing-gutter: clamp(20px, 4vw, 40px);
+  --spacing-band: clamp(64px, 10vw, 120px);
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.6, 1);
+  --ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Set for two frames while the theme changes, so the whole page switches at once.
+   A canvas keeps its own: the end of it tells the drawing to use the new color. */
+[data-theme-switching] :is(:not(canvas), ::before, ::after) {
+  transition: none !important;
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-body text-foreground;
+    text-size-adjust: 100%;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* The page color again, on a layer of its own. Chrome can keep the old color of the page itself
+     when the theme changes, which left dark text on black or light text on white. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: -20;
+    height: 100lvh;
+    background-color: var(--background);
+    pointer-events: none;
+  }
+
+  :where(p, h1, h2, h3, li, label) {
+    overflow-wrap: break-word;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+@keyframes shine-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* A metal pill: dark on a light page, light on a dark one. `PillShine` inside it draws its face and the light on its rim. */
+@utility chrome-pill {
+  position: relative;
+  isolation: isolate;
+  border: 2.5px solid transparent;
+  color: light-dark(#ffffff, #1d1d1f);
+  transition:
+    translate 220ms var(--ease-out-soft),
+    scale 220ms var(--ease-out-soft),
+    box-shadow 220ms;
+
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) {
+      &:hover {
+        translate: 0 -2px;
+      }
+    }
+    &:active {
+      translate: 0 0;
+      scale: 0.97;
+    }
+  }
+}
+
+/* The light fills the whole button, and the face covers its middle. Only a turn is animated, so the page stays idle. */
+@utility pill-rim {
+  position: absolute;
+  z-index: -1;
+  inset: -2.5px;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+@utility pill-face {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(light-dark(#3d3d41, #fafafc), light-dark(#141415, #d9d9de));
+}
+
+/* The same light, blurred, just outside the button. */
+@utility pill-glow {
+  position: absolute;
+  z-index: -1;
+  inset: -13.5px;
+  padding: 11px;
+  border-radius: inherit;
+  filter: blur(4px);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0.75;
+  pointer-events: none;
+  transition: opacity 220ms;
+
+  .chrome-pill:hover & {
+    opacity: 1;
+  }
+}
+
+/* Larger than the ring at every angle. */
+@utility pill-light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 125%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: shine-turn 5s linear infinite;
+  }
+}
+
+/* One turn for the ring, and one back for each logo on it. */
+@keyframes orbit {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@utility orbit {
+  animation: orbit 48s linear infinite;
+}
+
+@utility orbit-back {
+  animation: orbit 48s linear infinite reverse;
+}
+
+[data-paused] :is(.orbit, .orbit-back) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit,
+  .orbit-back {
+    animation: none;
+  }
+}
+
+/* Shows a line of monospace text letter by letter. */
+@keyframes typed-line {
+  from {
+    max-width: 0;
+  }
+  to {
+    max-width: 24ch;
+  }
+}
+
+@utility typed-line {
+  animation: typed-line 1.4s steps(24) both;
+}
+
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* Hover motion. Touch screens skip it, and reduced motion keeps only the color change. */
+@utility hover-lift {
+  transition:
+    translate 220ms var(--ease-out-soft),
+    scale 220ms var(--ease-out-soft),
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 220ms,
+    color 150ms;
+
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) {
+      &:hover {
+        translate: 0 -2px;
+      }
+    }
+    &:active {
+      translate: 0 0;
+      scale: 0.97;
+    }
+  }
+}
+
+@utility hover-pop {
+  transition:
+    translate 260ms var(--ease-spring),
+    scale 260ms var(--ease-spring),
+    background-color 150ms,
+    color 150ms;
+
+  @media (prefers-reduced-motion: no-preference) {
+    @media (hover: hover) {
+      &:hover {
+        translate: 0 -3px;
+        scale: 1.08;
+      }
+    }
+    &:active {
+      translate: 0 0;
+      scale: 0.94;
+    }
+  }
+}
+
+@utility film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.45;
+}
+
+@utility glass {
+  background: var(--glass-solid);
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    background: var(--glass);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    background: var(--glass-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
