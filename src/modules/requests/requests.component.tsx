@@ -2,12 +2,14 @@ import { apiUrl } from '@/modules/account';
 import { DesignPreview } from '@/modules/inspirations';
 import { RequestForm } from './request-form.component';
 import { useRequestForm } from './request-form.hook';
+import { addressOf, isWebsite } from './requests.check';
 import { requestsStyles as styles } from './requests.styles';
 
 /** Where people ask us to show their design, and see beside it how it will look. */
 export function Requests() {
   const request = useRequestForm();
   const { draft, picture } = request;
+  const profile = addressOf(draft.makerUrl);
 
   return (
     <article className={styles.page}>
@@ -25,6 +27,7 @@ export function Requests() {
             <DesignPreview
               title={draft.title}
               by={draft.maker}
+              link={isWebsite(profile) ? profile : null}
               picture={picture?.preview ?? null}
               video={picture?.video?.preview ?? null}
             />

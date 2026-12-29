@@ -31,7 +31,10 @@ export function DesignCounts({ slug, title }: { slug: string; title: string }) {
   return (
     <div className={styles.counts}>
       {!counts && !failed && (
-        <span aria-hidden className={`${styles.bar} mx-1.5 h-3 w-9 motion-safe:animate-pulse`} />
+        <span
+          aria-hidden
+          className={`${styles.softBar} mx-1.5 h-3 w-9 motion-safe:animate-pulse`}
+        />
       )}
       {counts && (
         <span title="Counted once a day for each visitor" className={styles.views}>

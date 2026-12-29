@@ -47,13 +47,18 @@ test('a request goes from the form, over the review, to the home page', async ({
   await page.goto('/?show=inspirational');
   const card = page.locator('#showcase').getByRole('listitem').filter({ hasText: lamp });
   await expect(card).toContainText('By Kat Studio');
-  await expect(card.getByRole('link', { name: /^By Kat Studio/ })).toHaveAttribute(
+  await expect(card.getByRole('link', { name: `${lamp}: Visit their site` })).toHaveAttribute(
     'href',
     'https://social.design/@kat',
   );
   await card.scrollIntoViewIfNeeded();
   await expect
-    .poll(() => card.locator('img').evaluate((image: HTMLImageElement) => image.naturalWidth))
+    .poll(() =>
+      card
+        .locator('img')
+        .first()
+        .evaluate((image: HTMLImageElement) => image.naturalWidth),
+    )
     .toBe(1440);
 
   // Everyone who looks counts once, also after a reload.

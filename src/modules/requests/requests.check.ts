@@ -8,7 +8,7 @@ export function addressOf(text: string): string {
   return address === '' || /^[a-z][a-z0-9+.-]*:/i.test(address) ? address : `https://${address}`;
 }
 
-const isWebsite = (text: string) =>
+export const isWebsite = (text: string) =>
   URL.canParse(text) &&
   new URL(text).protocol === 'https:' &&
   /\.[a-z][a-z0-9-]+$/.test(new URL(text).hostname);
