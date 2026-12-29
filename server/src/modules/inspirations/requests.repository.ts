@@ -1,5 +1,7 @@
 import type { Queryable } from '../../database/database.ts';
-import type { PictureType } from './inspirations.input.ts';
+import type { PictureType, VideoType } from './inspirations.input.ts';
+import { HAS_VIDEO } from './inspirations.repository.ts';
+import type { ByteRange } from './inspirations.range.ts';
 import type { Design, NewRequest, Review } from './inspirations.schema.ts';
 
 const MOST_SHOWN = 20;
@@ -14,29 +16,34 @@ export async function countWaiting(db: Queryable, userId: string): Promise<numbe
   return rows[0]?.count ?? 0;
 }
 
-/** Returns false when the design is already here, or waiting. */
 export async function addRequest(
   db: Queryable,
   userId: string,
   slug: string,
-  { title, url, idea, maker, makerUrl, picture }: NewRequest,
+  { title, maker, makerUrl, picture, video }: NewRequest,
 ) {
-  const { rowCount } = await db.query(
+  const { rows } = await db.query<{ id: string }>(
     `with added as (
-       insert into inspirations (slug, source, user_id, title, url, idea, maker, maker_url)
-       values ($1, 'community', $2, $3, $4, $5, $6, $7)
-       on conflict (lower(url)) where status <> 'declined' do nothing returning id
+       insert into inspirations (slug, source, user_id, title, maker, maker_url)
+       values ($1, 'community', $2, $3, $4, $5)
+       returning id
      )
-     insert into inspiration_pictures (inspiration_id, type, bytes) select id, $8, $9 from added`,
-    [slug, userId, title, url, idea, maker, makerUrl, picture.type, picture.bytes],
+     insert into inspiration_pictures (inspiration_id, type, bytes) select id, $6, $7 from added
+     returning inspiration_id as id`,
+    [slug, userId, title, maker, makerUrl, picture.type, picture.bytes],
   );
-  return rowCount === 1;
+  const id = rows[0]?.id;
+  if (id && video) {
+    await db.query(
+      'insert into inspiration_videos (inspiration_id, type, bytes) values ($1, $2, $3)',
+      [id, video.type, video.bytes],
+    );
+  }
 }
 
 interface RequestRow {
   slug: string;
   title: string;
-  url: string;
   status: 'pending' | 'approved' | 'declined';
   reason: string | null;
   createdAt: Date;
@@ -44,7 +51,7 @@ interface RequestRow {
 
 export async function listRequests(db: Queryable, userId: string): Promise<RequestRow[]> {
   const { rows } = await db.query<RequestRow>(
-    `select slug, title, url, status, reason, created_at as "createdAt" from inspirations
+    `select slug, title, status, reason, created_at as "createdAt" from inspirations
      where user_id = $1 order by created_at desc limit $2`,
     [userId, MOST_SHOWN],
   );
@@ -54,7 +61,7 @@ export async function listRequests(db: Queryable, userId: string): Promise<Reque
 /** Who has waited longest comes first. */
 export async function listWaiting(db: Queryable): Promise<Omit<Design, 'likes' | 'views'>[]> {
   const { rows } = await db.query<Omit<Design, 'likes' | 'views'>>(
-    `select slug, title, url, idea, maker as by, maker_url as "byUrl"
+    `select slug, title, url, idea, maker as by, maker_url as "byUrl", ${HAS_VIDEO}
      from inspirations where status = 'pending'
      order by created_at, id limit $1`,
     [MOST_SHOWN],
@@ -77,6 +84,7 @@ export async function decide(db: Queryable, adminId: string, slug: string, revie
   if (id && !approved) {
     // What we don't show, we don't keep.
     await db.query('delete from inspiration_pictures where inspiration_id = $1', [id]);
+    await db.query('delete from inspiration_videos where inspiration_id = $1', [id]);
   }
   return id !== undefined;
 }
@@ -93,4 +101,30 @@ export async function findPicture(db: Queryable, slug: string) {
     [slug],
   );
   return rows[0] ?? null;
+}
+
+/** Everything about a video but the video. */
+export async function findVideo(db: Queryable, slug: string) {
+  const { rows } = await db.query<{
+    id: string;
+    type: VideoType;
+    size: number;
+    userId: string | null;
+    isPublic: boolean;
+  }>(
+    `select id, type, octet_length(bytes) as size, user_id as "userId",
+       status = 'approved' as "isPublic"
+     from inspirations join inspiration_videos on inspiration_id = id where slug = $1`,
+    [slug],
+  );
+  return rows[0] ?? null;
+}
+
+/** Reads one part, both ends included. Null when the video is gone by now. */
+export async function readVideo(db: Queryable, id: string, { from, to }: ByteRange) {
+  const { rows } = await db.query<{ bytes: Buffer }>(
+    'select substring(bytes from $2 for $3) as bytes from inspiration_videos where inspiration_id = $1',
+    [id, from + 1, to - from + 1],
+  );
+  return rows[0]?.bytes ?? null;
 }

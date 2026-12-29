@@ -6,9 +6,8 @@ export const siteHeaderStyles = {
   search: 'flex justify-center',
   end: 'flex items-center justify-end gap-2',
   brand:
-    'group inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-full font-semibold whitespace-nowrap',
-  brandName: 'sr-only md:not-sr-only',
-  mark: 'size-7 shrink-0 transition-transform duration-300 ease-spring motion-safe:group-hover:-rotate-8 motion-safe:group-hover:scale-110',
+    'inline-flex min-h-11 shrink-0 items-center rounded-lg transition-opacity duration-200 hover:opacity-70',
+  name: 'text-[1.5rem] sm:text-[1.75rem]',
   nav: 'hidden items-center xl:flex',
   link: 'inline-flex min-h-11 items-center rounded-full px-3 text-small text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground',
   status: 'hidden items-center gap-2 text-small whitespace-nowrap 2xl:inline-flex',

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { person, server } from './person';
@@ -5,15 +6,11 @@ import { showTheme } from './show-theme';
 
 /** Logs in as someone other than Ada, whose account the other tests use at the same time. */
 async function fill(page: Page, title: string) {
-  await page.getByLabel('Picture of the design').setInputFiles('public/art/flower.webp');
+  await page.getByLabel('Picture or video of the design').setInputFiles('public/art/flower.webp');
   await expect(page.getByAltText('What you chose')).toBeVisible();
   await page.getByLabel('Name', { exact: true }).fill(title);
-  await page
-    .getByLabel('Address', { exact: true })
-    .fill(`https://${title.toLowerCase().replaceAll(' ', '-')}.design`);
   await page.getByLabel('Your name or studio').fill('Kat Studio');
   await page.getByLabel('Social link (optional)').fill('social.design/@kat');
-  await page.getByLabel('What makes it special?').fill('The light moves with the time of day');
   await page.getByRole('checkbox', { name: /^I made this/ }).check();
 }
 
@@ -24,10 +21,9 @@ test('a request goes from the form, over the review, to the home page', async ({
   // The server takes each address only once.
   const lamp = `Night lamp ${repeatEachIndex}${retry}`;
   const maker = await person(browser, 'katherine', '/request/');
-  const mine = maker.getByRole('listitem').filter({ hasText: lamp });
   await fill(maker, lamp);
   await maker.getByRole('button', { name: 'Send request' }).click();
-  await expect(mine).toContainText('We’re looking at it');
+  await expect(maker.getByText(/^Thank you/)).toBeVisible();
 
   const admin = await person(browser, 'admin', '/');
   await admin.getByRole('banner').getByRole('button', { name: 'Components', exact: true }).click();
@@ -39,16 +35,14 @@ test('a request goes from the form, over the review, to the home page', async ({
   await expect
     .poll(() => picture.evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBe(1440);
+  const slug = (await picture.getAttribute('src'))?.split('/').at(-2);
   await admin.getByRole('button', { name: `Approve ${lamp}` }).click();
   await expect(admin.getByText(`${lamp} is now under Inspirational.`)).toBeVisible();
-  await maker.reload();
-  await expect(mine).toContainText('On the website');
 
-  // The person can send others straight to it.
-  const post = await mine.getByRole('link', { name: /^Share on X/ }).getAttribute('href');
-  await page.goto(new URL(post ?? '').searchParams.get('url') ?? '');
+  // A link can lead others straight to it.
+  await page.goto(`/inspirational/?design=${slug}`);
   const shared = page.getByRole('region', { name: 'Shared with you' });
-  await expect(shared.getByRole('link', { name: new RegExp(`^${lamp}`) })).toBeVisible();
+  await expect(shared.getByText(lamp, { exact: true })).toBeVisible();
 
   await page.goto('/?show=inspirational');
   const card = page.locator('#showcase').getByRole('listitem').filter({ hasText: lamp });
@@ -101,9 +95,50 @@ test('a like without a login opens the login', async ({ page }) => {
 test('a file that is no picture is explained', async ({ page }) => {
   await page.goto('/request/');
   await page
-    .getByLabel('Picture of the design')
+    .getByLabel('Picture or video of the design')
     .setInputFiles({ name: 'fake.png', mimeType: 'image/png', buffer: Buffer.from('hello') });
   await expect(page.getByText(/isn’t a picture we can read/)).toBeVisible();
+});
+
+test('a video goes from the form to its card, without what was noted in it', async ({ browser }, {
+  repeatEachIndex,
+  retry,
+}) => {
+  const name = `Moving clock ${repeatEachIndex}${retry}`;
+  const maker = await person(browser, 'dorothy', '/request/');
+  await fill(maker, name);
+  const chosen = maker.getByLabel('Picture or video of the design');
+  await chosen.setInputFiles('tests/e2e/files/long.mp4');
+  await expect(maker.getByText('Use a video of up to 30 seconds.')).toBeVisible();
+  await chosen.setInputFiles('tests/e2e/files/clock.mp4');
+  await expect(maker.getByText('Looks good')).toBeVisible();
+  const sending = maker.waitForRequest(
+    (asked) => asked.method() === 'POST' && asked.url().endsWith('/requests'),
+  );
+  await maker.getByRole('button', { name: 'Send request' }).click();
+  const [, sent = ''] =
+    /"video":\{"type":"video\/mp4","data":"([^"]+)"/.exec((await sending).postData() ?? '') ?? [];
+  const bytes = Buffer.from(sent, 'base64');
+  expect(bytes.length).toBeGreaterThan(1000);
+  expect(readFileSync('tests/e2e/files/clock.mp4').includes('Secret title')).toBe(true);
+  expect(bytes.includes('Secret title')).toBe(false);
+  await expect(maker.getByText(/^Thank you/)).toBeVisible();
+
+  const admin = await person(browser, 'admin', '/review/');
+  await expect(admin.getByLabel(`Sent for ${name}`)).toBeVisible();
+  await admin.getByRole('button', { name: `Approve ${name}` }).click();
+  await expect(admin.getByText(`${name} is now under Inspirational.`)).toBeVisible();
+
+  await maker.goto('/inspirational/');
+  const card = maker.getByRole('listitem').filter({ hasText: name });
+  await expect(card.locator('video')).toHaveCount(0);
+  await card.getByRole('button', { name: `Play the video of ${name}` }).focus();
+  await maker.keyboard.press('Enter');
+  await expect
+    .poll(() => card.locator('video').evaluate((video: HTMLVideoElement) => video.currentTime))
+    .toBeGreaterThan(0.2);
+  await maker.keyboard.press('Enter');
+  await expect(card.locator('video')).toHaveCount(0);
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {

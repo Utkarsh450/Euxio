@@ -10,12 +10,21 @@ export const inspirationsStyles = {
   groupTitle: 'text-[1.375rem] font-semibold tracking-tight',
   grid: `mt-4 ${grid} xl:grid-cols-3`,
   tabGrid: `mt-6 ${grid} lg:mt-0 xl:grid-cols-3`,
-  card: 'flex min-w-0 flex-col rounded-[24px] bg-muted p-2',
+  card: 'relative flex min-w-0 flex-col rounded-[24px] bg-muted p-2',
   link: 'group flex flex-col rounded-[18px]',
+  /* A card without a text is as high as its neighbors. Its picture takes the room. */
+  tall: 'relative grow',
+  credit: 'flex min-w-0 flex-col',
   frame:
-    'block aspect-[16/10] overflow-hidden rounded-[18px] bg-secondary ring-1 ring-foreground/6 ring-inset',
+    'relative block aspect-[16/10] overflow-hidden rounded-[18px] bg-secondary ring-1 ring-foreground/6 ring-inset',
   picture:
     'size-full object-cover object-top transition duration-500 ease-out-soft motion-safe:group-hover:scale-[1.03]',
+  video:
+    'absolute inset-0 size-full object-cover object-top transition-opacity duration-300 ease-out-soft',
+  /* In the corner that designs use least. It is small, with room around it for fingers. */
+  play: 'group/play absolute right-1 bottom-1 inline-flex size-11 cursor-pointer items-center justify-center rounded-full',
+  playFace:
+    'inline-flex size-8 items-center justify-center rounded-full bg-black/55 text-white ring-1 ring-white/15 backdrop-blur-md transition duration-150 group-hover/play:bg-black/80 motion-safe:group-active/play:scale-92',
   /* Fades in over the gray frame, which waits in its size. */
   waiting: 'data-loading:opacity-0',
   letter:
@@ -37,9 +46,9 @@ export const inspirationsStyles = {
   made: 'mt-3.5 flex flex-wrap gap-1.5 px-2.5',
   chip: 'inline-flex min-h-8 items-center rounded-full border border-border bg-raised px-3 text-caption font-medium transition-colors duration-150 hover:border-foreground',
   foot: 'mt-auto flex min-h-13 items-center justify-between gap-3 pt-2 pl-2.5',
-  by: 'min-w-0 truncate text-small text-muted-foreground',
+  by: 'max-w-full min-w-0 truncate text-small text-muted-foreground',
   byLink:
-    'inline-flex min-h-11 items-center transition-colors duration-150 hover:text-foreground hover:underline',
+    'relative flex max-w-full min-w-0 text-small text-muted-foreground transition-colors duration-150 before:absolute before:-inset-x-2 before:-inset-y-3 hover:text-foreground hover:underline',
   counts:
     'relative flex shrink-0 items-center gap-0.5 text-small text-muted-foreground tabular-nums',
   views: 'inline-flex min-h-11 items-center gap-1.5 px-1.5',

@@ -301,6 +301,27 @@
   opacity: 0.45;
 }
 
+/* For everything that opens over the page: menus, the search, dialogs. Black in the dark theme, with
+   thin lines and quiet grays. The parts inside use the usual names and get these colors. */
+@utility floating {
+  --foreground: light-dark(#1d1d1f, #ededef);
+  --card: light-dark(#ffffff, #000000);
+  --card-foreground: var(--foreground);
+  --raised: light-dark(#ffffff, #141415);
+  --muted: light-dark(#f5f5f7, #0f0f10);
+  --muted-foreground: light-dark(#6e6e73, #85858a);
+  --secondary: light-dark(#ececf0, #1a1a1c);
+  --border: light-dark(#dcdce1, #29292b);
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+
+  @media (prefers-contrast: more) {
+    --muted-foreground: light-dark(#424245, #d2d2d7);
+    --border: light-dark(#6e6e73, #a1a1a6);
+  }
+}
+
 @utility glass {
   background: var(--glass-solid);
 

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { siteConfig } from '@/shared/config/site.config';
-import { SiteMark } from '../site-mark';
+import { SiteName } from '../site-name';
 import { siteFooterStyles as styles } from './site-footer.styles';
 
 type FooterItem = { label: string; to: string } | { label: string; element: ReactNode };
@@ -27,8 +27,7 @@ export function SiteFooter({ groups, social, note }: SiteFooterProps) {
       <div className={styles.inner}>
         <div>
           <Link to="/" className={styles.brand}>
-            <SiteMark className={styles.mark} />
-            {siteConfig.name}
+            <SiteName className={styles.name} />
           </Link>
           <p className={styles.description}>{siteConfig.description}</p>
           {social && <div className={styles.socials}>{social}</div>}

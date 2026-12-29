@@ -4,8 +4,6 @@ import { webOrigin } from './test-env.ts';
 
 export const design = (more: object = {}) => ({
   title: 'Glass clock',
-  url: 'https://ada.design/clock',
-  idea: 'A clock where the light moves',
   maker: 'Ada Studio',
   makerUrl: 'https://social.design/@ada',
   picture: { type: 'image/webp', data: webp().toString('base64') },

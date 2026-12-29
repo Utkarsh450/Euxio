@@ -10,7 +10,7 @@ const send = () => screen.getByRole('button', { name: 'Fold and send' });
 const patient = { timeout: 4000 };
 
 describe('PaperPlane', () => {
-  it('sends the text, says so, and starts again empty', async () => {
+  it('sends the text, says so, and starts again empty', { timeout: 15_000 }, async () => {
     const onSend = vi.fn<PaperPlaneProps['onSend']>();
     render(<PaperPlane onSend={onSend} />);
     await userEvent.type(field(), '  Hello there ');

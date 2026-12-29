@@ -21,7 +21,17 @@ interface RequestsOptions {
   cache: Cache;
 }
 
+/** In milliseconds. A video takes a while on a slow connection. */
+const UPLOAD_IN = 125_000;
+
 const perMinute = (max: number) => ({ rateLimit: { max, timeWindow: '1 minute' } });
+
+const fileHeaders = (isPublic: boolean) => ({
+  // A day at most, so one that we take down is soon gone everywhere.
+  'cache-control': isPublic ? 'public, max-age=86400' : 'private, no-store',
+  // The website has another address on the same site.
+  'cross-origin-resource-policy': 'same-site',
+});
 
 /* oxlint-disable oxc/no-async-endpoint-handlers -- Fastify waits for them, Express would not */
 
@@ -42,6 +52,7 @@ export const requestsRoutes: FastifyPluginAsyncZod<RequestsOptions> = async (
     {
       schema: { body: requestBody, response: { 204: z.null() } },
       bodyLimit: REQUEST_BYTES,
+      handlerTimeout: UPLOAD_IN,
       config: perMinute(10),
       // Before the body is read, so nobody can make us read large ones without a login.
       onRequest: async (request) => {
@@ -86,15 +97,23 @@ export const requestsRoutes: FastifyPluginAsyncZod<RequestsOptions> = async (
     async (request, reply) => {
       const find = async () => findUser(request);
       const { type, bytes, isPublic } = await requests.picture(request.params.slug, find);
-      return (
-        reply
-          .type(type)
-          // A day at most, so one that we take down is soon gone everywhere.
-          .header('cache-control', isPublic ? 'public, max-age=86400' : 'private, no-store')
-          // The website has another address on the same site.
-          .header('cross-origin-resource-policy', 'same-site')
-          .send(bytes)
-      );
+      return reply.type(type).headers(fileHeaders(isPublic)).send(bytes);
+    },
+  );
+
+  app.get(
+    '/inspirations/:slug/video',
+    { schema: { params: slugParams }, config: perMinute(600) },
+    async (request, reply) => {
+      const find = async () => findUser(request);
+      const { slug } = request.params;
+      const video = await requests.video(slug, find, request.headers.range);
+      const { type, bytes, size, from, to, isPart, isPublic } = video;
+      if (isPart) reply.code(206).header('content-range', `bytes ${from}-${to}/${size}`);
+      return reply
+        .type(type)
+        .headers({ ...fileHeaders(isPublic), 'accept-ranges': 'bytes' })
+        .send(bytes);
     },
   );
 };

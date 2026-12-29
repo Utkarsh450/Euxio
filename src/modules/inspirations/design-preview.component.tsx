@@ -1,16 +1,19 @@
-import { ArrowUpRight, Eye, Heart, Image } from 'lucide-react';
+import { Eye, Heart, Image } from 'lucide-react';
+import { useReducedMotion } from '@/shared/lib/use-reduced-motion';
+import { DesignVideo } from './design-video.component';
 import { inspirationsStyles as styles } from './inspirations.styles';
 
 interface DesignPreviewProps {
   title: string;
-  idea: string;
   by: string;
   /** The address of a picture, or null before one is chosen. */
   picture: string | null;
+  video?: string | null;
 }
 
 /** How a design will look on the website. What is still missing shows as an empty bar. */
-export function DesignPreview({ title, idea, by, picture }: DesignPreviewProps) {
+export function DesignPreview({ title, by, picture, video }: DesignPreviewProps) {
+  const wantsCalm = useReducedMotion();
   return (
     <div className={styles.card}>
       <div className={styles.frame}>
@@ -21,17 +24,16 @@ export function DesignPreview({ title, idea, by, picture }: DesignPreviewProps) 
             <Image className="size-6 opacity-50" />
           </span>
         )}
+        {video && !wantsCalm && <DesignVideo key={video} src={video} />}
       </div>
-      <div className={styles.cardHead}>
-        <span className={styles.name}>
-          {title.trim() || <span className={`${styles.bar} h-4 w-32`} />}
-        </span>
-        <ArrowUpRight className={styles.arrow} />
-      </div>
-      <p className={styles.idea}>{idea.trim() || <span className={`${styles.bar} h-3 w-48`} />}</p>
       <div className={styles.foot}>
-        <span className={styles.by}>
-          {by.trim() ? `By ${by.trim()}` : <span className={`${styles.bar} h-3 w-20`} />}
+        <span className={styles.credit}>
+          <span className={styles.name}>
+            {title.trim() || <span className={`${styles.bar} h-4 w-32`} />}
+          </span>
+          <span className={styles.by}>
+            {by.trim() ? `By ${by.trim()}` : <span className={`${styles.bar} h-3 w-20`} />}
+          </span>
         </span>
         <span className={styles.counts}>
           <span className={styles.views}>

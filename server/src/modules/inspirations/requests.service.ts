@@ -3,6 +3,7 @@ import type { Database } from '../../database/database.ts';
 import { AppError } from '../../shared/app-error.ts';
 import { makeSlug } from '../../shared/slug.ts';
 import type { User } from '../users/users.schema.ts';
+import { readRange } from './inspirations.range.ts';
 import type { NewRequest, OwnRequest, Review } from './inspirations.schema.ts';
 import { forgetLists } from './inspirations.service.ts';
 import {
@@ -10,12 +11,23 @@ import {
   countWaiting,
   decide,
   findPicture,
+  findVideo,
   listRequests,
   listWaiting,
+  readVideo,
 } from './requests.repository.ts';
 
 /** Enough for one person, and few enough that we can look at every one. */
 export const MOST_WAITING = 3;
+
+type FindUser = () => Promise<User | null>;
+
+/** Everyone sees what is approved. Before that, only who asked and who decides. */
+async function maySee(file: { isPublic: boolean; userId: string | null }, findUser: FindUser) {
+  if (file.isPublic) return true;
+  const user = await findUser();
+  return user !== null && (user.role === 'admin' || user.id === file.userId);
+}
 
 export function makeRequests(database: Database, cache: Cache) {
   return {
@@ -28,9 +40,7 @@ export function makeRequests(database: Database, cache: Cache) {
             'Wait until we looked at the others',
           );
         }
-        if (!(await addRequest(client, userId, makeSlug(request.title), request))) {
-          throw new AppError(409, 'already_here', 'This design is already here, or waiting');
-        }
+        await addRequest(client, userId, makeSlug(request.title), request);
       });
     },
     async own(userId: string): Promise<OwnRequest[]> {
@@ -45,13 +55,24 @@ export function makeRequests(database: Database, cache: Cache) {
       if (!isDone) throw new AppError(404, 'no_such_request', 'This request is not waiting');
       await forgetLists(cache);
     },
-    /** Everyone sees approved ones. Before that, only who asked and who decides. */
-    async picture(slug: string, findUser: () => Promise<User | null>) {
+    async picture(slug: string, findUser: FindUser) {
       const picture = await findPicture(database, slug);
-      if (picture?.isPublic) return picture;
-      const user = picture ? await findUser() : null;
-      if (picture && user && (user.role === 'admin' || user.id === picture.userId)) return picture;
+      if (picture && (await maySee(picture, findUser))) return picture;
       throw new AppError(404, 'no_such_picture', 'There is no such picture');
+    },
+    /** The part of a video that a browser asks for, or all of it. */
+    async video(slug: string, findUser: FindUser, rangeHeader?: string) {
+      const video = await findVideo(database, slug);
+      if (video && (await maySee(video, findUser))) {
+        const range = readRange(rangeHeader, video.size);
+        if (range === 'outside') {
+          throw new AppError(416, 'no_such_part', 'The video is shorter than that');
+        }
+        const part = range ?? { from: 0, to: video.size - 1 };
+        const bytes = await readVideo(database, video.id, part);
+        if (bytes) return { ...video, ...part, bytes, isPart: range !== null };
+      }
+      throw new AppError(404, 'no_such_video', 'There is no such video');
     },
   };
 }

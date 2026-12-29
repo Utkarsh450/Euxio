@@ -13,7 +13,7 @@ export function HeaderActions() {
       <Link
         to="/request"
         title="Ask us to show your design"
-        className="group inline-flex min-h-11 min-w-11 hover-pop items-center justify-center gap-2 rounded-full bg-muted px-4 text-small font-medium hover:bg-secondary max-md:px-0"
+        className="group inline-flex min-h-11 min-w-11 hover-pop items-center justify-center gap-2 rounded-full bg-muted px-4 text-small font-medium hover:bg-secondary max-[340px]:hidden max-md:px-0"
       >
         <Send
           aria-hidden

@@ -3,21 +3,20 @@ import { ResponseError, useAccountName, useIsLoggedIn, useOpenLogin } from '@/mo
 import { sendRequest } from './requests.api';
 import { check, limits, messageFor } from './requests.check';
 import { PictureError, preparePicture } from './requests.picture';
+import { isVideoFile, prepareVideo } from './requests.video';
 import type { Draft, Field, Problems, ReadyPicture } from './requests.types';
 
 /** Without a maker of their own, people get the name of their account. */
 type Written = Omit<Draft, 'maker'> & { maker: string | null };
 const empty: Written = {
   title: '',
-  url: '',
-  idea: '',
   maker: null,
   makerUrl: '',
   mayShow: false,
 };
 
 /** The form keeps what people wrote through a login and through every failure. */
-export function useRequestForm(onSent: () => void) {
+export function useRequestForm() {
   const form = useRef<HTMLFormElement>(null);
   const [written, setWritten] = useState(empty);
   const accountName = useAccountName();
@@ -46,12 +45,12 @@ export function useRequestForm(onSent: () => void) {
     setStep('preparing');
     clear('picture');
     try {
-      const ready = await preparePicture(file);
+      const ready = await (isVideoFile(file) ? prepareVideo(file) : preparePicture(file));
       if (mine === turn.current) setPicture(ready);
     } catch (error) {
       if (mine !== turn.current) return;
       setPicture(null);
-      const text = error instanceof PictureError ? error.message : 'The picture can’t be read.';
+      const text = error instanceof PictureError ? error.message : 'This file can’t be read.';
       setProblems((now) => ({ ...now, picture: text }));
     }
     if (mine === turn.current) setStep('writing');
@@ -78,7 +77,6 @@ export function useRequestForm(onSent: () => void) {
       setWritten({ ...empty, maker: draft.maker, makerUrl: draft.makerUrl });
       setPicture(null);
       setStep('sent');
-      onSent();
     } catch (error) {
       setFailure(messageFor(error instanceof ResponseError ? error.code : null));
       setStep('writing');

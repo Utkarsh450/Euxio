@@ -46,23 +46,14 @@ export const requestsStyles = {
     'flex items-start gap-2 text-small text-destructive not-empty:mt-3 not-empty:rounded-[18px] not-empty:bg-destructive/8 not-empty:p-4',
   sent: 'flex items-start gap-2 text-small text-success not-empty:mt-3 not-empty:rounded-[18px] not-empty:bg-success/10 not-empty:p-4',
 
-  section: 'mx-auto mt-20 max-w-[640px]',
-  heading: 'text-center text-[1.375rem] font-semibold tracking-tight',
-  rows: 'mt-5 grid gap-2.5',
-  row: 'flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[18px] bg-muted px-4 py-3',
   reason: 'text-small text-pretty wrap-anywhere text-muted-foreground',
-  status:
-    'shrink-0 rounded-full bg-raised px-3 py-1 text-caption font-medium data-[status=approved]:text-success',
   bar: 'block rounded-full bg-foreground/8',
 
   message: 'block text-center text-small text-muted-foreground not-empty:mt-3',
   reviews: 'mt-10 grid items-start gap-5 md:grid-cols-2',
-  share: 'mt-1.5 flex flex-wrap items-center gap-x-5 text-small',
-  shareButton:
-    'inline-flex min-h-11 cursor-pointer items-center gap-2 text-muted-foreground transition-colors duration-150 hover:text-foreground',
-  shareIcon: 'size-3.5',
   review: 'rounded-[24px] bg-muted p-2',
   frame: 'block aspect-[16/10] overflow-hidden rounded-[18px] bg-secondary',
+  video: 'size-full object-contain',
   reviewBody: 'px-2.5 pt-4 pb-2.5',
   reviewLinks: 'mt-2 flex flex-wrap gap-x-5 text-small',
   link: 'inline-flex min-h-11 items-center wrap-anywhere text-link hover:underline',

@@ -11,7 +11,7 @@ interface PictureFieldProps {
   onChoose: (file: File | undefined) => void;
 }
 
-/** Choose a picture, or drop one on it: the input covers all of it, and browsers do the rest. */
+/** Choose a picture or a video, or drop one on it: the input covers all of it, and browsers do the rest. */
 export function PictureField({ picture, problem, busy, onChoose }: PictureFieldProps) {
   const id = useId();
   const [over, setOver] = useState(false);
@@ -21,8 +21,8 @@ export function PictureField({ picture, problem, busy, onChoose }: PictureFieldP
         <input
           type="file"
           name="picture"
-          accept="image/png,image/jpeg,image/webp"
-          aria-label="Picture of the design"
+          accept="image/png,image/jpeg,image/webp,video/mp4,video/quicktime,video/webm"
+          aria-label="Picture or video of the design"
           aria-invalid={problem !== undefined}
           aria-describedby={problem && `${id}-problem`}
           onChange={(event) => {
@@ -43,10 +43,12 @@ export function PictureField({ picture, problem, busy, onChoose }: PictureFieldP
           )}
         </span>
         <span className={styles.dropText}>
-          <span className={styles.dropTitle}>{picture ? 'Looks good' : 'Add a picture'}</span>
+          <span className={styles.dropTitle}>
+            {picture ? 'Looks good' : 'Add a picture or video'}
+          </span>
           {picture
             ? 'Choose another, or drop it here.'
-            : 'Drop it here, or choose a PNG, JPEG or WebP.'}
+            : 'We shrink pictures to under 200 KB. Videos: up to 30 seconds and 8 MB.'}
         </span>
       </label>
       <Problem id={`${id}-problem`} text={problem} />

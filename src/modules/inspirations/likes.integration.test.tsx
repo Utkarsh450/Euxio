@@ -1,9 +1,10 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { ResponseError, useAccountId, useIsLoggedIn, useOpenLogin } from '@/modules/account';
+import { CommunityCard } from './community-card.component';
 import {
   fetchDesign,
   fetchDesigns,
@@ -41,6 +42,7 @@ const make = (at: number) => ({
   idea: 'The light moves',
   by: 'Ada',
   byUrl: null,
+  hasVideo: false,
   likes: 3,
   views: 1200,
 });
@@ -184,4 +186,41 @@ it('says when a shared design is gone, and stays quiet when nobody answers', asy
   vi.mocked(fetchDesign).mockRejectedValueOnce(new Error('Offline'));
   await open(<Inspirations />, '/inspirational/?design=made-9');
   expect(screen.queryByRole('region', { name: 'Shared with you' })).toBeNull();
+});
+
+it('plays a video with its button, and only then loads it', async () => {
+  const { container } = render(
+    <MemoryRouter>
+      <ul>
+        <CommunityCard design={{ ...make(1), url: null, idea: null, hasVideo: true }} />
+        <CommunityCard design={make(2)} />
+      </ul>
+    </MemoryRouter>,
+  );
+  expect(container.querySelector('video')).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Play the video of Made 2' })).toBeNull();
+  // With the keyboard: a mouse on the card plays it already.
+  screen.getByRole('button', { name: 'Play the video of Made 1' }).focus();
+  await userEvent.keyboard('{Enter}');
+  expect(container.querySelector('video')?.src).toContain('/inspirations/made-1/video');
+  await userEvent.keyboard('{Enter}');
+  expect(container.querySelector('video')).toBeNull();
+  await userEvent.hover(screen.getByText('Made 1'));
+  // When it can't be played, the picture stays.
+  fireEvent.error(container.querySelector('video') ?? container);
+  expect(container.querySelector('video')).toBeNull();
+  expect(screen.getByRole('button', { name: 'Play the video of Made 1' })).toBeVisible();
+});
+
+it('leads nowhere without an address, but still to its maker', () => {
+  const design = { ...make(1), url: null, idea: null, byUrl: 'https://social.design/@ada' };
+  render(
+    <ul>
+      <CommunityCard design={design} />
+    </ul>,
+  );
+  expect(screen.getByText('Made 1')).toBeVisible();
+  const [link, ...others] = screen.getAllByRole('link');
+  expect(link).toHaveAttribute('href', 'https://social.design/@ada');
+  expect(others).toEqual([]);
 });

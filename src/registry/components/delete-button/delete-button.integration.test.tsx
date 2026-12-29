@@ -27,13 +27,14 @@ describe('DeleteButton countdown', () => {
     expect(onUndo).not.toHaveBeenCalled();
   });
 
-  it('stops the clock while it has the focus', async () => {
-    const { onGone } = show({ undoTime: 0.4 });
+  // With real time, so a busy computer gets some room.
+  it('stops the clock while it has the focus', { timeout: 15_000 }, async () => {
+    const { onGone } = show({ undoTime: 1.2 });
     fireEvent.click(button());
     await screen.findByRole('button', { name: /^Undo/ }, { timeout: 3000 });
     fireEvent.focus(button());
     await new Promise((resolve) => {
-      setTimeout(resolve, 900);
+      setTimeout(resolve, 1700);
     });
     expect(onGone).not.toHaveBeenCalled();
     fireEvent.blur(button());

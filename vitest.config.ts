@@ -21,6 +21,7 @@ export default defineConfig({
           name: 'cli',
           environment: 'node',
           include: ['packages/**/*.integration.test.ts'],
+          globalSetup: ['./packages/cli/tests/build-library.ts'],
         },
       },
       {

@@ -358,7 +358,7 @@ for (const [scheme, width] of [
 
     await category.click();
     await dialog.getByRole('button', { name: 'Clear' }).click();
-    await expect(dialog.getByText('New', { exact: true })).toBeVisible();
+    await expect(dialog.getByText('Newest', { exact: true })).toBeVisible();
     // Opened again halfway through closing, it is simply open.
     await page.keyboard.press('Escape');
     await page.keyboard.press('ControlOrMeta+k');

@@ -27,7 +27,7 @@ const sections = [
   },
   {
     title: 'If you request a design',
-    text: 'We keep what you send: the name, address, text and picture, who made it with their social link, and our answer. We remove hidden details, such as the place, from the picture before it leaves your browser. If we approve it, everyone sees it with the name and link you gave. If we decline it, we delete the picture.',
+    text: 'We keep what you send: the name, the picture or video, who made it with their social link, and our answer. We remove hidden details, such as the place, from a picture or an MP4 video before it leaves your browser. If we approve it, everyone sees it with the name and link you gave. If we decline it, we delete the picture and the video.',
   },
   {
     title: 'If something breaks',

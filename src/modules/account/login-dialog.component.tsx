@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 import { Link } from 'react-router';
-import { SiteMark } from '@/shared/ui/site-mark';
+import { SiteName } from '@/shared/ui/site-name';
 import { problems } from './account.config';
 import { GoogleMark } from './google-mark.component';
 import { useLoginDialog } from './login-dialog.hook';
@@ -31,7 +31,7 @@ export function LoginDialog() {
         <button type="button" aria-label="Close" onClick={close} className={styles.close}>
           <X aria-hidden className="size-4.5" />
         </button>
-        <SiteMark className={styles.mark} />
+        <SiteName className={styles.name} />
         <h2 id="login-title" className={styles.title}>
           Log in or sign up
         </h2>

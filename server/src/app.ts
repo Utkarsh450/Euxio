@@ -37,7 +37,8 @@ export interface AppParts {
 
 /** In milliseconds. A visitor who sends slowly, or an answer that never comes, must not hold a place. */
 const HEADERS_IN = 10_000;
-const REQUEST_IN = 15_000;
+/** Long enough for a video of 8 MB on a slow connection. */
+const REQUEST_IN = 120_000;
 const ANSWER_IN = 25_000;
 const LOOK_EVERY = 2000;
 

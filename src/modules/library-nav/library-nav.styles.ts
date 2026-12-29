@@ -2,7 +2,7 @@ export const libraryNavStyles = {
   root: 'mx-auto max-w-[1840px] px-gutter pt-6 pb-band lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start lg:gap-10 lg:pt-8 xl:gap-12',
   /* A soft shade without an edge dims what falls behind the small names. */
   aside:
-    'mb-6 lg:before:absolute lg:before:-inset-x-6 lg:before:inset-y-2 lg:before:-z-10 lg:before:bg-background/75 lg:before:blur-2xl lg:sticky lg:top-24 lg:z-20 lg:mb-0',
+    'mb-6 lg:before:absolute lg:before:right-6 lg:before:-left-6 lg:before:inset-y-2 lg:before:-z-10 lg:before:bg-background/75 lg:before:blur-xl lg:sticky lg:top-24 lg:z-20 lg:mb-0',
   toggle:
     'flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-full bg-muted px-4 text-small font-medium lg:hidden',
   toggleArrow:
@@ -30,7 +30,7 @@ export const libraryNavStyles = {
   fresh:
     'rounded-full bg-[light-dark(#e2f6e8,#12301c)] px-1.5 text-[0.6875rem] leading-[1.125rem] font-medium text-[light-dark(#0b6b2b,#5fdc85)]',
 
-  peek: 'pointer-events-none absolute top-0 left-full z-1 ml-3 hidden w-76 flex-col rounded-[24px] border border-border/60 bg-[light-dark(#f5f5f7,#121214)] p-1.5 shadow-2xl shadow-black/25 lg:flex',
+  peek: 'pointer-events-none absolute top-0 left-full z-1 ml-3 hidden w-76 flex-col floating rounded-[24px] p-1.5 shadow-2xl shadow-black/25 lg:flex',
   peekFrame: 'min-h-0 flex-1 overflow-hidden rounded-[18px]',
   peekPicture: 'size-full object-cover',
   peekText: 'flex shrink-0 items-center justify-between gap-3 px-3 pt-2.5 pb-2 text-small',

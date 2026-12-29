@@ -21,17 +21,18 @@ function readCounts(value: unknown): (Counts & { slug: string })[] {
 
 function readDesign(value: unknown): (CommunityDesign & Counts)[] {
   if (!isRecord(value)) return [];
-  const { title, url, idea, by, byUrl } = value;
-  const isText = [title, url, idea, by].every((text) => typeof text === 'string');
-  // The address becomes a link, so it has to be one that is safe to follow.
-  if (!isText || !String(url).startsWith('https://')) return [];
+  const { title, url, idea, by, byUrl, hasVideo } = value;
+  const isText = [title, by].every((text) => typeof text === 'string');
+  if (!isText) return [];
   return readCounts(value).map((counts) => ({
     ...counts,
     title: String(title),
-    url: String(url),
-    idea: String(idea),
+    // The address becomes a link, so it has to be one that is safe to follow.
+    url: typeof url === 'string' && url.startsWith('https://') ? url : null,
+    idea: typeof idea === 'string' ? idea : null,
     by: String(by),
     byUrl: typeof byUrl === 'string' && byUrl.startsWith('https://') ? byUrl : null,
+    hasVideo: hasVideo === true,
   }));
 }
 
@@ -81,3 +82,5 @@ export async function sendViews(slugs: readonly string[]): Promise<void> {
 
 export const pictureUrl = (slug: string) =>
   `${apiUrl}/inspirations/${encodeURIComponent(slug)}/picture`;
+export const videoUrl = (slug: string) =>
+  `${apiUrl}/inspirations/${encodeURIComponent(slug)}/video`;

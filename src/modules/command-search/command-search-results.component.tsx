@@ -1,6 +1,6 @@
 import { PreviewPicture } from '@/shared/ui/preview-picture';
 import { commandSearchStyles } from './command-search.styles';
-import type { SearchItem } from './command-search.types';
+import type { SearchItem, SearchTopic } from './command-search.types';
 
 const styles = commandSearchStyles();
 
@@ -8,6 +8,7 @@ interface CommandSearchResultsProps {
   id: string;
   optionId: (index: number) => string;
   items: readonly SearchItem[];
+  topics: readonly SearchTopic[];
   active: number;
   /** Large pictures side by side, or rows with a description. */
   look: 'pictures' | 'rows';
@@ -20,6 +21,7 @@ export function CommandSearchResults({
   id,
   optionId,
   items,
+  topics,
   active,
   look,
   onPoint,
@@ -59,7 +61,12 @@ export function CommandSearchResults({
               <span className={styles.description()}>{item.description}</span>
             </span>
           ) : (
-            <span className={styles.cardName()}>{item.name}</span>
+            <>
+              <span className={styles.cardName()}>{item.name}</span>{' '}
+              <span className={styles.cardTopic()}>
+                {topics.find(({ value }) => value === item.topic)?.label}
+              </span>
+            </>
           )}
         </div>
       ))}

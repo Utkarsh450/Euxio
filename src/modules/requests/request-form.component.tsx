@@ -9,7 +9,7 @@ import { TextField } from './text-field.component';
 
 const labels = {
   writing: 'Send request',
-  preparing: 'Preparing the picture…',
+  preparing: 'Preparing the file…',
   sending: 'Sending…',
   sent: 'Send request',
 };
@@ -45,35 +45,14 @@ export function RequestForm({
           busy={step === 'preparing'}
           onChoose={(file) => void choose(file)}
         />
-        <div className={styles.pair}>
-          <TextField
-            name="title"
-            label="Name"
-            placeholder="Glass clock"
-            value={draft.title}
-            most={limits.title}
-            problem={problems.title}
-            onValueChange={(value) => change('title', value)}
-          />
-          <TextField
-            name="url"
-            label="Address"
-            kind="address"
-            placeholder="yourdesign.com"
-            value={draft.url}
-            problem={problems.url}
-            onValueChange={(value) => change('url', value)}
-          />
-        </div>
         <TextField
-          name="idea"
-          label="What makes it special?"
-          kind="lines"
-          placeholder="A clock where the light moves with the time"
-          value={draft.idea}
-          most={limits.idea}
-          problem={problems.idea}
-          onValueChange={(value) => change('idea', value)}
+          name="title"
+          label="Name"
+          placeholder="Glass clock"
+          value={draft.title}
+          most={limits.title}
+          problem={problems.title}
+          onValueChange={(value) => change('title', value)}
         />
       </fieldset>
       <fieldset aria-labelledby={`${id}-maker`} className={styles.group}>
@@ -140,7 +119,7 @@ export function RequestForm({
           {step === 'sent' && (
             <>
               <CircleCheck aria-hidden className={styles.problemIcon} />
-              Thank you. We’ll look at it, and you’ll see our answer below.
+              Thank you. We’ll look at it. If we approve it, it appears under Inspirational.
             </>
           )}
         </output>

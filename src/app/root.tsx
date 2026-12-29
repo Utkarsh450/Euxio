@@ -22,7 +22,8 @@ import '@/shared/styles/app.css';
 
 export function links() {
   return [
-    { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+    // No icon yet. Without this line browsers ask for one that isn't there.
+    { rel: 'icon', href: 'data:,' },
     {
       rel: 'preload',
       href: inter,

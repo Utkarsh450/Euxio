@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { askFor, design } from '../../../tests/inspirations.ts';
-import { webp } from '../../../tests/pictures.ts';
+import { mp4, webp } from '../../../tests/pictures.ts';
 import { makeTestApp, type TestApp } from '../../../tests/test-app.ts';
 
 let test: TestApp;
@@ -29,7 +29,6 @@ it('takes a request, lets an admin approve it, and then shows it to everyone', a
   expect(first).toMatchObject({
     title: 'Glass clock',
     by: 'Ada Studio',
-    url: 'https://ada.design/clock',
   });
   const decision = { decision: 'approve' };
   expect((await to.ask('PATCH', `/${first?.slug}`, admin, decision)).statusCode).toBe(204);
@@ -106,22 +105,10 @@ it('lets only admins decide', async () => {
   expect(await waiting()).toHaveLength(1);
 });
 
-it('takes the same design only once, also when it is one of our picks', async () => {
-  const bob = await to.person('bob');
-  await to.ask('POST', '/requests', ada, design());
-  for (const url of ['https://ADA.design/clock/#top', 'https://horizonx.so/']) {
-    // oxlint-disable-next-line no-await-in-loop -- one after another
-    const again = await to.ask('POST', '/requests', bob, design({ url }));
-    expect(again.statusCode).toBe(409);
-    expect(again.json()).toMatchObject({ error: { code: 'already_here' } });
-  }
-  expect((await test.database.query('select 1 from inspiration_pictures')).rowCount).toBe(1);
-});
-
 it('lets three wait, also when more arrive at the same moment', async () => {
   const sent = await Promise.all(
     [1, 2, 3, 4, 5].map(async (at) =>
-      to.ask('POST', '/requests', ada, design({ url: `https://ada.design/${at}` })),
+      to.ask('POST', '/requests', ada, design({ title: `Clock ${at}` })),
     ),
   );
   const statuses = sent.map(({ statusCode }) => statusCode);
@@ -131,8 +118,6 @@ it('lets three wait, also when more arrive at the same moment', async () => {
 
 it.each([
   ['no login', undefined, design(), 401],
-  ['an unsafe address', 'ada', design({ url: 'http://ada.design' }), 400],
-  ['a short idea', 'ada', design({ idea: 'Nice' }), 400],
   ['a long title', 'ada', design({ title: 'a'.repeat(61) }), 400],
   ['no permission to show it', 'ada', design({ mayShow: false }), 400],
   ['nobody to credit', 'ada', design({ maker: ' ' }), 400],
@@ -147,6 +132,19 @@ it.each([
     400,
   ],
   [
+    'a picture dressed up as a video',
+    'ada',
+    design({ video: { type: 'video/mp4', data: webp().toString('base64') } }),
+    400,
+  ],
+  [
+    'a video that is too large',
+    'ada',
+    design({ video: { type: 'video/mp4', data: mp4(8_000_001).toString('base64') } }),
+    400,
+  ],
+  ['more than we ever read', 'ada', design({ title: 'a'.repeat(11_000_000) }), 413],
+  [
     'an SVG',
     'ada',
     design({ picture: { type: 'image/svg+xml', data: webp().toString('base64') } }),
@@ -155,8 +153,8 @@ it.each([
   [
     'a huge picture',
     'ada',
-    design({ picture: { type: 'image/webp', data: webp(500_000).toString('base64') } }),
-    413,
+    design({ picture: { type: 'image/webp', data: webp(210_000).toString('base64') } }),
+    400,
   ],
 ])('refuses %s', async (_name, who, payload, status) => {
   const answer = await to.ask('POST', '/requests', who && ada, payload);
@@ -165,7 +163,7 @@ it.each([
 });
 
 it('takes the largest picture that is allowed', async () => {
-  const picture = { type: 'image/webp', data: webp(400_000).toString('base64') };
+  const picture = { type: 'image/webp', data: webp(200_000).toString('base64') };
   expect((await to.ask('POST', '/requests', ada, design({ picture }))).statusCode).toBe(204);
 });
 
@@ -185,4 +183,52 @@ it('gives one design to anyone with its link, but only while it is approved', as
   // Our own picks have no page of this kind.
   expect((await to.ask('GET', '/cue')).statusCode).toBe(404);
   expect((await to.ask('GET', '/Not_A_Name')).statusCode).toBe(400);
+});
+
+const video = (size?: number) => ({ type: 'video/mp4', data: mp4(size).toString('base64') });
+const videos = async () => (await test.database.query('select 1 from inspiration_videos')).rowCount;
+
+it('takes a video beside the picture, up to the largest, and shows it like the picture', async () => {
+  await to.ask('POST', '/requests', ada, design({ video: video(8_000_000) }));
+  const [first] = await waiting();
+  expect(first).toMatchObject({ hasVideo: true });
+  const path = `/${first?.slug}/video`;
+  const bob = await to.person('bob');
+  const statuses = await Promise.all(
+    [ada, admin, bob, undefined].map(async (who) => (await to.ask('GET', path, who)).statusCode),
+  );
+  expect(statuses).toEqual([200, 200, 404, 404]);
+
+  await to.ask('PATCH', `/${first?.slug}`, admin, { decision: 'approve' });
+  expect((await to.ask('GET', '')).json().designs).toMatchObject([{ hasVideo: true }]);
+  const shown = await to.ask('GET', path);
+  expect(shown.rawPayload.equals(mp4(8_000_000))).toBe(true);
+  expect(shown.headers).toMatchObject({
+    'content-type': 'video/mp4',
+    'accept-ranges': 'bytes',
+    'cache-control': 'public, max-age=86400',
+  });
+});
+
+it('sends the part of a video that a browser asks for', async () => {
+  const slug = await to.publish(ada, admin, { video: video(300) });
+  const get = async (range: string) =>
+    test.app.inject({ url: `/inspirations/${slug}/video`, headers: { range } });
+  const start = await get('bytes=0-1');
+  expect(start.statusCode).toBe(206);
+  expect(start.headers['content-range']).toBe('bytes 0-1/300');
+  expect(start.rawPayload).toHaveLength(2);
+  expect((await get('bytes=293-')).body).toBe('the end');
+  expect((await get('bytes=300-')).statusCode).toBe(416);
+});
+
+it('forgets the video when it declines, and says when there is none', async () => {
+  const slug = await to.publish(ada, admin, { video: video() });
+  expect(await videos()).toBe(1);
+  await to.ask('PATCH', `/${slug}`, admin, decisionOf('Not theirs'));
+  expect(await videos()).toBe(0);
+
+  const still = await to.publish(ada, admin, {});
+  expect((await to.ask('GET', `/${still}`)).json()).toMatchObject({ hasVideo: false });
+  expect((await to.ask('GET', `/${still}/video`)).statusCode).toBe(404);
 });

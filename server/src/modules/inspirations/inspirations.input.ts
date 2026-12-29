@@ -35,7 +35,7 @@ export const publicUrl = z
     return z.NEVER;
   });
 
-export const PICTURE_BYTES = 400_000;
+export const PICTURE_BYTES = 200_000;
 const types = ['image/webp', 'image/jpeg'] as const;
 export type PictureType = (typeof types)[number];
 
@@ -54,6 +54,34 @@ export const pictureSchema = z
   .transform(({ type, data }, context) => {
     const bytes = Buffer.from(data, 'base64');
     if (isPicture(bytes, type)) return { type, bytes };
-    context.addIssue({ code: 'custom', message: 'Not a WebP or JPEG picture under 400 KB' });
+    context.addIssue({ code: 'custom', message: 'Not a WebP or JPEG picture under 200 KB' });
+    return z.NEVER;
+  });
+
+export const VIDEO_BYTES = 8_000_000;
+const videoTypes = ['video/mp4', 'video/webm'] as const;
+export type VideoType = (typeof videoTypes)[number];
+const WEBM = Buffer.from([0x1a, 0x45, 0xdf, 0xa3]);
+
+export function isVideo(bytes: Buffer, type: VideoType): boolean {
+  if (bytes.length < 100 || bytes.length > VIDEO_BYTES) return false;
+  return type === 'video/mp4'
+    ? bytes.toString('latin1', 4, 8) === 'ftyp'
+    : bytes.subarray(0, 4).equals(WEBM);
+}
+
+export const videoSchema = z
+  .object({
+    type: z.enum(videoTypes),
+    // One plain loop over the text. The usual check for base64 is too much work for a long one.
+    data: z
+      .string()
+      .max(Math.ceil(VIDEO_BYTES / 3) * 4)
+      .regex(/^[A-Za-z0-9+/]+={0,2}$/),
+  })
+  .transform(({ type, data }, context) => {
+    const bytes = Buffer.from(data, 'base64');
+    if (isVideo(bytes, type)) return { type, bytes };
+    context.addIssue({ code: 'custom', message: 'Not an MP4 or WebM video under 8 MB' });
     return z.NEVER;
   });
