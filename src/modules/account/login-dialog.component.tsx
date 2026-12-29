@@ -1,11 +1,13 @@
-import { ShieldCheck, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Link } from 'react-router';
+import { siteConfig } from '@/shared/config/site.config';
+import { PreviewPicture } from '@/shared/ui/preview-picture';
 import { problems } from './account.config';
 import { GoogleMark } from './google-mark.component';
 import { useLoginDialog } from './login-dialog.hook';
 import { loginDialogStyles as styles } from './login-dialog.styles';
-import { LoginSky } from './login-sky.component';
 
+const shown = ['ribbed-glass', 'standing-cards', 'kaleidoscope'] as const;
 const labels = {
   ready: 'Continue with Google',
   waiting: 'Waiting for Google…',
@@ -27,46 +29,41 @@ export function LoginDialog() {
       }}
       className={styles.dialog}
     >
-      <div className={styles.frame}>
-        <div className={styles.card}>
-          <LoginSky />
-          <button type="button" aria-label="Close" onClick={close} className={styles.close}>
-            <X aria-hidden className="size-4" />
+      <div className={styles.card}>
+        <button type="button" aria-label="Close" onClick={close} className={styles.close}>
+          <X aria-hidden className="size-4.5" />
+        </button>
+        {/* From the library itself: this is what people come to keep. */}
+        <div aria-hidden className={styles.shelf}>
+          {shown.map((slug) => (
+            <PreviewPicture key={slug} slug={slug} className={styles.picture} />
+          ))}
+        </div>
+        <div className={styles.words}>
+          <h2 id="login-title" className={styles.title}>
+            Log in to {siteConfig.name}
+          </h2>
+          <p id="login-text" className={styles.text}>
+            Save components and find them on every device. No account yet? This creates one.
+          </p>
+          <button
+            type="button"
+            disabled={step === 'entering'}
+            onClick={proceed}
+            className={styles.google}
+          >
+            <GoogleMark className="size-4.5 shrink-0" />
+            {problem === 'unavailable' ? 'Try again' : labels[step]}
           </button>
-          <div className={styles.content}>
-            <h2 id="login-title" className={styles.title}>
-              Log in or sign up
-            </h2>
-            <p id="login-text" className={styles.text}>
-              Find your saved components on every device.
-            </p>
-            <p className={styles.note}>
-              <ShieldCheck aria-hidden className={styles.noteIcon} />
-              <span>
-                We only get your name, email and picture.{' '}
-                <Link to="/privacy" onClick={close} className={styles.link}>
-                  Privacy
-                </Link>
-              </span>
-            </p>
-            <p role="alert" className={styles.problem}>
-              {problem && problems[problem]}
-            </p>
-          </div>
-          <div className={styles.actions}>
-            <button type="button" onClick={close} className={styles.later}>
-              Maybe later
-            </button>
-            <button
-              type="button"
-              disabled={step === 'entering'}
-              onClick={proceed}
-              className={styles.google}
-            >
-              <GoogleMark className="size-4.5 shrink-0" />
-              {problem === 'unavailable' ? 'Try again' : labels[step]}
-            </button>
-          </div>
+          <p role="alert" className={styles.problem}>
+            {problem && problems[problem]}
+          </p>
+          <p className={styles.note}>
+            Google tells us your name, email and picture, nothing else.{' '}
+            <Link to="/privacy" onClick={close} className={styles.link}>
+              Privacy
+            </Link>
+          </p>
         </div>
       </div>
     </dialog>

@@ -65,7 +65,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await page.goto('/');
       const login = page.getByRole('banner').getByRole('link', { name: 'Login' });
       await login.click();
-      const dialog = page.getByRole('dialog', { name: 'Log in or sign up' });
+      const dialog = page.getByRole('dialog', { name: 'Log in to Euxio' });
       await expect(dialog).toBeInViewport({ ratio: 0.99 });
       const box = await dialog.boundingBox();
       expect(Math.abs((box?.x ?? 0) + (box?.width ?? 0) / 2 - width / 2)).toBeLessThanOrEqual(1);

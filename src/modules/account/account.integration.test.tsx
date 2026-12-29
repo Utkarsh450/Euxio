@@ -49,7 +49,7 @@ function report(result: string | null) {
   channel.close();
 }
 
-const dialog = () => screen.findByRole('dialog', { name: 'Log in or sign up' });
+const dialog = () => screen.findByRole('dialog', { name: 'Log in to Euxio' });
 const google = () => screen.getByRole('button', { name: 'Continue with Google' });
 const openWindow = vi.fn<typeof window.open>();
 
@@ -72,12 +72,8 @@ it('opens the login over the page, and asks nothing before that', async () => {
   expect(await dialog()).toHaveAccessibleDescription(/every device/);
   expect(leaveFor).not.toHaveBeenCalled();
   expect((await axe.run(container)).violations).toEqual([]);
-  for (const name of ['Close', 'Maybe later']) {
-    await userEvent.click(screen.getByRole('button', { name }));
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    await userEvent.click(login);
-    await dialog();
-  }
+  await userEvent.click(screen.getByRole('button', { name: 'Close' }));
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
 
 it('logs in through a small window, without leaving the page', async () => {
