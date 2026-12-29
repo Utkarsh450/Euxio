@@ -8,16 +8,21 @@ interface DesignFaceProps {
   children: ReactNode;
 }
 
-/** The picture melts into the color of the card, where the text is. */
+/** The picture, and black glass over its lower part, where the text is. */
 export function DesignFace({ picture, over, children }: DesignFaceProps) {
   return (
     <>
-      <span className={styles.frame}>
-        {picture}
-        {over}
-      </span>
       <span aria-hidden className={styles.line} />
-      <div className={styles.body}>{children}</div>
+      <div className={styles.inner}>
+        <span aria-hidden className={styles.mist}>
+          {picture}
+        </span>
+        <span className={styles.frame}>
+          {picture}
+          {over}
+        </span>
+        <div className={styles.body}>{children}</div>
+      </div>
     </>
   );
 }

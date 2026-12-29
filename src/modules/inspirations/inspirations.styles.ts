@@ -1,6 +1,6 @@
 /**
- * Six colors in turn, so neighbors never share one. White text reads well on each `tone`. `lit` is
- * the same color where light falls on it.
+ * Six colors in turn, so neighbors never share one. `tone` is the light around a card, and `lit`
+ * its bright edge.
  */
 const tones = [
   '[&>li:nth-child(6n+2)]:[--tone:#7b3ff5] [&>li:nth-child(6n+2)]:[--lit:#d79bff]',
@@ -21,21 +21,23 @@ export const inspirationsStyles = {
   groupTitle: 'text-[1.375rem] font-semibold tracking-tight',
   grid: `mt-4 ${grid}`,
   tabGrid: `mt-6 ${grid} lg:mt-0`,
-  /* The same in both themes. Lit from within: a bright edge, light in the lower corner away from the
-     text, and a glow around it. */
+  /* The same in both themes. Only its edge has a color, and glows. */
   card: [
     'group relative isolate flex min-w-0 flex-col rounded-[28px] p-1.5 text-white [--lit:#62d2ff] [--tone:#1f5cf5]',
-    'bg-[radial-gradient(75%_42%_at_100%_100%,color-mix(in_srgb,var(--lit)_85%,transparent),transparent),radial-gradient(90%_30%_at_70%_0%,var(--lit),transparent),linear-gradient(color-mix(in_srgb,var(--lit)_45%,var(--tone)),var(--tone)_55%)]',
+    'bg-[radial-gradient(90%_30%_at_70%_0%,var(--lit),transparent),linear-gradient(color-mix(in_srgb,var(--lit)_45%,var(--tone)),var(--tone)_55%)]',
     'shadow-[inset_0_0_10px_color-mix(in_srgb,var(--lit)_80%,transparent),0_0_14px_-1px_color-mix(in_srgb,var(--lit)_60%,transparent),0_4px_48px_-4px_color-mix(in_srgb,var(--tone)_85%,transparent)]',
     'transition-shadow duration-300 hover:shadow-[inset_0_0_14px_var(--lit),0_0_22px_0_color-mix(in_srgb,var(--lit)_80%,transparent),0_4px_68px_0_var(--tone)]',
     '[&_:focus-visible]:outline-white',
   ].join(' '),
   /* The brightest place, on the upper edge. Soft enough to have no shape of its own. */
   line: 'pointer-events-none absolute -top-2 right-[8%] -z-1 h-5 w-3/5 rounded-full bg-[radial-gradient(closest-side,#fff,var(--lit)_45%,transparent)] opacity-80 blur-md transition-opacity duration-300 group-hover:opacity-100',
-  /* As wide as the designs people send, so next to nothing is cut off. It melts into the color. */
-  frame:
-    'relative -mb-3 block aspect-[16/10] shrink-0 grow overflow-hidden rounded-t-[22px] [mask-image:linear-gradient(#000_66%,transparent_97%)]',
-  body: 'relative mt-auto px-3.5 pb-3',
+  inner: 'relative flex grow flex-col overflow-hidden rounded-[22px] bg-black',
+  /* The picture once more, out of focus, for the glass to lie on where the picture has ended. */
+  mist: 'absolute inset-0 block scale-150 blur-2xl',
+  /* As wide as the designs people send, so next to nothing is cut off. */
+  frame: 'relative -mb-6 block aspect-[16/10] shrink-0 grow overflow-hidden',
+  /* Black glass. It starts above the text without an edge, and is dark enough for any picture. */
+  body: 'relative isolate mt-auto px-3.5 pb-3 before:absolute before:inset-x-0 before:-top-14 before:bottom-0 before:-z-1 before:bg-black/82 before:backdrop-blur-xl before:[mask-image:linear-gradient(transparent,#000_3.5rem)]',
   picture:
     'size-full object-cover object-top transition duration-500 ease-out-soft motion-safe:group-hover:scale-[1.03]',
   video:
@@ -64,7 +66,7 @@ export const inspirationsStyles = {
   idea: 'mt-0.5 text-small text-pretty wrap-anywhere',
   /* One row that runs out at the right edge, so every card stays about as high as the others. */
   made: '-mx-3.5 mt-2.5 flex [scrollbar-width:none] gap-1.5 overflow-x-auto [mask-image:linear-gradient(to_right,#000_calc(100%-3rem),transparent)] px-3.5 py-1 after:w-6 after:shrink-0',
-  chip: 'relative inline-flex min-h-8 whitespace-nowrap items-center rounded-full bg-black/22 px-3 text-caption font-medium transition-colors duration-150 hover:bg-black/38',
+  chip: 'relative inline-flex min-h-8 whitespace-nowrap items-center rounded-full bg-white/12 px-3 text-caption font-medium transition-colors duration-150 hover:bg-white/20',
   foot: 'mt-1.5 flex min-h-11 items-center justify-between gap-3',
   by: 'block truncate text-small',
   visit:
