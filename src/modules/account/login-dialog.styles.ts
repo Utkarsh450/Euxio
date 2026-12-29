@@ -13,7 +13,7 @@ export const loginDialogStyles = {
   text: 'mt-1.5 text-[0.9375rem] leading-6 text-pretty text-[#56565c] dark:text-[#aeaeb3]',
   /* The look that Google asks for: its mark in color, on white or on near black. */
   google:
-    'mt-8 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[#747775] bg-white px-5 text-[0.9375rem] font-medium text-[#1f1f1f] transition-colors duration-150 hover:bg-[#f4f4f5] disabled:cursor-default disabled:opacity-60 dark:border-[#8e918f] dark:bg-[#131314] dark:text-[#e3e3e3] dark:hover:bg-[#28292a]',
+    'mt-8 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[#747775] bg-white px-5 text-[0.9375rem] font-medium text-[#1f1f1f] transition-colors duration-150 hover:bg-[#f4f4f5] dark:border-[#8e918f] dark:bg-[#131314] dark:text-[#e3e3e3] dark:hover:bg-[#28292a]',
   problem: 'text-small text-pretty not-empty:mt-3',
   note: 'mt-5 text-[0.8125rem] leading-5 text-pretty text-[#56565c] dark:text-[#aeaeb3]',
   link: 'text-inherit underline underline-offset-3 hover:text-[#18181b] dark:hover:text-white',

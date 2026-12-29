@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { CitedAnswer } from './cited-answer.component';
 
 const sources = [
@@ -15,7 +15,8 @@ it('shows the source of a number, and lights up the sentences of a source', asyn
   );
   expect((await axe.run(container)).violations).toEqual([]);
   await userEvent.click(screen.getByRole('button', { name: 'Source 1, Contract.pdf' }));
-  expect(screen.getByText('Twelve months')).toBeVisible();
+  // It fades in.
+  await vi.waitFor(() => expect(screen.getByText('Twelve months')).toBeVisible());
   expect(container.querySelector('[data-lit]')).toHaveTextContent('It runs a year.');
 
   const tab = screen.getByRole('button', { name: '2 help.acme.com' });

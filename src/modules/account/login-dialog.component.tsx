@@ -11,7 +11,6 @@ const shown = ['ribbed-glass', 'standing-cards', 'kaleidoscope'] as const;
 const labels = {
   ready: 'Continue with Google',
   waiting: 'Waiting for Google…',
-  entering: 'Logging you in…',
 };
 
 /** The login in the middle of the page people are on. Google itself opens in a small window. */
@@ -46,12 +45,7 @@ export function LoginDialog() {
           <p id="login-text" className={styles.text}>
             Save components and find them on every device. No account yet? This creates one.
           </p>
-          <button
-            type="button"
-            disabled={step === 'entering'}
-            onClick={proceed}
-            className={styles.google}
-          >
+          <button type="button" onClick={proceed} className={styles.google}>
             <GoogleMark className="size-4.5 shrink-0" />
             {problem === 'unavailable' ? 'Try again' : labels[step]}
           </button>

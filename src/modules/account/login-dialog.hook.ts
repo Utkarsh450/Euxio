@@ -6,8 +6,8 @@ import { useAccountStore } from './account.store';
 import type { LoginResult } from './account.types';
 import { listenForLogin, openLoginWindow } from './account.window';
 
-/** `waiting` is while people are in the Google window, and `entering` when they come back. */
-type Step = 'ready' | 'waiting' | 'entering';
+/** `waiting` is while people are in the Google window. */
+type Step = 'ready' | 'waiting';
 
 /** Looks early, so nobody ends on the error page of the browser. */
 async function look() {
@@ -27,16 +27,15 @@ export function useLoginDialog() {
   const setLoginOpen = useAccountStore((state) => state.setLoginOpen);
 
   const finish = useEffectEvent(async (result: LoginResult) => {
+    setStep('ready');
     if (result !== 'done') {
-      setStep('ready');
       setProblem(result === 'cancelled' ? null : result);
       return;
     }
-    setStep('entering');
+    // Closes at once: the header shows that the name is on its way.
+    setLoginOpen(false);
     await useAccountStore.getState().check();
-    setStep('ready');
-    if (useAccountStore.getState().user) setLoginOpen(false);
-    else setProblem('unavailable');
+    if (!useAccountStore.getState().user) setProblem('unavailable');
   });
 
   useEffect(() => {

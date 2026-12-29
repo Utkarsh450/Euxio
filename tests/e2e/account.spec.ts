@@ -79,6 +79,25 @@ for (const colorScheme of ['light', 'dark'] as const) {
   }
 }
 
+test('the login is gone at once, also when the server is slow', async ({ page }) => {
+  const server: { answer?: () => void } = {};
+  const told = new Promise<void>((resolve) => {
+    server.answer = resolve;
+  });
+  await page.route('http://localhost:4110/auth/me', async (route) => {
+    await told;
+    await route.continue();
+  });
+  await page.goto('/');
+  await page.getByRole('banner').getByRole('link', { name: 'Login' }).click();
+  await page.getByRole('button', { name: 'Continue with Google' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  const account = page.getByRole('button', { name: 'Account of Ada Lovelace' });
+  await expect(account).toHaveCount(0);
+  server.answer?.();
+  await expect(account).toBeVisible();
+});
+
 test('closing the small window changes nothing', async ({ page }) => {
   // The small window is a page of its own, so the whole browser has to be stopped from logging in.
   await page.context().route('http://localhost:4110/auth/google**', async (route) => route.abort());
