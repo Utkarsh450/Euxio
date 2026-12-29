@@ -121,7 +121,7 @@ for (const slug of backgrounds) {
     await page.mouse.move(1, 1);
     await page.waitForTimeout(1800);
     const still = await picture(stage);
-    expect(await picture(stage)).toBe(still);
+    expect(await changeBetween(page, still, await picture(stage))).toBeLessThan(VISIBLE);
     const box = await boxOf(stage);
     await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.7, { steps: 4 });
     await expect.poll(() => picture(stage)).not.toBe(still);

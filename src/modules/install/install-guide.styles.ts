@@ -18,7 +18,7 @@ export const installGuideStyles = {
   partText: 'px-3 pb-2.5 text-small text-muted-foreground',
   prompts: 'mt-4 flex flex-col items-start gap-2.5',
   prompt: 'rounded-[20px] rounded-bl-md bg-muted px-4 py-2.5 text-pretty',
-  textLink: 'text-link hover:underline',
+  textLink: 'text-link underline underline-offset-2',
   usage: 'mt-4 rounded-[20px] bg-muted p-1.5',
   waiting: 'mt-4 h-48 rounded-[20px] bg-muted',
   heading: 'mt-14 text-[1.375rem] font-semibold tracking-tight',
