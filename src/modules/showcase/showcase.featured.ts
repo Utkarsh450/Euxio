@@ -10,7 +10,7 @@ const featured: Readonly<Record<Tab, readonly string[]>> = {
     'sky-lanterns',
     'tilt-card',
     'assignee-picker',
-    'shatter-picture',
+    'water-picture',
     'slide-to-confirm',
   ],
   blocks: ['huddle', 'card-stack', 'agent-task', 'task-board', 'weather-card', 'voice-note'],

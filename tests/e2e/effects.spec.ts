@@ -9,7 +9,6 @@ const backgrounds = [
   'light-curtain',
   'contour-map',
   'dot-sea',
-  'quicksilver',
   'star-rush',
   'kaleidoscope',
 ];
@@ -47,7 +46,6 @@ const all = [
   'silk-ribbons',
   'magnet-field',
   'neon-text',
-  'shatter-picture',
 ];
 const live = (page: Page) => page.getByRole('region', { name: /, live$/ });
 
@@ -653,33 +651,6 @@ test('a neon letter goes dark with a click, and comes back with the next', async
   expect(await light()).toBe(0);
   await letter.click();
   await expect.poll(light).toBe(1);
-});
-
-test('a picture breaks where it is hit, and is whole again, also with the keyboard', async ({
-  page,
-}) => {
-  test.setTimeout(180_000);
-  await open(page, 'shatter-picture');
-  const glass = live(page).getByRole('button', { name: 'A pink mountain' });
-  const image = glass.locator('img');
-  await page.waitForTimeout(500);
-  await glass.click();
-  await expect(glass).toHaveAttribute('data-phase', 'broken');
-  await expect(image).toHaveCSS('opacity', '0');
-  await expect(glass).toHaveAttribute('data-phase', 'whole', PATIENT);
-  await expect(image).toHaveCSS('opacity', '1');
-  // A second click calls the pieces back early, and quick clicks never leave it broken.
-  for (let click = 0; click < 5; click += 1) await glass.click();
-  await expect(glass).toHaveAttribute('data-phase', 'whole', PATIENT);
-  await page.getByRole('slider', { name: 'Mends after' }).fill('0');
-  await glass.focus();
-  await page.keyboard.press('Enter');
-  await expect(glass).toHaveAttribute('data-phase', 'broken');
-  // Long enough for every piece to be gone, because then the painting has stopped.
-  await page.waitForTimeout(4000);
-  await expect(glass).toHaveAttribute('data-phase', 'broken');
-  await page.keyboard.press('Enter');
-  await expect(glass).toHaveAttribute('data-phase', 'whole', PATIENT);
 });
 
 test('koi rest at speed 0, and food lands where you click', async ({ page }) => {

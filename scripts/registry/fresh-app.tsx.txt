@@ -3,7 +3,6 @@ import { Fireworks } from '@/components/fireworks';
 import { SilkRibbons } from '@/components/silk-ribbons';
 import { MagnetField } from '@/components/magnet-field';
 import { NeonText } from '@/components/neon-text';
-import { ShatterPicture } from '@/components/shatter-picture';
 import { KoiPond } from '@/components/koi-pond';
 import { Dandelion } from '@/components/dandelion';
 import { ZenGarden } from '@/components/zen-garden';
@@ -19,7 +18,6 @@ import { SoapBubbles } from '@/components/soap-bubbles';
 import { JellyText } from '@/components/jelly-text';
 import { SequinWall } from '@/components/sequin-wall';
 import { FoggyWindow } from '@/components/foggy-window';
-import { Quicksilver } from '@/components/quicksilver';
 import { StarRush } from '@/components/star-rush';
 import { HarpStrings } from '@/components/harp-strings';
 import { EchoText } from '@/components/echo-text';
@@ -172,7 +170,6 @@ export function App() {
       <SilkRibbons className="h-40" colors={['red', 'blue']} />
       <MagnetField className="h-40" gap={30} />
       <NeonText text="Open late" />
-      <ShatterPicture className="h-40" src="/photo.webp" alt="A lake" />
       <KoiPond className="h-40" fish={3}>Hello</KoiPond>
       <Dandelion className="h-40" flowers={2} />
       <ZenGarden className="h-40" teeth={4} />
@@ -188,7 +185,6 @@ export function App() {
       <JellyText text="Hello" colors={['red', 'blue']} />
       <SequinWall className="h-40" text="Hello" />
       <FoggyWindow className="h-40" src="/photo.webp" alt="A lake" />
-      <Quicksilver className="h-40" tint={0.2} />
       <StarRush className="h-40">Hello</StarRush>
       <HarpStrings className="h-40" strings={12} />
       <EchoText text="Hello" />

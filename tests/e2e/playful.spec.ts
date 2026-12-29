@@ -41,30 +41,6 @@ test('toggle flips back when saving fails', async ({ page }) => {
   await expect(toggle).not.toBeChecked();
 });
 
-test('elastic slider stretches past its end and springs back to its size', async ({ page }) => {
-  await openPage(page, 'elastic-slider');
-  const slider = page.getByRole('slider', { name: 'Volume' });
-  const bar = page.locator('[data-slider-bar]').first();
-  const box = await boxOf(page.locator('[data-slider-area]').first());
-  const y = box.y + box.height / 2;
-  let stretched = 0;
-  const samples = await record(bar, 'width', async () => {
-    await page.mouse.move(box.x + box.width / 2, y);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width + 200, y, { steps: 20 });
-    stretched = (await boxOf(bar)).width;
-    await page.mouse.up();
-  });
-  expect(stretched).toBeGreaterThan(box.width + 25);
-  expect(stretched).toBeLessThan(box.width + 70);
-  expect(biggestStep(samples)).toBeLessThan(26);
-  expect((await boxOf(bar)).width).toBeCloseTo(box.width, 0);
-  await expect(slider).toHaveValue('100');
-  await slider.focus();
-  await page.keyboard.press('ArrowLeft');
-  await expect(slider).toHaveValue('99');
-});
-
 test('liquid tabs change their mind on the way, and the bead stays under the pointer', async ({
   page,
 }) => {
@@ -178,54 +154,12 @@ test('paper plane unfolds with the text still on it after a failure', async ({ p
   await expect(field).toBeFocused();
 });
 
-test('reorder list makes room smoothly and keeps the new order', async ({ page }) => {
-  await openPage(page, 'reorder-list');
-  const rows = page.getByRole('list', { name: 'Up next' }).getByRole('listitem');
-  const names = () => rows.locator('.font-medium').allTextContents();
-  const handle = page.getByRole('button', { name: /^Move Low tide/ });
-  const box = await boxOf(handle);
-  const x = box.x + box.width / 2;
-  const top = box.y + box.height / 2;
-  await page.mouse.move(x, top);
-  await page.mouse.down();
-  await page.mouse.move(x, top + 140, { steps: 12 });
-  await page.waitForTimeout(350);
-  const held = await boxOf(handle);
-  expect(Math.abs(held.y + held.height / 2 - top - 140)).toBeLessThan(4);
-  await page.mouse.up();
-  await page.waitForTimeout(500);
-  expect(await names()).toEqual(['Second moon', 'Rain on tin', 'Low tide', 'Little sparks']);
-  const gaps = await rows.evaluateAll((all) =>
-    all
-      .slice(1)
-      .map((row, index) =>
-        Math.round(
-          row.getBoundingClientRect().top - (all[index]?.getBoundingClientRect().bottom ?? 0),
-        ),
-      ),
-  );
-  expect(gaps).toEqual([8, 8, 8]);
-  await handle.focus();
-  await page.keyboard.press('Home');
-  await page.keyboard.press('ArrowDown');
-  await expect(handle).toBeFocused();
-  expect(await names()).toEqual(['Second moon', 'Low tide', 'Rain on tin', 'Little sparks']);
-});
-
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`playful components are readable in ${colorScheme} mode`, async ({ page }) => {
     await showTheme(page, colorScheme);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await openPage(page, 'toggle');
-    for (const slug of [
-      'toggle',
-      'elastic-slider',
-      'liquid-tabs',
-      'delete-button',
-      'avatar-group',
-      'paper-plane',
-      'reorder-list',
-    ]) {
+    for (const slug of ['toggle', 'liquid-tabs', 'delete-button', 'avatar-group', 'paper-plane']) {
       await page.goto(`/components/${slug}/`);
       await page.waitForTimeout(400);
       const { violations } = await new AxeBuilder({ page }).include('main').analyze();

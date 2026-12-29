@@ -68,10 +68,6 @@ const loaders: Record<string, LoadDemo> = {
   'neon-text': async () => ({
     default: (await import('@/registry/components/neon-text/neon-text.demo')).NeonTextDemo,
   }),
-  'shatter-picture': async () => ({
-    default: (await import('@/registry/components/shatter-picture/shatter-picture.demo'))
-      .ShatterPictureDemo,
-  }),
   kaleidoscope: async () => ({
     default: (await import('@/registry/components/kaleidoscope/kaleidoscope.demo'))
       .KaleidoscopeDemo,
@@ -90,9 +86,6 @@ const loaders: Record<string, LoadDemo> = {
   }),
   'foggy-window': async () => ({
     default: (await import('@/registry/components/foggy-window/foggy-window.demo')).FoggyWindowDemo,
-  }),
-  quicksilver: async () => ({
-    default: (await import('@/registry/components/quicksilver/quicksilver.demo')).QuicksilverDemo,
   }),
   'star-rush': async () => ({
     default: (await import('@/registry/components/star-rush/star-rush.demo')).StarRushDemo,
@@ -298,10 +291,6 @@ const loaders: Record<string, LoadDemo> = {
   toggle: async () => ({
     default: (await import('@/registry/components/toggle/toggle.demo')).ToggleDemo,
   }),
-  'elastic-slider': async () => ({
-    default: (await import('@/registry/components/elastic-slider/elastic-slider.demo'))
-      .ElasticSliderDemo,
-  }),
   'liquid-tabs': async () => ({
     default: (await import('@/registry/components/liquid-tabs/liquid-tabs.demo')).LiquidTabsDemo,
   }),
@@ -314,9 +303,6 @@ const loaders: Record<string, LoadDemo> = {
   }),
   'paper-plane': async () => ({
     default: (await import('@/registry/components/paper-plane/paper-plane.demo')).PaperPlaneDemo,
-  }),
-  'reorder-list': async () => ({
-    default: (await import('@/registry/components/reorder-list/reorder-list.demo')).ReorderListDemo,
   }),
   'like-button': async () => ({
     default: (await import('@/registry/components/like-button/like-button.demo')).LikeButtonDemo,
@@ -341,15 +327,8 @@ const loaders: Record<string, LoadDemo> = {
   'cohort-chart': async () => ({
     default: (await import('@/registry/components/cohort-chart/cohort-chart.demo')).CohortChartDemo,
   }),
-  'color-wheel': async () => ({
-    default: (await import('@/registry/components/color-wheel/color-wheel.demo')).ColorWheelDemo,
-  }),
   'context-menu': async () => ({
     default: (await import('@/registry/components/context-menu/context-menu.demo')).ContextMenuDemo,
-  }),
-  'activity-rings': async () => ({
-    default: (await import('@/registry/components/activity-rings/activity-rings.demo'))
-      .ActivityRingsDemo,
   }),
   'sankey-chart': async () => ({
     default: (await import('@/registry/components/sankey-chart/sankey-chart.demo')).SankeyChartDemo,

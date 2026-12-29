@@ -91,11 +91,6 @@ const info: Readonly<Record<string, TopicInfo>> = {
     round: 12,
   },
 
-  quicksilver: {
-    topic: 'backgrounds',
-    keywords: 'liquid metal chrome metaballs blobs shader webgl hero',
-    round: 13,
-  },
   'star-rush': {
     topic: 'backgrounds',
     keywords: 'space galaxy warp hyperspace starfield shader webgl hero',
@@ -167,11 +162,6 @@ const info: Readonly<Record<string, TopicInfo>> = {
   'neon-text': {
     topic: 'text',
     keywords: 'sign glow light tube flicker headline retro',
-    round: 15,
-  },
-  'shatter-picture': {
-    topic: 'kinetic',
-    keywords: 'image broken glass explode pieces crack photo',
     round: 15,
   },
 
@@ -262,7 +252,6 @@ const info: Readonly<Record<string, TopicInfo>> = {
     round: 7,
     workspace: true,
   },
-  'elastic-slider': { topic: 'input', keywords: 'range volume brightness rubber', round: 7 },
   'delete-button': {
     topic: 'input',
     keywords: 'trash bin remove undo gulp',
@@ -280,12 +269,6 @@ const info: Readonly<Record<string, TopicInfo>> = {
   'assignee-picker': { topic: 'work', keywords: 'people avatars', round: 2, workspace: true },
   'emoji-reactions': { topic: 'work', keywords: 'like comment chat', round: 1 },
   'task-board': { topic: 'work', keywords: 'kanban drag drop cards', round: 4, workspace: true },
-  'reorder-list': {
-    topic: 'work',
-    keywords: 'drag drop sort handle queue',
-    round: 7,
-    workspace: true,
-  },
   'avatar-group': { topic: 'work', keywords: 'people faces stack team', round: 7, workspace: true },
   checklist: { topic: 'work', keywords: 'todo tasks', round: 2, workspace: true },
   'progress-tracker': { topic: 'work', keywords: 'steps wizard', round: 4, workspace: true },
@@ -403,14 +386,7 @@ const info: Readonly<Record<string, TopicInfo>> = {
     workspace: true,
   },
 
-  'color-wheel': { topic: 'input', keywords: 'color picker hue palette hex swatch', round: 9 },
   'context-menu': { topic: 'work', keywords: 'right click actions submenu long press', round: 9 },
-  'activity-rings': {
-    topic: 'data',
-    keywords: 'progress goals health fitness radial',
-    round: 9,
-    workspace: true,
-  },
   'sankey-chart': {
     topic: 'data',
     keywords: 'flow streams analytics funnel',

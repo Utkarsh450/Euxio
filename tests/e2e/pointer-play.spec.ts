@@ -3,44 +3,11 @@ import { expect, test, type Page } from './test';
 import { showTheme } from './show-theme';
 import { biggestStep, boxOf, record } from './record';
 
-/* Color wheel, context menu, rings, streams, questions and weather, on their own pages. */
+/* Context menu, streams, questions and weather, on their own pages. */
 async function openPage(page: Page, slug: string) {
   await page.goto(`/components/${slug}/`);
   await page.getByRole('button', { name: 'Decline' }).click();
 }
-
-test('color wheel follows the finger exactly, also when a shade was just chosen', async ({
-  page,
-}) => {
-  await openPage(page, 'color-wheel');
-  const wheel = await boxOf(page.locator('[data-wheel]'));
-  const handle = page.locator('[data-handle]');
-  const [x, y] = [wheel.x + wheel.width / 2, wheel.y + wheel.height / 2];
-  const distance = async (toX: number, toY: number) => {
-    const box = await boxOf(handle);
-    return Math.hypot(box.x + box.width / 2 - toX, box.y + box.height / 2 - toY);
-  };
-  await page
-    .getByRole('button', { name: /^Use #/ })
-    .first()
-    .click();
-  await page.mouse.move(x + 40, y);
-  await page.mouse.down();
-  for (const [dx, dy] of [
-    [30, 40],
-    [-50, 20],
-    [-20, -60],
-  ] as const) {
-    await page.mouse.move(x + dx, y + dy, { steps: 4 });
-    await page.waitForTimeout(40);
-    expect(await distance(x + dx, y + dy)).toBeLessThan(2);
-  }
-  // Outside the wheel it stays on the rim.
-  await page.mouse.move(x + 600, y, { steps: 4 });
-  await page.waitForTimeout(40);
-  expect(await distance(x + wheel.width / 2, y)).toBeLessThan(2);
-  await page.mouse.up();
-});
 
 test('context menu grows at the pointer, stays on the screen and opens again quickly', async ({
   page,
@@ -81,39 +48,6 @@ test('context menu grows at the pointer, stays on the screen and opens again qui
     expect(inside.x).toBeGreaterThanOrEqual(0);
     expect(inside.x + inside.width).toBeLessThanOrEqual(375);
   }
-});
-
-test('activity rings turn from day to day without a jump', async ({ page }) => {
-  await openPage(page, 'activity-rings');
-  const days = page.getByRole('group', { name: 'Days' }).getByRole('button');
-  const recording = await page
-    .locator('[data-ring] [data-arc]')
-    .first()
-    .evaluateHandle((arc) => {
-      const samples: number[] = [];
-      let on = true;
-      const tick = () => {
-        samples.push(Number.parseFloat(getComputedStyle(arc).strokeDasharray));
-        if (on) requestAnimationFrame(tick);
-      };
-      tick();
-      return {
-        stop: () => {
-          on = false;
-          return samples;
-        },
-      };
-    });
-  for (let index = 0; index < 5; index += 1) {
-    await days.nth(index).press('Enter');
-    await page.waitForTimeout(90);
-  }
-  await page.waitForTimeout(700);
-  const samples = await recording.evaluate((it) => it.stop());
-  const steps = samples.slice(1).map((value, index) => Math.abs(value - (samples[index] ?? value)));
-  // One is the whole ring.
-  expect(Math.max(...steps)).toBeLessThan(0.3);
-  await expect(days.nth(4)).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('sankey chart keeps its size while streams change and are pointed at', async ({ page }) => {
@@ -185,14 +119,7 @@ test('weather card moves its point with the pointer and keeps drawing between sk
   await expect.poll(drawn, { timeout: 8000 }).toBe(0);
 });
 
-const slugs = [
-  'color-wheel',
-  'context-menu',
-  'activity-rings',
-  'sankey-chart',
-  'question-cards',
-  'weather-card',
-];
+const slugs = ['context-menu', 'sankey-chart', 'question-cards', 'weather-card'];
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`the pointer components are readable in ${colorScheme} mode and fit a phone`, async ({
@@ -201,7 +128,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await showTheme(page, colorScheme);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 375, height: 812 });
-    await openPage(page, 'color-wheel');
+    await openPage(page, 'context-menu');
     for (const slug of slugs) {
       await page.goto(`/components/${slug}/`);
       if (slug === 'context-menu') {

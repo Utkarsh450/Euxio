@@ -29,8 +29,8 @@ test('the home page opens without the pictures further down, and loads them on t
   const near = new Set(images.filter(({ isNear }) => isNear).map(({ path }) => path));
   expect(seen.filter((path) => !near.has(path))).toEqual([]);
   expect(near.size).toBeLessThan(all.size / 2);
-  await page.locator('#shatter-picture').scrollIntoViewIfNeeded();
-  const cover = page.locator('#shatter-picture img').first();
+  await page.locator('#water-picture').scrollIntoViewIfNeeded();
+  const cover = page.locator('#water-picture img').first();
   await expect
     .poll(() => cover.evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBeGreaterThan(0);
