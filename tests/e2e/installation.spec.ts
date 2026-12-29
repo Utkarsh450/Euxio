@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 
 test('the installation steps follow the framework and package manager, and remember them', async ({
   page,

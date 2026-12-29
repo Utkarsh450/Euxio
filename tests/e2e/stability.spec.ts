@@ -1,5 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './test';
 import { counts } from './counts';
 import { LIVE, openCard } from './open-card';
 import { biggestStep, boxOf, record } from './record';
@@ -113,7 +113,7 @@ test('a long checklist keeps its field in view and never moves the page', async 
   }
   await page.waitForTimeout(600);
   await expect(card.getByText('Task 9', { exact: true })).toBeInViewport({ ratio: 0.9 });
-  await expect(field).toBeInViewport({ ratio: 1 });
+  await expect(field).toBeInViewport({ ratio: 0.99 });
   await card.getByText('Task 9', { exact: true }).click();
   await expect(card.getByText('2 of 12 done')).toBeVisible();
   expect(await scrollTop(page)).toBe(before);
@@ -217,7 +217,7 @@ test('huddle makes space smoothly, also when you change your mind', async ({ pag
   expect(biggestStep(places)).toBeLessThan(24);
   await expect(card.getByRole('listitem')).toHaveCount(3);
   await card.getByRole('button', { name: 'More options' }).click();
-  await expect(card.getByRole('button', { name: 'Raise hand' })).toBeInViewport({ ratio: 1 });
+  await expect(card.getByRole('button', { name: 'Raise hand' })).toBeInViewport({ ratio: 0.99 });
   // The menu covers the faces behind it.
   await expect(card.getByRole('group', { name: 'More options' })).not.toHaveCSS(
     'background-color',

@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 import { showTheme } from './show-theme';
 
 for (const colorScheme of ['light', 'dark'] as const) {

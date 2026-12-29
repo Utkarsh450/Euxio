@@ -31,6 +31,8 @@ Build with `VITE_SITE_URL=https://name.com` and `VITE_API_URL=https://api.name.c
 
 `.github/workflows/check.yml` runs everything for each pull request and each change on `main`: types, lint, format, all tests, the server with a real database, Chrome in four parts, and an installation of every component. GitHub's machines have no graphics card, so tests with the tag `@graphics` are left out there. Run them on your own computer before you merge a change to a component: `pnpm test:e2e --grep @graphics`. The steps that jobs share are in `.github/actions`. Before each commit, Lefthook checks format and lint of the changed files.
 
+To see what a slow machine would find, run `SLOW=6 pnpm test:e2e`. The browser then works six times slower.
+
 ## Login server
 
 `server/` is a Fastify server with one folder per feature: `health`, `users`, `sessions`, `auth`, `saved`, `inspirations` and `errors`.

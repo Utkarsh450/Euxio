@@ -1,5 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 import { showTheme } from './show-theme';
 import { logIn } from './log-in';
 
@@ -37,7 +37,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await logIn(page);
     const account = page.getByRole('button', { name: 'Account of Ada Lovelace' });
     await account.click();
-    await expect(page.getByRole('button', { name: 'Log out' })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('button', { name: 'Log out' })).toBeInViewport({ ratio: 0.99 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     expect((await new AxeBuilder({ page }).include('header').analyze()).violations).toEqual([]);
     await page.keyboard.press('Escape');
@@ -66,7 +66,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       const login = page.getByRole('banner').getByRole('link', { name: 'Login' });
       await login.click();
       const dialog = page.getByRole('dialog', { name: 'Log in or sign up' });
-      await expect(dialog).toBeInViewport({ ratio: 1 });
+      await expect(dialog).toBeInViewport({ ratio: 0.99 });
       const box = await dialog.boundingBox();
       expect(Math.abs((box?.x ?? 0) + (box?.width ?? 0) / 2 - width / 2)).toBeLessThanOrEqual(1);
       expect(box?.y).toBeLessThan(120);

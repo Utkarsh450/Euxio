@@ -1,5 +1,5 @@
 import { Code, Eye } from 'lucide-react';
-import { useState } from 'react';
+import { startTransition, useCallback, useState } from 'react';
 import { Deals } from '@/modules/deals';
 import { SaveButton } from '@/modules/saved';
 import { SeasonCap, SeasonToggle } from '@/modules/seasons';
@@ -29,6 +29,11 @@ export function ComponentPage({ item }: { item: ShowcaseItem }) {
   const { slug, name, description } = item;
   const [view, setView] = useState<'preview' | 'code'>('preview');
   const [settings, setSettings] = useState<HTMLElement | null>(null);
+  // The demo is on the page before its code has arrived. An urgent change would make React throw it
+  // away and show a placeholder, so this one waits until the demo is ready.
+  const placeSettings = useCallback((element: HTMLElement | null) => {
+    startTransition(() => setSettings(element));
+  }, []);
   const source = useComponentSource(slug);
   const { state, retry } = source;
   const kind = useKind();
@@ -78,7 +83,7 @@ export function ComponentPage({ item }: { item: ShowcaseItem }) {
         {view === 'preview' && <p className={styles.hint}>{hints[slug]}</p>}
         <div className={styles.about}>
           <ComponentCustomize
-            ref={setSettings}
+            ref={placeSettings}
             hidden={view !== 'preview'}
             control={control}
             hasWidth={item.topic !== 'widgets'}

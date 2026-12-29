@@ -1,5 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 import { showTheme } from './show-theme';
 
 test('X is in header and footer', async ({ page }) => {

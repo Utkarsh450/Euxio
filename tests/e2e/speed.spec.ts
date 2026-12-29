@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './test';
 
 const isPicture = (url: string) => /\.(webp|avif|jpe?g|png|gif)$/.test(new URL(url).pathname);
 

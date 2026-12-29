@@ -1,5 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './test';
 import { showTheme } from './show-theme';
 import { showcaseItems } from '../../src/modules/showcase/showcase.content';
 
@@ -34,11 +34,11 @@ for (const width of [360, 768, 1024, 1280, 1920]) {
   }
 }
 
-// In parts, so they run side by side.
-const parts = 8;
+// In small parts, so they run side by side and a slow machine finishes each one in time.
+const parts = 24;
 for (let part = 0; part < parts; part += 1) {
   test(`every component runs on its own page, part ${part + 1}`, async ({ page }) => {
-    test.setTimeout(60_000);
+    test.setTimeout(120_000);
     const errors = watchErrors(page);
     for (const { slug, name } of showcaseItems.filter((_, at) => at % parts === part)) {
       for (const width of [1440, 375]) {

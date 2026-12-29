@@ -1,5 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './test';
 import { showTheme } from './show-theme';
 import { biggestStep, boxOf, record } from './record';
 
@@ -159,7 +159,7 @@ test('paper plane folds, waits for the server, flies, and can write again', asyn
     1700,
   );
   expect(biggestStep(samples)).toBeLessThan(40);
-  await expect(page.getByText('It is on its way')).toBeVisible();
+  await expect(page.getByText('It is on its way', { exact: true })).toBeVisible();
   const again = page.getByRole('button', { name: 'Write another' });
   await expect(again).toBeFocused();
   await again.press('Enter');
