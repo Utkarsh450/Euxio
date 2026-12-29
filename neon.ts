@@ -23,6 +23,8 @@ export default defineConfig({
         GOOGLE_CLIENT_ID: secret('GOOGLE_CLIENT_ID'),
         GOOGLE_CLIENT_SECRET: secret('GOOGLE_CLIENT_SECRET'),
         COOKIE_SECRET: secret('LIVE_COOKIE_SECRET'),
+        // The same value as PROXY_SECRET of the website on Vercel.
+        PROXY_SECRET: secret('LIVE_PROXY_SECRET'),
       },
     },
   },

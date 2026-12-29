@@ -25,6 +25,7 @@ export const security = fastifyPlugin<SecurityOptions>(async (app, { env, counte
   await app.register(rateLimit, {
     max: 200,
     timeWindow: '1 minute',
+    keyGenerator: (request) => request.visitor,
     store: limitStore(counter),
     errorResponseBuilder: () =>
       new AppError(429, 'too_many_requests', 'Too many requests. Wait a minute and try again.'),

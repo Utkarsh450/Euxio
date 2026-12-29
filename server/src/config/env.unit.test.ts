@@ -57,3 +57,10 @@ it.each([
 ])('does not take "%s" for a proxy', (value) => {
   expect(() => readEnv({ ...live, TRUSTED_PROXIES: value })).toThrow(/TRUSTED_PROXIES/);
 });
+
+it('takes a proxy secret only when nobody can guess it', () => {
+  expect(readEnv(good).proxySecret).toBeNull();
+  expect(readEnv({ ...good, PROXY_SECRET: 'y'.repeat(32) }).proxySecret).toHaveLength(32);
+  // What Vercel sends while the setting is missing there.
+  expect(() => readEnv({ ...good, PROXY_SECRET: '$PROXY_SECRET' })).toThrow(/PROXY_SECRET/);
+});

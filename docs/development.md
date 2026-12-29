@@ -78,6 +78,8 @@ To go back to one, stop the server and run `pnpm --dir server restore <file> --r
 
 Each visitor may ask 200 times a minute, and 20 times for the login. Redis counts for all servers together. Without it, each server counts by itself. On a host, set `TRUSTED_PROXIES` to the addresses of its proxy: visitors are told apart by the address it passes on. Wrong ones make all visitors share one limit, and in production the server does not start without this setting.
 
+The live website is on Vercel and passes `/api` on to the server, which sees only the address of Vercel. So `vercel.json` adds `PROXY_SECRET` to each of these requests. With the right secret, the server believes the address that Vercel names. Everyone else is known by the address they come from. The value must be the same in both places: `PROXY_SECRET` on Vercel, and `LIVE_PROXY_SECRET` in `server/.env` for `neon deploy`.
+
 `/health` says that it runs, `/health/ready` that the database answers too. The website finds the server through `VITE_API_URL` at build time. In development it uses `http://localhost:4100`. The website and the server must be on the same site (for example `example.com` and `api.example.com`), because the login cookie does not travel further.
 
 ## The installer

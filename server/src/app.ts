@@ -19,6 +19,7 @@ import { compression } from './plugins/compression.ts';
 import { errorHandler } from './plugins/error-handler.ts';
 import { requestLog } from './plugins/request-log.ts';
 import { security } from './plugins/security.ts';
+import { visitor } from './plugins/visitor.ts';
 import type { Logger } from './shared/logger.ts';
 
 export interface AppParts {
@@ -62,6 +63,7 @@ export async function buildApp(parts: AppParts) {
   app.setSerializerCompiler(serializerCompiler);
   const reports = makeErrorReports({ ...parts, website: parts.env.webOrigin });
   await app.register(requestLog, parts);
+  await app.register(visitor, parts.env);
   await app.register(security, parts);
   // After the limits, because it uses them for unknown addresses.
   await app.register(errorHandler, { ...parts, reports });

@@ -59,6 +59,37 @@ it('does not believe a visitor who names another address', async () => {
   expect(direct.filter(({ statusCode }) => statusCode === 429)).toHaveLength(5);
 });
 
+const passedOn = (visitor: string, secret: string) => ({
+  url: '/auth/google',
+  headers: { 'x-vercel-forwarded-for': visitor, 'x-proxy-secret': secret },
+});
+
+it('believes the host of the website about a visitor, but nobody without its secret', async () => {
+  const proxySecret = 'only-for-tests-only-for-tests-only-for-tests';
+  const test = await start({ ...testEnv, proxySecret });
+  expect((await askOften(test, 25, passedOn('203.0.113.1', proxySecret)))(429)).toBe(5);
+  expect((await askOften(test, 20, passedOn('2001:db8::2', proxySecret)))(429)).toBe(0);
+  const pretending = await Promise.all(
+    Array.from({ length: 25 }, async (_, at) =>
+      test.app.inject(passedOn(`198.51.100.${at}`, 'a-guess')),
+    ),
+  );
+  expect(pretending.filter(({ statusCode }) => statusCode === 429)).toHaveLength(5);
+});
+
+it('does not take just any text for an address', async () => {
+  const proxySecret = 'only-for-tests-only-for-tests-only-for-tests';
+  const test = await start({ ...testEnv, proxySecret });
+  await askOften(test, 20, '/auth/google');
+  expect((await test.app.inject(passedOn('someone', proxySecret))).statusCode).toBe(429);
+});
+
+it('believes nobody without a secret of its own', async () => {
+  const test = await start();
+  await askOften(test, 20, '/auth/google');
+  expect((await test.app.inject(passedOn('203.0.113.1', ''))).statusCode).toBe(429);
+});
+
 it('counts together with other servers, and still after a restart', async () => {
   const redis = await makeTestCache();
   const first = await start(testEnv, redis);

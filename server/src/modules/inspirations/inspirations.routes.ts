@@ -66,7 +66,7 @@ export const inspirationsRoutes: FastifyPluginAsyncZod<InspirationsOptions> = as
     { schema: { body: viewsBody, response: { 204: z.null() } }, config: perMinute(60) },
     async (request, reply) => {
       const user = await findUser(request);
-      await inspirations.see(request.body.slugs, user?.id ?? request.ip);
+      await inspirations.see(request.body.slugs, user?.id ?? request.visitor);
       return reply.code(204).send(null);
     },
   );

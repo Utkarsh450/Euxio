@@ -53,6 +53,8 @@ const envSchema = z
     GOOGLE_CLIENT_SECRET: z.string().min(1),
     GOOGLE_REDIRECT_URI: z.url({ protocol: /^https?$/ }),
     COOKIE_SECRET: z.string().min(32),
+    /** Optional: proves that a request was passed on by the host of the website. */
+    PROXY_SECRET: z.string().min(32).optional(),
     /** Optional: a Slack or Discord webhook that hears about new problems. */
     ERROR_WEBHOOK_URL: z.url({ protocol: /^https$/ }).optional(),
   })
@@ -92,6 +94,7 @@ export function readEnv(source: NodeJS.ProcessEnv) {
     databaseConnections: data.DATABASE_CONNECTIONS,
     redisUrl: data.REDIS_URL ?? null,
     cookieSecret: data.COOKIE_SECRET,
+    proxySecret: data.PROXY_SECRET ?? null,
     errorWebhookUrl: data.ERROR_WEBHOOK_URL ?? null,
     google: {
       clientId: data.GOOGLE_CLIENT_ID,
