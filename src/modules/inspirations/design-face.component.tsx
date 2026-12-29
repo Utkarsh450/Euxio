@@ -8,17 +8,12 @@ interface DesignFaceProps {
   children: ReactNode;
 }
 
-/** The picture, and black glass over its lower part, where the text is. */
+/** The whole picture, with a strip of glass over its lower edge for the text. */
 export function DesignFace({ picture, over, children }: DesignFaceProps) {
   return (
     <>
-      <span aria-hidden className={styles.mist}>
-        {picture}
-      </span>
-      <span className={styles.frame}>
-        {picture}
-        {over}
-      </span>
+      <span className={styles.frame}>{picture}</span>
+      {over}
       <div className={styles.body}>{children}</div>
     </>
   );

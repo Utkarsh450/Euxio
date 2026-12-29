@@ -19,22 +19,24 @@ export function CommunityCard({ design }: { design: CommunityDesign }) {
     <DesignCard
       {...text}
       {...(hasVideo && !wantsCalm && { onHover: setPlaying })}
-      picture={<DesignPicture src={pictureUrl(slug)} title={title} />}
+      picture={
+        <>
+          <DesignPicture src={pictureUrl(slug)} title={title} />
+          {playing && <DesignVideo src={videoUrl(slug)} onFail={() => setPlaying(false)} />}
+        </>
+      }
       over={
         hasVideo && (
-          <>
-            {playing && <DesignVideo src={videoUrl(slug)} onFail={() => setPlaying(false)} />}
-            <button
-              type="button"
-              aria-label={`${playing ? 'Pause' : 'Play'} the video of ${title}`}
-              onClick={() => setPlaying(!playing)}
-              className={styles.play}
-            >
-              <span className={styles.playFace}>
-                <Icon aria-hidden className="size-3.5 fill-current" />
-              </span>
-            </button>
-          </>
+          <button
+            type="button"
+            aria-label={`${playing ? 'Pause' : 'Play'} the video of ${title}`}
+            onClick={() => setPlaying(!playing)}
+            className={styles.play}
+          >
+            <span className={styles.playFace}>
+              <Icon aria-hidden className="size-3.5 fill-current" />
+            </span>
+          </button>
         )
       }
     />
