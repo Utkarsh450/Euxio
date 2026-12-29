@@ -12,17 +12,14 @@ interface DesignFaceProps {
 export function DesignFace({ picture, over, children }: DesignFaceProps) {
   return (
     <>
-      <span aria-hidden className={styles.line} />
-      <div className={styles.inner}>
-        <span aria-hidden className={styles.mist}>
-          {picture}
-        </span>
-        <span className={styles.frame}>
-          {picture}
-          {over}
-        </span>
-        <div className={styles.body}>{children}</div>
-      </div>
+      <span aria-hidden className={styles.mist}>
+        {picture}
+      </span>
+      <span className={styles.frame}>
+        {picture}
+        {over}
+      </span>
+      <div className={styles.body}>{children}</div>
     </>
   );
 }

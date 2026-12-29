@@ -1,15 +1,4 @@
-/**
- * Six colors in turn, so neighbors never share one. `tone` is the light around a card, and `lit`
- * its bright edge.
- */
-const tones = [
-  '[&>li:nth-child(6n+2)]:[--tone:#7b3ff5] [&>li:nth-child(6n+2)]:[--lit:#d79bff]',
-  '[&>li:nth-child(6n+3)]:[--tone:#00805a] [&>li:nth-child(6n+3)]:[--lit:#4dffb0]',
-  '[&>li:nth-child(6n+4)]:[--tone:#c44a00] [&>li:nth-child(6n+4)]:[--lit:#ffb545]',
-  '[&>li:nth-child(6n+5)]:[--tone:#d3246d] [&>li:nth-child(6n+5)]:[--lit:#ff94cb]',
-  '[&>li:nth-child(6n)]:[--tone:#00789a] [&>li:nth-child(6n)]:[--lit:#5cecff]',
-].join(' ');
-const grid = `grid gap-5 sm:grid-cols-2 xl:grid-cols-3 ${tones}`;
+const grid = 'grid gap-4 sm:grid-cols-2 xl:grid-cols-3';
 
 export const inspirationsStyles = {
   head: 'flex flex-wrap items-end justify-between gap-x-8 gap-y-5',
@@ -21,23 +10,14 @@ export const inspirationsStyles = {
   groupTitle: 'text-[1.375rem] font-semibold tracking-tight',
   grid: `mt-4 ${grid}`,
   tabGrid: `mt-6 ${grid} lg:mt-0`,
-  /* The same in both themes. Only its edge has a color, and glows. */
-  card: [
-    'group relative isolate flex min-w-0 flex-col rounded-[28px] p-1.5 text-white [--lit:#62d2ff] [--tone:#1f5cf5]',
-    'bg-[radial-gradient(90%_30%_at_70%_0%,var(--lit),transparent),linear-gradient(color-mix(in_srgb,var(--lit)_45%,var(--tone)),var(--tone)_55%)]',
-    'shadow-[inset_0_0_10px_color-mix(in_srgb,var(--lit)_80%,transparent),0_0_14px_-1px_color-mix(in_srgb,var(--lit)_60%,transparent),0_4px_48px_-4px_color-mix(in_srgb,var(--tone)_85%,transparent)]',
-    'transition-shadow duration-300 hover:shadow-[inset_0_0_14px_var(--lit),0_0_22px_0_color-mix(in_srgb,var(--lit)_80%,transparent),0_4px_68px_0_var(--tone)]',
-    '[&_:focus-visible]:outline-white',
-  ].join(' '),
-  /* The brightest place, on the upper edge. Soft enough to have no shape of its own. */
-  line: 'pointer-events-none absolute -top-2 right-[8%] -z-1 h-5 w-3/5 rounded-full bg-[radial-gradient(closest-side,#fff,var(--lit)_45%,transparent)] opacity-80 blur-md transition-opacity duration-300 group-hover:opacity-100',
-  inner: 'relative flex grow flex-col overflow-hidden rounded-[22px] bg-black',
+  /* The same in both themes, because the picture sets the mood. */
+  card: 'group relative isolate flex min-w-0 flex-col overflow-hidden rounded-[26px] bg-[#161618] text-white [&_:focus-visible]:outline-white [&_:focus-visible]:-outline-offset-3',
   /* The picture once more, out of focus, for the glass to lie on where the picture has ended. */
   mist: 'absolute inset-0 block scale-150 blur-2xl',
   /* As wide as the designs people send, so next to nothing is cut off. */
   frame: 'relative -mb-6 block aspect-[16/10] shrink-0 grow overflow-hidden',
-  /* Black glass. It starts above the text without an edge, and is dark enough for any picture. */
-  body: 'relative isolate mt-auto px-3.5 pb-3 before:absolute before:inset-x-0 before:-top-14 before:bottom-0 before:-z-1 before:bg-black/82 before:backdrop-blur-xl before:[mask-image:linear-gradient(transparent,#000_3.5rem)]',
+  /* Glass in a soft black, without the colors behind it. It starts above the text without an edge, and is dark enough for any picture. */
+  body: 'relative isolate mt-auto px-4 pb-3.5 before:absolute before:-inset-x-px before:-top-14 before:-bottom-px before:-z-1 before:bg-[rgb(24_24_27/0.76)] before:backdrop-blur-2xl before:backdrop-grayscale before:[mask-image:linear-gradient(transparent,#000_3.5rem)]',
   picture:
     'size-full object-cover object-top transition duration-500 ease-out-soft motion-safe:group-hover:scale-[1.03]',
   video:
@@ -65,7 +45,7 @@ export const inspirationsStyles = {
   name: 'text-[1.3125rem] leading-snug font-semibold tracking-[-0.015em] wrap-anywhere',
   idea: 'mt-0.5 text-small text-pretty wrap-anywhere',
   /* One row that runs out at the right edge, so every card stays about as high as the others. */
-  made: '-mx-3.5 mt-2.5 flex [scrollbar-width:none] gap-1.5 overflow-x-auto [mask-image:linear-gradient(to_right,#000_calc(100%-3rem),transparent)] px-3.5 py-1 after:w-6 after:shrink-0',
+  made: '-mx-4 mt-2.5 flex [scrollbar-width:none] gap-1.5 overflow-x-auto [mask-image:linear-gradient(to_right,#000_calc(100%-3rem),transparent)] px-4 py-1 after:w-6 after:shrink-0',
   chip: 'relative inline-flex min-h-8 whitespace-nowrap items-center rounded-full bg-white/12 px-3 text-caption font-medium transition-colors duration-150 hover:bg-white/20',
   foot: 'mt-1.5 flex min-h-11 items-center justify-between gap-3',
   by: 'block truncate text-small',
