@@ -1,11 +1,12 @@
 /* Adds what search engines and AI tools read to the finished website. Runs after the build. */
-import { copyFile, readdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { loadEnv } from 'vite';
 import type { LibraryEntry } from '../packages/cli/src/library.types.ts';
 import { topicOf, topics } from '../src/modules/showcase/showcase.topics.ts';
 import { readSiteAddress } from '../src/shared/config/site-address.ts';
 import { siteConfig } from '../src/shared/config/site.config.ts';
+import { askForDemosEarly, type BuildManifest } from './site-files/early-demos.ts';
 import { readPages } from './site-files/pages.ts';
 import { writeOverview, writeRobots, writeSitemap } from './site-files/texts.ts';
 
@@ -40,6 +41,15 @@ await Promise.all([
     copyFile(path.join(library, 'guides', name), path.join(output, 'components', name)),
   ),
 ]);
+
+// Only this script needs it, so it isn't published.
+const manifest: BuildManifest = JSON.parse(await readFile(`${output}/.vite/manifest.json`, 'utf8'));
+const early = await askForDemosEarly(output, manifest);
+if (early === 0)
+  throw new Error('No page asks for its demo early. Did the names in the build change?');
+await rm(`${output}/.vite`, { recursive: true });
+say(`${early} pages ask for their demo early`);
+
 if (site) {
   const pages = await readPages(output);
   await writeFile(`${output}/sitemap.xml`, writeSitemap(pages));

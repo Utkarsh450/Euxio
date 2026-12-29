@@ -1,5 +1,6 @@
-import { lazy, Suspense } from 'react';
+import { lazy } from 'react';
 import { useLocation } from 'react-router';
+import { SafeLoad } from '@/modules/error-reports';
 import { ofKind, slugAt, topics, useKind } from '@/modules/showcase';
 import { LibraryNavParts } from './library-nav-parts.component';
 import { LibraryNavStarted } from './library-nav-started.component';
@@ -46,9 +47,9 @@ export function LibraryNav({ onFollow }: { onFollow: () => void }) {
         ))}
       </div>
       {wasUsed && (
-        <Suspense>
+        <SafeLoad>
           <LibraryNavPeek peek={peek} />
-        </Suspense>
+        </SafeLoad>
       )}
     </>
   );

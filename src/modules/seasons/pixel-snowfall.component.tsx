@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react';
+import { lazy } from 'react';
+import { SafeLoad } from '@/modules/error-reports';
 import { useIsDark } from '@/modules/theme-picker';
 import { useCanvasRecovery } from '@/shared/lib/use-canvas-recovery';
 import type { FallPlace } from './seasons.place';
@@ -20,9 +21,9 @@ export function PixelSnowfall({ place }: { place: FallPlace }) {
 
   return (
     <div ref={ref} className="size-full">
-      <Suspense>
+      <SafeLoad>
         <PixelSnow key={version} density={densities[place]} paused={paused} {...colors[theme]} />
-      </Suspense>
+      </SafeLoad>
     </div>
   );
 }
