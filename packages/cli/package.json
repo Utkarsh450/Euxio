@@ -1,22 +1,38 @@
 {
-  "name": "euxio",
+  "name": "euxio-ui",
   "version": "0.1.0",
-  "private": true,
-  "description": "Adds components from our library to your project, and lets your coding agent do it. The code is yours.",
-  "homepage": "https://github.com/Utkarsh450/Euxio#readme",
+  "description": "React components for apps with AI agents, and for everything else. One command copies the source into your project, so the code is yours.",
+  "keywords": [
+    "ai-agents",
+    "components",
+    "mcp",
+    "motion",
+    "nextjs",
+    "react",
+    "svelte",
+    "tailwindcss",
+    "ui",
+    "vue"
+  ],
+  "homepage": "https://euxio.vercel.app",
+  "bugs": "https://github.com/Utkarsh450/Euxio/issues",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Utkarsh450/Euxio.git",
     "directory": "packages/cli"
   },
   "bin": {
-    "euxio": "dist/cli.js"
+    "euxio-ui": "dist/cli.js"
   },
   "files": [
     "dist",
     "library"
   ],
   "type": "module",
+  "scripts": {
+    "prepublishOnly": "pnpm --dir ../.. build:cli"
+  },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",
     "zod": "^4.6.7"

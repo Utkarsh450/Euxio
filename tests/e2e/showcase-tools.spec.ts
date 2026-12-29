@@ -1,5 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './test';
 import { LIVE, openCard } from './open-card';
 
 test.beforeEach(async ({ page }) => {

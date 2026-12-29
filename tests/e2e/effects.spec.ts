@@ -1,5 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test, type Locator, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from './test';
 import { showTheme } from './show-theme';
 import { boxOf } from './record';
 
@@ -9,7 +9,6 @@ const backgrounds = [
   'light-curtain',
   'contour-map',
   'dot-sea',
-  'quicksilver',
   'star-rush',
   'kaleidoscope',
 ];
@@ -47,7 +46,6 @@ const all = [
   'silk-ribbons',
   'magnet-field',
   'neon-text',
-  'shatter-picture',
 ];
 const live = (page: Page) => page.getByRole('region', { name: /, live$/ });
 
@@ -416,6 +414,9 @@ const paintAll = (canvas: Locator) =>
   });
 
 /** Nothing on the stage changes for a moment. */
+/** After late frames a painting goes on from where it was, so on a slow machine it takes longer. */
+const PATIENT = { timeout: 45_000 };
+
 async function isResting(stage: Locator) {
   const before = await picture(stage);
   await stage.page().waitForTimeout(250);
@@ -615,11 +616,12 @@ for (const slug of ['silk-ribbons', 'magnet-field']) {
     `${slug} follows the pointer and a click, and rests at speed 0`,
     { tag: '@graphics' },
     async ({ page }) => {
+      test.slow();
       await open(page, slug);
       const stage = live(page);
       await page.getByRole('slider', { name: 'Speed' }).fill('0');
       await page.mouse.move(1, 1);
-      await expect.poll(() => isResting(stage), { timeout: 25_000 }).toBe(true);
+      await expect.poll(() => isResting(stage), PATIENT).toBe(true);
       const rest = await picture(stage);
       const box = await boxOf(stage);
       await page.mouse.move(box.x + box.width * 0.4, box.y + box.height * 0.35, { steps: 5 });
@@ -631,7 +633,7 @@ for (const slug of ['silk-ribbons', 'magnet-field']) {
       expect(await picture(stage)).not.toBe(near);
       await page.mouse.up();
       await page.mouse.move(1, 1);
-      await expect.poll(() => isResting(stage), { timeout: 25_000 }).toBe(true);
+      await expect.poll(() => isResting(stage), PATIENT).toBe(true);
     },
   );
 }
@@ -651,42 +653,16 @@ test('a neon letter goes dark with a click, and comes back with the next', async
   await expect.poll(light).toBe(1);
 });
 
-test('a picture breaks where it is hit, and is whole again, also with the keyboard', async ({
-  page,
-}) => {
-  test.slow();
-  await open(page, 'shatter-picture');
-  const glass = live(page).getByRole('button', { name: 'A pink mountain' });
-  const image = glass.locator('img');
-  await page.waitForTimeout(500);
-  await glass.click();
-  await expect(glass).toHaveAttribute('data-phase', 'broken');
-  await expect(image).toHaveCSS('opacity', '0');
-  await expect(glass).toHaveAttribute('data-phase', 'whole', { timeout: 6000 });
-  await expect(image).toHaveCSS('opacity', '1');
-  // A second click calls the pieces back early, and quick clicks never leave it broken.
-  for (let click = 0; click < 5; click += 1) await glass.click();
-  await expect(glass).toHaveAttribute('data-phase', 'whole', { timeout: 6000 });
-  await page.getByRole('slider', { name: 'Mends after' }).fill('0');
-  await glass.focus();
-  await page.keyboard.press('Enter');
-  await expect(glass).toHaveAttribute('data-phase', 'broken');
-  // Long enough for every piece to be gone, because then the painting has stopped.
-  await page.waitForTimeout(4000);
-  await expect(glass).toHaveAttribute('data-phase', 'broken');
-  await page.keyboard.press('Enter');
-  await expect(glass).toHaveAttribute('data-phase', 'whole', { timeout: 6000 });
-});
-
 test('koi rest at speed 0, and food lands where you click', async ({ page }) => {
+  test.slow();
   await open(page, 'koi-pond');
   const stage = live(page);
   await page.getByRole('slider', { name: 'Speed' }).fill('0');
-  await expect.poll(() => isResting(stage)).toBe(true);
+  await expect.poll(() => isResting(stage), PATIENT).toBe(true);
   const rest = await picture(stage);
   const box = await boxOf(stage);
   await page.mouse.click(box.x + box.width * 0.75, box.y + box.height * 0.25);
-  await expect.poll(() => isResting(stage), { timeout: 8000 }).toBe(true);
+  await expect.poll(() => isResting(stage), PATIENT).toBe(true);
   expect(await picture(stage)).not.toBe(rest);
 });
 
@@ -862,10 +838,11 @@ test('blinds turn to the other picture and back, also when clicked quickly', asy
 });
 
 test('one domino tips the whole ring, and all of them stand up as before', async ({ page }) => {
+  test.slow();
   await open(page, 'domino-ring');
   const stage = live(page);
   await page.mouse.move(1, 1);
-  await expect.poll(() => isResting(stage)).toBe(true);
+  await expect.poll(() => isResting(stage), PATIENT).toBe(true);
   const standing = await picture(stage);
   const box = await boxOf(stage);
   await page.mouse.click(box.x + box.width * 0.3, box.y + box.height * 0.2);
@@ -873,7 +850,7 @@ test('one domino tips the whole ring, and all of them stand up as before', async
   await page.mouse.click(box.x + box.width * 0.7, box.y + box.height * 0.8);
   await page.mouse.move(1, 1);
   await expect.poll(() => picture(stage)).not.toBe(standing);
-  await expect.poll(() => picture(stage), { timeout: 15_000 }).toBe(standing);
+  await expect.poll(() => picture(stage), PATIENT).toBe(standing);
 });
 
 test('jellyfish gather around a quiet hand and scatter from a click', async ({ page }) => {

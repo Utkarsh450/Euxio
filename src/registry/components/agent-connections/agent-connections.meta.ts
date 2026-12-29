@@ -1,0 +1,9 @@
+import type { ComponentMeta } from '@/registry/demo-kit';
+
+export const agentConnectionsMeta: ComponentMeta = {
+  slug: 'agent-connections',
+  name: 'Agent connections',
+  description:
+    'The MCP servers an agent can use, and for each of their tools: always, ask first or never',
+  version: '0.1.0',
+};

@@ -12,11 +12,11 @@ export const meta = () =>
 const sections = [
   {
     title: 'What you can do today',
-    text: 'Try the first components on this site. You don’t need an account or a card.',
+    text: 'Try every component on this site. You don’t need an account or a card.',
   },
   {
-    title: 'What happens at release',
-    text: 'You’ll add components to your own project and own the code. We plan to release them under the MIT license, which allows commercial use.',
+    title: 'What you get',
+    text: 'Add components to your own project and own the code. They are under the MIT license, which allows commercial use.',
   },
 ];
 

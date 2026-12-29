@@ -9,9 +9,9 @@ export const agentStatusStyles = {
   face: 'flex size-5 shrink-0 items-center justify-center rounded-full text-[0.6875rem] font-semibold text-white *:[svg]:size-3',
 } as const;
 
-/** A white card with a hairline and a very small shadow. In dark mode the hairline is light. */
+/** A white card that stands a little above the page. In dark mode only its rim shows that. */
 export const agentCard =
-  'rounded-2xl bg-card text-card-foreground shadow-[0_0_0_0.5px_rgb(0_0_0/0.09),0_1px_1px_-0.5px_rgb(0_0_0/0.09),0_3px_8px_-3px_rgb(0_0_0/0.07)] dark:shadow-[0_0_0_0.5px_rgb(255_255_255/0.16),0_2px_6px_rgb(0_0_0/0.3)]';
+  'rounded-[20px] bg-card text-card-foreground shadow-[0_0_0_1px_rgb(0_0_0/0.08),0_1px_2px_rgb(0_0_0/0.05),0_4px_12px_rgb(0_0_0/0.04),0_12px_24px_rgb(0_0_0/0.04)] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.12)]';
 
 const good = 'text-emerald-800 dark:text-emerald-300';
 const bad = 'text-red-700 dark:text-red-300';

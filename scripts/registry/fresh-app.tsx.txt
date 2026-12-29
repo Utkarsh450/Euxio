@@ -3,7 +3,6 @@ import { Fireworks } from '@/components/fireworks';
 import { SilkRibbons } from '@/components/silk-ribbons';
 import { MagnetField } from '@/components/magnet-field';
 import { NeonText } from '@/components/neon-text';
-import { ShatterPicture } from '@/components/shatter-picture';
 import { KoiPond } from '@/components/koi-pond';
 import { Dandelion } from '@/components/dandelion';
 import { ZenGarden } from '@/components/zen-garden';
@@ -19,7 +18,6 @@ import { SoapBubbles } from '@/components/soap-bubbles';
 import { JellyText } from '@/components/jelly-text';
 import { SequinWall } from '@/components/sequin-wall';
 import { FoggyWindow } from '@/components/foggy-window';
-import { Quicksilver } from '@/components/quicksilver';
 import { StarRush } from '@/components/star-rush';
 import { HarpStrings } from '@/components/harp-strings';
 import { EchoText } from '@/components/echo-text';
@@ -37,6 +35,20 @@ import { AgentToolCall } from '@/components/agent-tool-call';
 import { AgentTask } from '@/components/agent-task';
 import { Jellyfish } from '@/components/jellyfish';
 import { DominoRing } from '@/components/domino-ring';
+import { VoiceThreads } from '@/components/voice-threads';
+import { SunSlider } from '@/components/sun-slider';
+import { LivingGlobe } from '@/components/living-globe';
+import { RopeFlow } from '@/components/rope-flow';
+import { CitedAnswer } from '@/components/cited-answer';
+import { AgentContext } from '@/components/agent-context';
+import { AgentMemory } from '@/components/agent-memory';
+import { AgentBudget } from '@/components/agent-budget';
+import { AgentMap } from '@/components/agent-map';
+import { AgentConnections } from '@/components/agent-connections';
+import { LiveRuns } from '@/components/live-runs';
+import { BentWall } from '@/components/bent-wall';
+import { SecurityCheck } from '@/components/security-check';
+import { PausePlan } from '@/components/pause-plan';
 import { CardFan } from '@/components/card-fan';
 import { CardToss } from '@/components/card-toss';
 import { GlassKeys } from '@/components/glass-keys';
@@ -172,7 +184,6 @@ export function App() {
       <SilkRibbons className="h-40" colors={['red', 'blue']} />
       <MagnetField className="h-40" gap={30} />
       <NeonText text="Open late" />
-      <ShatterPicture className="h-40" src="/photo.webp" alt="A lake" />
       <KoiPond className="h-40" fish={3}>Hello</KoiPond>
       <Dandelion className="h-40" flowers={2} />
       <ZenGarden className="h-40" teeth={4} />
@@ -188,7 +199,6 @@ export function App() {
       <JellyText text="Hello" colors={['red', 'blue']} />
       <SequinWall className="h-40" text="Hello" />
       <FoggyWindow className="h-40" src="/photo.webp" alt="A lake" />
-      <Quicksilver className="h-40" tint={0.2} />
       <StarRush className="h-40">Hello</StarRush>
       <HarpStrings className="h-40" strings={12} />
       <EchoText text="Hello" />
@@ -231,6 +241,54 @@ export function App() {
       <Jellyfish className="h-40" count={3} />
       <DominoRing className="h-40">Hello</DominoRing>
       <StandingCards label="Row" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
+      <VoiceThreads state="listening" level={() => 0.5} />
+      <SunSlider label="Alarm" value={time} onValueChange={setTime} />
+      <LivingGlobe
+        label="Orders"
+        places={[{ id: 'rio', label: 'Rio', latitude: -23, longitude: -43 }]}
+      />
+      <RopeFlow
+        label="Flow"
+        steps={[{ id: 'a', label: 'Read', state: 'running', x: 50, y: 50 }]}
+        links={[]}
+      />
+      <CitedAnswer
+        text="Hello. [1]"
+        sources={[{ title: 'A', site: 'a.com', quote: 'Hello' }]}
+      />
+      <AgentContext title="Agent" parts={[{ id: 'a', label: 'Chat', tokens: 900 }]} limit={1000} />
+      <AgentMemory items={[{ id: 'a', text: 'Hello' }]} onItemsChange={() => {}} />
+      <AgentBudget
+        title="Run"
+        lines={[{ id: 'a', label: 'Model', amount: 1 }]}
+        limit={5}
+        status="running"
+      />
+      <AgentMap
+        title="Team"
+        columns={[
+          { title: 'Agents', nodes: [{ id: 'a', label: 'Scout', role: 'Search', icon: 'S' }] },
+        ]}
+        links={[]}
+        selected={null}
+        onSelectedChange={() => {}}
+      />
+      <AgentConnections connections={[]} onToggle={() => {}} onAccessChange={() => {}} />
+      <LiveRuns runs={[]} onOpen={() => {}} />
+      <BentWall label="Wall" tiles={[{ id: 'a', label: 'A', content: 'Hello' }]} />
+      <SecurityCheck
+        account="Acme"
+        issues={[{ id: 'a', label: 'Old device' }]}
+        solved={[]}
+        onSolvedChange={() => {}}
+      />
+      <PausePlan
+        plan="Pro"
+        price={12}
+        nextCharge="2027-01-14"
+        paused={0}
+        onPausedChange={() => {}}
+      />
       <CardFan label="Fan" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
       <CardToss label="Piles" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
       <RibbedGlass src="/a.webp" alt="A" className="h-40" />

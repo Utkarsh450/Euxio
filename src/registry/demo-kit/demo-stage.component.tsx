@@ -87,7 +87,7 @@ function SmallStage({
   });
 
   return (
-    <div className={rootClass(styles.root, opensOver)}>
+    <div data-stage="" className={rootClass(styles.root, opensOver)}>
       <div className={fill ? styles.fill : styles.stage}>{children}</div>
       <div ref={tools}>
         <div className={styles.bar}>

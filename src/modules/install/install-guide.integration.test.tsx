@@ -37,12 +37,12 @@ describe('InstallGuide', () => {
     if (first) await user.click(first);
     expect(container).toHaveTextContent('bun create vite@latest my-app --template vue-ts');
     expect(container).toHaveTextContent('bun add tailwindcss @tailwindcss/vite');
-    expect(container).toHaveTextContent('bunx --bun euxio add dock');
+    expect(container).toHaveTextContent('bunx --bun euxio-ui add dock');
   });
 
   it('shows the command and the import for the chosen component', async () => {
     const { container } = render(<InstallGuide components={components} />);
-    const command = `euxio add dockCopies`;
+    const command = `euxio-ui add dockCopies`;
     expect(container).toHaveTextContent(command);
     await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Component' }), 'Toast');
     expect(container).toHaveTextContent('add toast');

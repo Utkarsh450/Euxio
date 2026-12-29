@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 import { openCard } from './open-card';
 import { biggestStep, boxOf, record } from './record';
 

@@ -49,7 +49,18 @@ function report(result: string | null) {
   channel.close();
 }
 
-const dialog = () => screen.findByRole('dialog', { name: 'Log in or sign up' });
+/** Says who is here only when the test tells it to. */
+function slowServer() {
+  const server: { answer?: (user: typeof ada) => void; fail?: (error: Error) => void } = {};
+  const user = new Promise<typeof ada>((resolve, reject) => {
+    server.answer = resolve;
+    server.fail = reject;
+  });
+  vi.mocked(fetchUser).mockReturnValue(user);
+  return server;
+}
+
+const dialog = () => screen.findByRole('dialog', { name: 'Log in to Euxio' });
 const google = () => screen.getByRole('button', { name: 'Continue with Google' });
 const openWindow = vi.fn<typeof window.open>();
 
@@ -87,12 +98,38 @@ it('logs in through a small window, without leaving the page', async () => {
     'account-login',
     expect.stringMatching(/^popup,width=480/),
   );
-  expect(screen.getByRole('button', { name: 'Continue in the Google window' })).toBeEnabled();
+  expect(screen.getByRole('button', { name: 'Waiting for Google…' })).toBeEnabled();
   report('done');
   expect(await screen.findByRole('button', { name: 'Account of Ada' })).toBeInTheDocument();
   await vi.waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   expect(leaveFor).not.toHaveBeenCalled();
   expect(screen.getByTestId('address')).toHaveTextContent('/saved?show=all');
+});
+
+it('closes as soon as Google is done, before our server says who it is', async () => {
+  vi.mocked(isReachable).mockResolvedValue(true);
+  const server = slowServer();
+  openWindow.mockReturnValue(window);
+  await openDialog();
+  await userEvent.click(google());
+  report('done');
+  await vi.waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  expect(screen.queryByRole('button', { name: 'Account of Ada' })).not.toBeInTheDocument();
+  server.answer?.(ada);
+  expect(await screen.findByRole('button', { name: 'Account of Ada' })).toBeInTheDocument();
+});
+
+it('says so on the page when our server does not answer after Google', async () => {
+  vi.mocked(isReachable).mockResolvedValue(true);
+  const server = slowServer();
+  openWindow.mockReturnValue(window);
+  await openDialog();
+  await userEvent.click(google());
+  report('done');
+  await vi.waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  server.fail?.(new Error('away'));
+  expect(await screen.findByText(/isn’t reachable/)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Login' })).toBeInTheDocument();
 });
 
 it.each([

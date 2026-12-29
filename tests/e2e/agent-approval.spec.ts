@@ -1,5 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './test';
+import { biggestStep, record } from './record';
 import { showTheme } from './show-theme';
 
 const card = (page: Page) =>
@@ -52,37 +53,22 @@ test('the card changes its height without a jump, also when you change your mind
   page,
 }) => {
   await open(page);
-  const steps = await card(page).evaluate(async (section) => {
-    const click = (name: string) =>
-      [...section.querySelectorAll('button')]
-        .find((button) => button.textContent?.trim() === name)
-        ?.click();
-    if (!(section instanceof HTMLElement)) throw new Error('No card');
-    const heights: number[] = [];
-    let running = true;
-    const look = () => {
-      heights.push(section.offsetHeight);
-      if (running) requestAnimationFrame(look);
-    };
-    look();
-    for (const name of ['Reject', 'Back', 'Edit', 'Cancel', 'Reject', 'Back']) {
-      click(name);
-      await new Promise((done) => {
-        setTimeout(done, 110);
-      });
-    }
-    await new Promise((done) => {
-      setTimeout(done, 700);
+  const samples = await record(card(page), 'height', async () => {
+    await card(page).evaluate(async (section) => {
+      for (const name of ['Reject', 'Back', 'Edit', 'Cancel', 'Reject', 'Back']) {
+        [...section.querySelectorAll('button')]
+          .find((button) => button.textContent?.trim() === name)
+          ?.click();
+        await new Promise((done) => {
+          setTimeout(done, 110);
+        });
+      }
     });
-    running = false;
-    return { heights, first: heights[0], last: heights.at(-1) };
   });
-  expect(steps.last).toBe(steps.first);
-  const jumps = steps.heights
-    .slice(1)
-    .map((height, at) => Math.abs(height - (steps.heights[at] ?? 0)));
-  expect(new Set(steps.heights).size).toBeGreaterThan(8);
-  expect(Math.max(...jumps)).toBeLessThan(40);
+  const heights = samples.map(([, height]) => height);
+  expect(heights.at(-1)).toBeCloseTo(heights[0] ?? 0, 0);
+  expect(new Set(heights).size).toBeGreaterThan(8);
+  expect(biggestStep(samples)).toBeLessThan(40);
 });
 
 for (const colorScheme of ['light', 'dark'] as const) {

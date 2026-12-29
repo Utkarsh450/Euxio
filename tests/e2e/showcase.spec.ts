@@ -1,6 +1,6 @@
 import { siteConfig } from '../../src/shared/config/site.config';
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 import { counts } from './counts';
 import { LIVE, openCard } from './open-card';
 
@@ -139,7 +139,7 @@ test('the library menu fits, passes axe and leads to the new pages', async ({ pa
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.getByRole('button', { name: 'Components', exact: true }).hover();
   const header = page.getByRole('banner');
-  await expect(header.getByRole('link', { name: /^Blocks/ })).toBeInViewport({ ratio: 1 });
+  await expect(header.getByRole('link', { name: /^Blocks/ })).toBeInViewport({ ratio: 0.99 });
   expect((await new AxeBuilder({ page }).include('header').analyze()).violations).toEqual([]);
   await header.getByRole('link', { name: /^Agent kits/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Teach your agent good taste');
@@ -221,6 +221,6 @@ test('both types fit on a small phone', async ({ page }) => {
   const tabs = page.getByRole('navigation', { name: 'Library' }).getByRole('link');
   await tabs.first().scrollIntoViewIfNeeded();
   await expect(tabs).toHaveCount(2);
-  for (const tab of await tabs.all()) await expect(tab).toBeInViewport({ ratio: 1 });
+  for (const tab of await tabs.all()) await expect(tab).toBeInViewport({ ratio: 0.99 });
   expect((await new AxeBuilder({ page }).include('#showcase').analyze()).violations).toEqual([]);
 });

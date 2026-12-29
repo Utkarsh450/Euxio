@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './test';
 
 const live = (page: Page) => page.getByRole('region', { name: /, live$/ });
 
@@ -52,7 +52,7 @@ test(
     const turns = await live(page)
       .locator('[data-card]')
       .evaluate(async (card) => {
-        const seen: number[] = [];
+        const seen: { at: number; turn: number }[] = [];
         const button = card.closest('button');
         const start = performance.now();
         let clicks = 0;
@@ -64,14 +64,18 @@ test(
           }
           await new Promise((done) => requestAnimationFrame(done));
           const { m11 } = new DOMMatrix(getComputedStyle(card).transform);
-          seen.push(m11);
+          seen.push({ at: performance.now(), turn: m11 });
         }
         return seen;
       });
-    const steps = turns.slice(1).map((turn, index) => Math.abs(turn - (turns[index] ?? 0)));
-    expect(Math.min(...turns)).toBeLessThan(0.98);
+    // The change in a sixtieth of a second, so a frame that a busy computer left out is no jump.
+    const steps = turns.slice(1).map(({ at, turn }, index) => {
+      const before = turns[index] ?? { at, turn };
+      return Math.abs(turn - before.turn) / Math.max(1, (at - before.at) / (1000 / 60));
+    });
+    expect(Math.min(...turns.map(({ turn }) => turn))).toBeLessThan(0.98);
     expect(Math.max(...steps)).toBeLessThan(0.75);
-    expect(turns.at(-1)).toBeCloseTo(1, 1);
+    expect(turns.at(-1)?.turn).toBeCloseTo(1, 1);
   },
 );
 

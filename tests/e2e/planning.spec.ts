@@ -1,5 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test, type Locator } from '@playwright/test';
+import { expect, test, type Locator } from './test';
 import { showTheme } from './show-theme';
 import { LIVE, openCard } from './open-card';
 import { biggestStep, boxOf, record } from './record';

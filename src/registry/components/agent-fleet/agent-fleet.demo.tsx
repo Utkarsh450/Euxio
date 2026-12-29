@@ -47,7 +47,7 @@ export function AgentFleetDemo() {
         {asks ? (
           <section
             aria-label={`Answer ${asks.name}`}
-            className={`${agentCard} flex flex-wrap items-center justify-end gap-1.5 p-2 text-[0.8125rem] leading-5`}
+            className={`${agentCard} flex flex-wrap items-center justify-end gap-1.5 p-3 text-sm leading-5.5`}
           >
             <p className="min-w-40 grow basis-0 pl-1.5 text-pretty wrap-anywhere">{asks.need}</p>
             <Action look="outline" onClick={() => stop(asks.id)}>

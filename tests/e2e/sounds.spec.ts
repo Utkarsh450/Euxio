@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from './test';
 
 /** Counts the tones Chrome really starts. */
 async function open(page: Page, slug: string) {

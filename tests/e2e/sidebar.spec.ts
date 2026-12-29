@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 
 test('the icons on top of the sidebar keep their places', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });

@@ -40,6 +40,13 @@ import { agentApprovalMeta } from '@/registry/components/agent-approval/agent-ap
 import { agentComposerMeta } from '@/registry/components/agent-composer/agent-composer.meta';
 import { agentFleetMeta } from '@/registry/components/agent-fleet/agent-fleet.meta';
 import { agentDiffMeta } from '@/registry/components/agent-diff/agent-diff.meta';
+import { citedAnswerMeta } from '@/registry/components/cited-answer/cited-answer.meta';
+import { agentContextMeta } from '@/registry/components/agent-context/agent-context.meta';
+import { agentMemoryMeta } from '@/registry/components/agent-memory/agent-memory.meta';
+import { agentBudgetMeta } from '@/registry/components/agent-budget/agent-budget.meta';
+import { agentMapMeta } from '@/registry/components/agent-map/agent-map.meta';
+import { agentConnectionsMeta } from '@/registry/components/agent-connections/agent-connections.meta';
+import { liveRunsMeta } from '@/registry/components/live-runs/live-runs.meta';
 import { agentPlanMeta } from '@/registry/components/agent-plan/agent-plan.meta';
 import { agentToolCallMeta } from '@/registry/components/agent-tool-call/agent-tool-call.meta';
 import { pinNotesMeta } from '@/registry/components/pin-notes/pin-notes.meta';
@@ -48,12 +55,10 @@ import { typeLensMeta } from '@/registry/components/type-lens/type-lens.meta';
 import { agentTaskMeta } from '@/registry/components/agent-task/agent-task.meta';
 import { agentTraceMeta } from '@/registry/components/agent-trace/agent-trace.meta';
 import { toggleMeta } from '@/registry/components/toggle/toggle.meta';
-import { elasticSliderMeta } from '@/registry/components/elastic-slider/elastic-slider.meta';
 import { liquidTabsMeta } from '@/registry/components/liquid-tabs/liquid-tabs.meta';
 import { deleteButtonMeta } from '@/registry/components/delete-button/delete-button.meta';
 import { avatarGroupMeta } from '@/registry/components/avatar-group/avatar-group.meta';
 import { paperPlaneMeta } from '@/registry/components/paper-plane/paper-plane.meta';
-import { reorderListMeta } from '@/registry/components/reorder-list/reorder-list.meta';
 import { likeButtonMeta } from '@/registry/components/like-button/like-button.meta';
 import { starRatingMeta } from '@/registry/components/star-rating/star-rating.meta';
 import { musicCardMeta } from '@/registry/components/music-card/music-card.meta';
@@ -61,14 +66,19 @@ import { shareDropsMeta } from '@/registry/components/share-drops/share-drops.me
 import { notificationPileMeta } from '@/registry/components/notification-pile/notification-pile.meta';
 import { eventCalendarMeta } from '@/registry/components/event-calendar/event-calendar.meta';
 import { cohortChartMeta } from '@/registry/components/cohort-chart/cohort-chart.meta';
-import { colorWheelMeta } from '@/registry/components/color-wheel/color-wheel.meta';
 import { contextMenuMeta } from '@/registry/components/context-menu/context-menu.meta';
-import { activityRingsMeta } from '@/registry/components/activity-rings/activity-rings.meta';
 import { sankeyChartMeta } from '@/registry/components/sankey-chart/sankey-chart.meta';
 import { questionCardsMeta } from '@/registry/components/question-cards/question-cards.meta';
 import { weatherCardMeta } from '@/registry/components/weather-card/weather-card.meta';
 import { jellyfishMeta } from '@/registry/components/jellyfish/jellyfish.meta';
 import { dominoRingMeta } from '@/registry/components/domino-ring/domino-ring.meta';
+import { voiceThreadsMeta } from '@/registry/components/voice-threads/voice-threads.meta';
+import { sunSliderMeta } from '@/registry/components/sun-slider/sun-slider.meta';
+import { livingGlobeMeta } from '@/registry/components/living-globe/living-globe.meta';
+import { ropeFlowMeta } from '@/registry/components/rope-flow/rope-flow.meta';
+import { bentWallMeta } from '@/registry/components/bent-wall/bent-wall.meta';
+import { securityCheckMeta } from '@/registry/components/security-check/security-check.meta';
+import { pausePlanMeta } from '@/registry/components/pause-plan/pause-plan.meta';
 import { cardFanMeta } from '@/registry/components/card-fan/card-fan.meta';
 import { cardTossMeta } from '@/registry/components/card-toss/card-toss.meta';
 import { ribbedGlassMeta } from '@/registry/components/ribbed-glass/ribbed-glass.meta';
@@ -82,7 +92,6 @@ import { dotSeaMeta } from '@/registry/components/dot-sea/dot-sea.meta';
 import { sandTextMeta } from '@/registry/components/sand-text/sand-text.meta';
 import { weightWaveMeta } from '@/registry/components/weight-wave/weight-wave.meta';
 import { pixelSwapMeta } from '@/registry/components/pixel-swap/pixel-swap.meta';
-import { quicksilverMeta } from '@/registry/components/quicksilver/quicksilver.meta';
 import { starRushMeta } from '@/registry/components/star-rush/star-rush.meta';
 import { harpStringsMeta } from '@/registry/components/harp-strings/harp-strings.meta';
 import { echoTextMeta } from '@/registry/components/echo-text/echo-text.meta';
@@ -98,7 +107,6 @@ import { fireworksMeta } from '@/registry/components/fireworks/fireworks.meta';
 import { silkRibbonsMeta } from '@/registry/components/silk-ribbons/silk-ribbons.meta';
 import { magnetFieldMeta } from '@/registry/components/magnet-field/magnet-field.meta';
 import { neonTextMeta } from '@/registry/components/neon-text/neon-text.meta';
-import { shatterPictureMeta } from '@/registry/components/shatter-picture/shatter-picture.meta';
 import { koiPondMeta } from '@/registry/components/koi-pond/koi-pond.meta';
 import { dandelionMeta } from '@/registry/components/dandelion/dandelion.meta';
 import { zenGardenMeta } from '@/registry/components/zen-garden/zen-garden.meta';
@@ -128,14 +136,17 @@ const listed = [
   { ...zipperRevealMeta, group: 'components', height: 328 },
   { ...fireworksMeta, group: 'components', height: 328 },
   { ...silkRibbonsMeta, group: 'components', height: 328 },
+  { ...voiceThreadsMeta, group: 'components', height: 328 },
+  { ...sunSliderMeta, group: 'components', height: 328 },
+  { ...livingGlobeMeta, group: 'components', height: 408 },
+  { ...ropeFlowMeta, group: 'components', height: 408 },
+  { ...bentWallMeta, group: 'components', height: 328 },
   { ...magnetFieldMeta, group: 'components', height: 328 },
-  { ...shatterPictureMeta, group: 'components', height: 328 },
   { ...kaleidoscopeMeta, group: 'components', height: 328 },
   { ...fairyLightsMeta, group: 'components', height: 328 },
   { ...soapBubblesMeta, group: 'components', height: 328 },
   { ...sequinWallMeta, group: 'components', height: 328 },
   { ...foggyWindowMeta, group: 'components', height: 328 },
-  { ...quicksilverMeta, group: 'components', height: 328 },
   { ...letterPitMeta, group: 'components', height: 328 },
   { ...harpStringsMeta, group: 'components', height: 328 },
   { ...expandingSearchMeta, group: 'components', height: 240 },
@@ -179,7 +190,6 @@ const listed = [
   { ...tagPickerMeta, group: 'components', height: 264 },
   { ...contourMapMeta, group: 'components', height: 328 },
   { ...toggleMeta, group: 'components', height: 264 },
-  { ...elasticSliderMeta, group: 'components', height: 264 },
   { ...liquidTabsMeta, group: 'components', height: 264 },
   { ...deleteButtonMeta, group: 'components', height: 264 },
   { ...avatarGroupMeta, group: 'components', height: 240 },
@@ -209,22 +219,28 @@ const listed = [
   { ...agentComposerMeta, group: 'blocks', height: 408 },
   { ...agentFleetMeta, group: 'blocks', height: 408 },
   { ...agentDiffMeta, group: 'blocks', height: 408 },
+  { ...citedAnswerMeta, group: 'blocks', height: 408 },
+  { ...agentContextMeta, group: 'blocks', height: 408 },
+  { ...agentMemoryMeta, group: 'blocks', height: 408 },
+  { ...agentBudgetMeta, group: 'blocks', height: 408 },
+  { ...agentMapMeta, group: 'blocks', height: 488 },
+  { ...agentConnectionsMeta, group: 'blocks', height: 488 },
+  { ...liveRunsMeta, group: 'blocks', height: 440 },
   { ...agentPlanMeta, group: 'blocks', height: 408 },
   { ...agentToolCallMeta, group: 'blocks', height: 408 },
   { ...agentTaskMeta, group: 'blocks', height: 408 },
   { ...agentTraceMeta, group: 'blocks', height: 328 },
   { ...paperPlaneMeta, group: 'blocks', height: 376 },
-  { ...reorderListMeta, group: 'blocks', height: 376 },
   { ...musicCardMeta, group: 'blocks', height: 408 },
   { ...shareDropsMeta, group: 'blocks', height: 376 },
   { ...notificationPileMeta, group: 'blocks', height: 440 },
   { ...eventCalendarMeta, group: 'blocks', height: 464 },
   { ...cohortChartMeta, group: 'blocks', height: 520 },
-  { ...colorWheelMeta, group: 'components', height: 472 },
   { ...contextMenuMeta, group: 'components', height: 328 },
-  { ...activityRingsMeta, group: 'blocks', height: 408 },
   { ...sankeyChartMeta, group: 'blocks', height: 456 },
   { ...questionCardsMeta, group: 'blocks', height: 440 },
+  { ...securityCheckMeta, group: 'blocks', height: 488 },
+  { ...pausePlanMeta, group: 'blocks', height: 440 },
   { ...weatherCardMeta, group: 'blocks', height: 488 },
   ...widgets,
 ] as const;

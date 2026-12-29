@@ -1,9 +1,19 @@
+import { memo } from 'react';
 import { SafeLoad } from '@/modules/error-reports';
 import { demos } from './showcase.demos';
 import { showcaseStyles as styles } from './showcase.styles';
 
-/** The card keeps its height, so nothing moves when the demo arrives. */
-export function ShowcaseDemo({ slug, name }: { slug: string; name: string }) {
+/**
+ * The card keeps its height, so nothing moves when the demo arrives. Kept with `memo`: a finished
+ * page already shows the demo, and drawing it again before its code is there would remove it.
+ */
+export const ShowcaseDemo = memo(function ShowcaseDemo({
+  slug,
+  name,
+}: {
+  slug: string;
+  name: string;
+}) {
   const Demo = demos[slug];
   if (!Demo) return null;
   return (
@@ -18,4 +28,4 @@ export function ShowcaseDemo({ slug, name }: { slug: string; name: string }) {
       <Demo />
     </SafeLoad>
   );
-}
+});

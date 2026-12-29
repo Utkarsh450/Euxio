@@ -32,6 +32,44 @@ const info: Readonly<Record<string, TopicInfo>> = {
     keywords: '3d gallery domino pictures photos topple fall row vertical drag orbit',
     round: 22,
   },
+  'voice-threads': {
+    topic: 'kinetic',
+    keywords: 'ai agent assistant orb microphone speech audio wave listening',
+    round: 24,
+  },
+  'sun-slider': {
+    topic: 'input',
+    keywords: 'time picker range day night daylight dial schedule',
+    round: 24,
+  },
+  'living-globe': {
+    topic: 'data',
+    keywords: 'world map earth 3d dots cities locations day night',
+    round: 24,
+  },
+  'rope-flow': {
+    topic: 'work',
+    keywords: 'ai agent workflow canvas nodes graph automation pipeline steps',
+    round: 24,
+    workspace: true,
+  },
+  'bent-wall': {
+    topic: 'kinetic',
+    keywords: '3d gallery grid curved lens drag pan canvas infinite tiles zoom',
+    round: 23,
+  },
+  'security-check': {
+    topic: 'work',
+    keywords: 'account shield protect password devices audit',
+    round: 23,
+    workspace: true,
+  },
+  'pause-plan': {
+    topic: 'work',
+    keywords: 'subscription membership billing cancel skip month payment',
+    round: 23,
+    workspace: true,
+  },
   'card-fan': {
     topic: 'kinetic',
     keywords: '3d gallery pictures photos hand swipe drag carousel flick',
@@ -91,11 +129,6 @@ const info: Readonly<Record<string, TopicInfo>> = {
     round: 12,
   },
 
-  quicksilver: {
-    topic: 'backgrounds',
-    keywords: 'liquid metal chrome metaballs blobs shader webgl hero',
-    round: 13,
-  },
   'star-rush': {
     topic: 'backgrounds',
     keywords: 'space galaxy warp hyperspace starfield shader webgl hero',
@@ -167,11 +200,6 @@ const info: Readonly<Record<string, TopicInfo>> = {
   'neon-text': {
     topic: 'text',
     keywords: 'sign glow light tube flicker headline retro',
-    round: 15,
-  },
-  'shatter-picture': {
-    topic: 'kinetic',
-    keywords: 'image broken glass explode pieces crack photo',
     round: 15,
   },
 
@@ -262,7 +290,6 @@ const info: Readonly<Record<string, TopicInfo>> = {
     round: 7,
     workspace: true,
   },
-  'elastic-slider': { topic: 'input', keywords: 'range volume brightness rubber', round: 7 },
   'delete-button': {
     topic: 'input',
     keywords: 'trash bin remove undo gulp',
@@ -280,12 +307,6 @@ const info: Readonly<Record<string, TopicInfo>> = {
   'assignee-picker': { topic: 'work', keywords: 'people avatars', round: 2, workspace: true },
   'emoji-reactions': { topic: 'work', keywords: 'like comment chat', round: 1 },
   'task-board': { topic: 'work', keywords: 'kanban drag drop cards', round: 4, workspace: true },
-  'reorder-list': {
-    topic: 'work',
-    keywords: 'drag drop sort handle queue',
-    round: 7,
-    workspace: true,
-  },
   'avatar-group': { topic: 'work', keywords: 'people faces stack team', round: 7, workspace: true },
   checklist: { topic: 'work', keywords: 'todo tasks', round: 2, workspace: true },
   'progress-tracker': { topic: 'work', keywords: 'steps wizard', round: 4, workspace: true },
@@ -347,6 +368,48 @@ const info: Readonly<Record<string, TopicInfo>> = {
     round: 20,
     workspace: true,
   },
+  'cited-answer': {
+    topic: 'feedback',
+    keywords: 'ai chat sources citations references footnotes rag quote',
+    round: 25,
+    workspace: true,
+  },
+  'agent-context': {
+    topic: 'feedback',
+    keywords: 'ai context window tokens model memory limit compact',
+    round: 25,
+    workspace: true,
+  },
+  'agent-memory': {
+    topic: 'feedback',
+    keywords: 'ai remember preferences facts forget edit personalization',
+    round: 25,
+    workspace: true,
+  },
+  'agent-budget': {
+    topic: 'feedback',
+    keywords: 'ai cost tokens spend limit usage money billing cap',
+    round: 25,
+    workspace: true,
+  },
+  'agent-map': {
+    topic: 'feedback',
+    keywords: 'ai team graph network orchestrator tools calls traffic pixel',
+    round: 26,
+    workspace: true,
+  },
+  'agent-connections': {
+    topic: 'feedback',
+    keywords: 'ai mcp servers tools permissions integrations connect settings pixel',
+    round: 26,
+    workspace: true,
+  },
+  'live-runs': {
+    topic: 'feedback',
+    keywords: 'ai jobs tasks monitor status activity pulse queue pixel',
+    round: 26,
+    workspace: true,
+  },
   'agent-plan': {
     topic: 'feedback',
     keywords: 'ai steps todo review approve reorder drag edit human in the loop',
@@ -403,14 +466,7 @@ const info: Readonly<Record<string, TopicInfo>> = {
     workspace: true,
   },
 
-  'color-wheel': { topic: 'input', keywords: 'color picker hue palette hex swatch', round: 9 },
   'context-menu': { topic: 'work', keywords: 'right click actions submenu long press', round: 9 },
-  'activity-rings': {
-    topic: 'data',
-    keywords: 'progress goals health fitness radial',
-    round: 9,
-    workspace: true,
-  },
   'sankey-chart': {
     topic: 'data',
     keywords: 'flow streams analytics funnel',

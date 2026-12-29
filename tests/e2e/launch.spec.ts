@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 import { person } from './person';
 
 const site = 'https://library.test';
@@ -35,7 +35,7 @@ test('AI tools can read the list and each component', async ({ request }) => {
   const link = /\[Agent plan\]\(([^)]+)\)/.exec(list)?.[1] ?? '';
   const guide = await (await request.get(link.replace(site, ''))).text();
   expect(guide).toContain('# Agent plan');
-  expect(guide).toContain('npx euxio add agent-plan');
+  expect(guide).toContain('npx euxio-ui add agent-plan');
 });
 
 test('a problem on the website reaches the admin, who marks it as fixed', async ({
@@ -78,3 +78,21 @@ test('a component is asked for together with its page', async ({ page }) => {
   const html = await (await page.request.get('/components/jellyfish/index.html')).text();
   expect(html).toMatch(/rel="modulepreload" href="\/assets\/jellyfish\.demo-/);
 });
+
+for (const address of ['/', '/components/pin-notes/']) {
+  test(`a finished demo never turns into a placeholder at ${address}`, async ({ page }) => {
+    await page.addInitScript(() => {
+      new MutationObserver((changes) => {
+        for (const node of changes.flatMap(({ addedNodes }) => [...addedNodes])) {
+          if (!(node instanceof Element)) continue;
+          if (node.matches('[data-loading]') || node.querySelector('[data-loading]')) {
+            document.documentElement.dataset['flashed'] = '';
+          }
+        }
+      }).observe(document, { childList: true, subtree: true });
+    });
+    await page.goto(address, { waitUntil: 'networkidle' });
+    await expect(page.locator('main').first()).toBeVisible();
+    await expect(page.locator('html[data-flashed]')).toHaveCount(0);
+  });
+}

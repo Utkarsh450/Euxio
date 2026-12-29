@@ -11,6 +11,29 @@ const loaders: Record<string, LoadDemo> = {
     default: (await import('@/registry/components/standing-cards/standing-cards.demo'))
       .StandingCardsDemo,
   }),
+  'voice-threads': async () => ({
+    default: (await import('@/registry/components/voice-threads/voice-threads.demo'))
+      .VoiceThreadsDemo,
+  }),
+  'sun-slider': async () => ({
+    default: (await import('@/registry/components/sun-slider/sun-slider.demo')).SunSliderDemo,
+  }),
+  'living-globe': async () => ({
+    default: (await import('@/registry/components/living-globe/living-globe.demo')).LivingGlobeDemo,
+  }),
+  'rope-flow': async () => ({
+    default: (await import('@/registry/components/rope-flow/rope-flow.demo')).RopeFlowDemo,
+  }),
+  'bent-wall': async () => ({
+    default: (await import('@/registry/components/bent-wall/bent-wall.demo')).BentWallDemo,
+  }),
+  'security-check': async () => ({
+    default: (await import('@/registry/components/security-check/security-check.demo'))
+      .SecurityCheckDemo,
+  }),
+  'pause-plan': async () => ({
+    default: (await import('@/registry/components/pause-plan/pause-plan.demo')).PausePlanDemo,
+  }),
   'card-fan': async () => ({
     default: (await import('@/registry/components/card-fan/card-fan.demo')).CardFanDemo,
   }),
@@ -68,10 +91,6 @@ const loaders: Record<string, LoadDemo> = {
   'neon-text': async () => ({
     default: (await import('@/registry/components/neon-text/neon-text.demo')).NeonTextDemo,
   }),
-  'shatter-picture': async () => ({
-    default: (await import('@/registry/components/shatter-picture/shatter-picture.demo'))
-      .ShatterPictureDemo,
-  }),
   kaleidoscope: async () => ({
     default: (await import('@/registry/components/kaleidoscope/kaleidoscope.demo'))
       .KaleidoscopeDemo,
@@ -90,9 +109,6 @@ const loaders: Record<string, LoadDemo> = {
   }),
   'foggy-window': async () => ({
     default: (await import('@/registry/components/foggy-window/foggy-window.demo')).FoggyWindowDemo,
-  }),
-  quicksilver: async () => ({
-    default: (await import('@/registry/components/quicksilver/quicksilver.demo')).QuicksilverDemo,
   }),
   'star-rush': async () => ({
     default: (await import('@/registry/components/star-rush/star-rush.demo')).StarRushDemo,
@@ -282,6 +298,29 @@ const loaders: Record<string, LoadDemo> = {
   'agent-diff': async () => ({
     default: (await import('@/registry/components/agent-diff/agent-diff.demo')).AgentDiffDemo,
   }),
+  'cited-answer': async () => ({
+    default: (await import('@/registry/components/cited-answer/cited-answer.demo')).CitedAnswerDemo,
+  }),
+  'agent-context': async () => ({
+    default: (await import('@/registry/components/agent-context/agent-context.demo'))
+      .AgentContextDemo,
+  }),
+  'agent-memory': async () => ({
+    default: (await import('@/registry/components/agent-memory/agent-memory.demo')).AgentMemoryDemo,
+  }),
+  'agent-budget': async () => ({
+    default: (await import('@/registry/components/agent-budget/agent-budget.demo')).AgentBudgetDemo,
+  }),
+  'agent-map': async () => ({
+    default: (await import('@/registry/components/agent-map/agent-map.demo')).AgentMapDemo,
+  }),
+  'agent-connections': async () => ({
+    default: (await import('@/registry/components/agent-connections/agent-connections.demo'))
+      .AgentConnectionsDemo,
+  }),
+  'live-runs': async () => ({
+    default: (await import('@/registry/components/live-runs/live-runs.demo')).LiveRunsDemo,
+  }),
   'agent-plan': async () => ({
     default: (await import('@/registry/components/agent-plan/agent-plan.demo')).AgentPlanDemo,
   }),
@@ -298,10 +337,6 @@ const loaders: Record<string, LoadDemo> = {
   toggle: async () => ({
     default: (await import('@/registry/components/toggle/toggle.demo')).ToggleDemo,
   }),
-  'elastic-slider': async () => ({
-    default: (await import('@/registry/components/elastic-slider/elastic-slider.demo'))
-      .ElasticSliderDemo,
-  }),
   'liquid-tabs': async () => ({
     default: (await import('@/registry/components/liquid-tabs/liquid-tabs.demo')).LiquidTabsDemo,
   }),
@@ -314,9 +349,6 @@ const loaders: Record<string, LoadDemo> = {
   }),
   'paper-plane': async () => ({
     default: (await import('@/registry/components/paper-plane/paper-plane.demo')).PaperPlaneDemo,
-  }),
-  'reorder-list': async () => ({
-    default: (await import('@/registry/components/reorder-list/reorder-list.demo')).ReorderListDemo,
   }),
   'like-button': async () => ({
     default: (await import('@/registry/components/like-button/like-button.demo')).LikeButtonDemo,
@@ -341,15 +373,8 @@ const loaders: Record<string, LoadDemo> = {
   'cohort-chart': async () => ({
     default: (await import('@/registry/components/cohort-chart/cohort-chart.demo')).CohortChartDemo,
   }),
-  'color-wheel': async () => ({
-    default: (await import('@/registry/components/color-wheel/color-wheel.demo')).ColorWheelDemo,
-  }),
   'context-menu': async () => ({
     default: (await import('@/registry/components/context-menu/context-menu.demo')).ContextMenuDemo,
-  }),
-  'activity-rings': async () => ({
-    default: (await import('@/registry/components/activity-rings/activity-rings.demo'))
-      .ActivityRingsDemo,
   }),
   'sankey-chart': async () => ({
     default: (await import('@/registry/components/sankey-chart/sankey-chart.demo')).SankeyChartDemo,

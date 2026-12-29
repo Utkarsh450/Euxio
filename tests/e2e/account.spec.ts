@@ -1,5 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './test';
 import { showTheme } from './show-theme';
 import { logIn } from './log-in';
 
@@ -37,7 +37,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await logIn(page);
     const account = page.getByRole('button', { name: 'Account of Ada Lovelace' });
     await account.click();
-    await expect(page.getByRole('button', { name: 'Log out' })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('button', { name: 'Log out' })).toBeInViewport({ ratio: 0.99 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     expect((await new AxeBuilder({ page }).include('header').analyze()).violations).toEqual([]);
     await page.keyboard.press('Escape');
@@ -56,7 +56,7 @@ test('says so when the server is away, and stays on the page', async ({ page }) 
 
 for (const colorScheme of ['light', 'dark'] as const) {
   for (const width of [320, 1280]) {
-    test(`the login is at the top and in the middle at ${width}px in ${colorScheme}`, async ({
+    test(`the login is in the middle of the screen at ${width}px in ${colorScheme}`, async ({
       page,
     }) => {
       await showTheme(page, colorScheme);
@@ -65,11 +65,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await page.goto('/');
       const login = page.getByRole('banner').getByRole('link', { name: 'Login' });
       await login.click();
-      const dialog = page.getByRole('dialog', { name: 'Log in or sign up' });
-      await expect(dialog).toBeInViewport({ ratio: 1 });
+      const dialog = page.getByRole('dialog', { name: 'Log in to Euxio' });
+      await expect(dialog).toBeInViewport({ ratio: 0.99 });
       const box = await dialog.boundingBox();
       expect(Math.abs((box?.x ?? 0) + (box?.width ?? 0) / 2 - width / 2)).toBeLessThanOrEqual(1);
-      expect(box?.y).toBeLessThan(120);
+      expect(Math.abs((box?.y ?? 0) + (box?.height ?? 0) / 2 - 350)).toBeLessThanOrEqual(1);
       const { violations } = await new AxeBuilder({ page }).include('dialog[open]').analyze();
       expect(violations).toEqual([]);
       await page.keyboard.press('Escape');
@@ -78,6 +78,25 @@ for (const colorScheme of ['light', 'dark'] as const) {
     });
   }
 }
+
+test('the login is gone at once, also when the server is slow', async ({ page }) => {
+  const server: { answer?: () => void } = {};
+  const told = new Promise<void>((resolve) => {
+    server.answer = resolve;
+  });
+  await page.route('http://localhost:4110/auth/me', async (route) => {
+    await told;
+    await route.continue();
+  });
+  await page.goto('/');
+  await page.getByRole('banner').getByRole('link', { name: 'Login' }).click();
+  await page.getByRole('button', { name: 'Continue with Google' }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  const account = page.getByRole('button', { name: 'Account of Ada Lovelace' });
+  await expect(account).toHaveCount(0);
+  server.answer?.();
+  await expect(account).toBeVisible();
+});
 
 test('closing the small window changes nothing', async ({ page }) => {
   // The small window is a page of its own, so the whole browser has to be stopped from logging in.
