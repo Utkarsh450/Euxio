@@ -41,7 +41,6 @@ export const questions = [
   },
   {
     question: 'Can I use it in client projects?',
-    answer:
-      'That’s the plan. We intend to release it under the MIT license, which allows commercial use. The license isn’t final until the code is public.',
+    answer: 'Yes. The components are under the MIT license, which allows commercial use.',
   },
 ] as const;

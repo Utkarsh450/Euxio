@@ -69,3 +69,7 @@ codex mcp add euxio -- npx -y euxio mcp
 ## Updates
 
 Run `add` again to update a component. Files you changed stay as they are.
+
+## License
+
+MIT

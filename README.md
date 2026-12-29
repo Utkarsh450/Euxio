@@ -1,6 +1,6 @@
 # Euxio
 
-**UI for apps where AI agents work and people stay in control.** Approvals, plans, diffs, live steps and 125 more React components, each with its loading, empty, error and success states built in.
+**UI for apps where AI agents work and people stay in control.** Approvals, plans, diffs, live steps and more than 140 other React components, each with its loading, empty, error and success states built in.
 
 ![An agent asks for approval, shows its plan, and reports to a fleet](docs/demo.gif)
 
@@ -44,3 +44,7 @@ Then ask for what you need, for example "add a card where people approve what th
 ## Working on the library
 
 `pnpm install`, then `pnpm dev`. Everything else is in [docs/development.md](docs/development.md).
+
+## License
+
+[MIT](LICENSE). The files in `src/shared/vendor` have [a license of their own](src/shared/vendor/react-bits/LICENSE.md), and are only for our website.

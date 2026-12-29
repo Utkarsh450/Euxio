@@ -88,6 +88,6 @@ The live website is on Vercel and passes `/api` on to the server, which sees onl
 
 The command is our own package in `packages/cli`. Every component travels inside it, so installing needs no website. `pnpm build:cli` builds it, and `pnpm test:registry` adds every component to a new app.
 
-Before publishing: choose the name in `packages/cli/package.json` (`name` and `bin`) and in `src/shared/config/site.config.ts`, then remove `private` from the package.
+To publish a new version: raise `version` in `packages/cli/package.json`, run `pnpm test:registry` and `pnpm test:frameworks`, then `npm publish` in `packages/cli`. It builds the package again first.
 
 `src/shared/vendor/react-bits` is for our website only. Its license does not allow offering it as an installable component.
