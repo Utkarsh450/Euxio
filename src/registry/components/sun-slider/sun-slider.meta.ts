@@ -4,6 +4,6 @@ export const sunSliderMeta: ComponentMeta = {
   slug: 'sun-slider',
   name: 'Sun slider',
   description:
-    'Choose a time by dragging the sun across the sky. The hills, the stars and a window follow',
+    'Choose a time by moving the sun along its way through the day, and see how much light is left',
   version: '0.1.0',
 };

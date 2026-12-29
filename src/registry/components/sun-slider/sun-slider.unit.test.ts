@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { skyAt, sunHeight, timeText } from './sun-slider.sky';
+import { lightText, sunHeight, timeText } from './sun-slider.day';
 
 const at = (minutes: number) => sunHeight(minutes, 360, 1080);
 
@@ -12,18 +12,16 @@ it('rises, stands highest at noon, and is below the horizon at night', () => {
   expect(at(1439)).toBeCloseTo(at(0), 1);
 });
 
-it('has stars only in the dark, and a warm sun only when it is low', () => {
-  expect(skyAt(1)).toMatchObject({ dark: 0, warm: 0 });
-  expect(skyAt(-1)).toMatchObject({ dark: 1 });
-  expect(skyAt(0.05).warm).toBeGreaterThan(0.8);
+const height = (minutes: number) => sunHeight(minutes, 480, 960);
+it('runs through the horizon without a corner, also when the day is short', () => {
+  expect(height(481) - height(480)).toBeCloseTo(height(480) - height(479), 3);
 });
 
-const red = (height: number) => Number(/\d+/.exec(skyAt(height).low)?.[0]);
-
-it('changes its colors without a jump', () => {
-  for (let height = -1; height < 1; height += 0.01) {
-    expect(Math.abs(red(height) - red(height + 0.01))).toBeLessThan(12);
-  }
+it('says how long it stays light or dark', () => {
+  expect(lightText(1080, 390, 1170)).toBe('1 h 30 min of light left');
+  expect(lightText(1140, 390, 1170)).toBe('30 min of light left');
+  expect(lightText(1170, 390, 1170)).toBe('11 h until sunrise');
+  expect(lightText(330, 390, 1170)).toBe('1 h until sunrise');
 });
 
 it('writes the time', () => {

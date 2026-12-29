@@ -1,11 +1,11 @@
 import { cn } from '@/registry/core/utils';
+import { Curve } from './sun-slider.curve';
+import { DAY, lightText, timeText } from './sun-slider.day';
 import { useSmooth } from './sun-slider.hook';
-import { Scene } from './sun-slider.scene';
-import { DAY, timeText } from './sun-slider.sky';
 import { sunSliderStyles as styles } from './sun-slider.styles';
 import type { SunSliderProps } from './sun-slider.types';
 
-/** A time of the day, chosen by moving the sun. The whole picture is one slider. */
+/** A time of the day, chosen by moving the sun along its way. The whole curve is one slider. */
 export function SunSlider({
   label,
   value,
@@ -18,27 +18,34 @@ export function SunSlider({
   ...props
 }: SunSliderProps) {
   const shown = useSmooth(value);
-  const last = DAY - step;
+  const light = lightText(value, sunrise, sunset);
   return (
     <div {...props} className={cn(styles.root, className)}>
-      <Scene part={shown / last} minutes={shown} sunrise={sunrise} sunset={sunset} />
-      <span aria-hidden className={styles.time}>
-        {format(value)}
-      </span>
-      <span aria-hidden className={styles.label}>
-        {label}
-      </span>
-      <input
-        type="range"
-        aria-label={label}
-        aria-valuetext={format(value)}
-        min={0}
-        max={last}
-        step={step}
-        value={value}
-        onChange={(event) => onValueChange(event.target.valueAsNumber)}
-        className={styles.input}
-      />
+      <div aria-hidden className={styles.head}>
+        <div>
+          <p className={styles.label}>{label}</p>
+          <p className={styles.time}>{format(value)}</p>
+        </div>
+        <p className={styles.left}>{light}</p>
+      </div>
+      <div className={styles.plot}>
+        <Curve minutes={shown} sunrise={sunrise} sunset={sunset} />
+        <input
+          type="range"
+          aria-label={label}
+          aria-valuetext={`${format(value)}, ${light}`}
+          min={0}
+          max={DAY - step}
+          step={step}
+          value={value}
+          onChange={(event) => onValueChange(event.target.valueAsNumber)}
+          className={styles.input}
+        />
+      </div>
+      <p className={styles.foot}>
+        <span>Sunrise {format(sunrise)}</span>
+        <span>Sunset {format(sunset)}</span>
+      </p>
     </div>
   );
 }

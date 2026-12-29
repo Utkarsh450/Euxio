@@ -12,9 +12,9 @@ function Example() {
 it('is one slider that reads out the time', async () => {
   const { container } = render(<Example />);
   const slider = screen.getByRole('slider', { name: 'Alarm' });
-  expect(slider).toHaveAttribute('aria-valuetext', '8:00 AM');
+  expect(slider).toHaveAttribute('aria-valuetext', '8:00 AM, 11 h 30 min of light left');
   fireEvent.change(slider, { target: { value: '1200' } });
-  expect(slider).toHaveAttribute('aria-valuetext', '8:00 PM');
+  expect(slider).toHaveAttribute('aria-valuetext', '8:00 PM, 10 h 30 min until sunrise');
   expect(screen.getByText('8:00 PM')).toBeVisible();
   expect(container.firstChild).toHaveClass('w-60');
   expect((await axe.run(container)).violations).toEqual([]);
