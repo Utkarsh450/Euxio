@@ -72,8 +72,12 @@ it('opens the login over the page, and asks nothing before that', async () => {
   expect(await dialog()).toHaveAccessibleDescription(/every device/);
   expect(leaveFor).not.toHaveBeenCalled();
   expect((await axe.run(container)).violations).toEqual([]);
-  await userEvent.click(screen.getByRole('button', { name: 'Close' }));
-  expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  for (const name of ['Close', 'Maybe later']) {
+    await userEvent.click(screen.getByRole('button', { name }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    await userEvent.click(login);
+    await dialog();
+  }
 });
 
 it('logs in through a small window, without leaving the page', async () => {
@@ -87,7 +91,7 @@ it('logs in through a small window, without leaving the page', async () => {
     'account-login',
     expect.stringMatching(/^popup,width=480/),
   );
-  expect(screen.getByRole('button', { name: 'Continue in the Google window' })).toBeEnabled();
+  expect(screen.getByRole('button', { name: 'Waiting for Google…' })).toBeEnabled();
   report('done');
   expect(await screen.findByRole('button', { name: 'Account of Ada' })).toBeInTheDocument();
   await vi.waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());

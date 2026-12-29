@@ -56,7 +56,7 @@ test('says so when the server is away, and stays on the page', async ({ page }) 
 
 for (const colorScheme of ['light', 'dark'] as const) {
   for (const width of [320, 1280]) {
-    test(`the login is at the top and in the middle at ${width}px in ${colorScheme}`, async ({
+    test(`the login is in the middle of the screen at ${width}px in ${colorScheme}`, async ({
       page,
     }) => {
       await showTheme(page, colorScheme);
@@ -69,7 +69,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await expect(dialog).toBeInViewport({ ratio: 0.99 });
       const box = await dialog.boundingBox();
       expect(Math.abs((box?.x ?? 0) + (box?.width ?? 0) / 2 - width / 2)).toBeLessThanOrEqual(1);
-      expect(box?.y).toBeLessThan(120);
+      expect(Math.abs((box?.y ?? 0) + (box?.height ?? 0) / 2 - 350)).toBeLessThanOrEqual(1);
       const { violations } = await new AxeBuilder({ page }).include('dialog[open]').analyze();
       expect(violations).toEqual([]);
       await page.keyboard.press('Escape');
