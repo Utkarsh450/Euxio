@@ -42,9 +42,9 @@ Build with `VITE_SITE_URL=https://name.com` and `VITE_API_URL=https://api.name.c
 
 ### Requests, likes and views
 
-People send their design on `/request`. An admin sees what is waiting on the same page and approves or declines it. To make someone an admin, let them log in once, then run `pnpm --dir server make-admin name@example.com`. It counts within a minute.
+The server can take designs from people, let an admin approve, change and delete them, and count likes and views. The website has no pages for it at the moment: the last commit that had them is `b8ac750`. Keep `DESIGN_UPLOADS=off` until they are back. To make someone an admin, let them log in once, then run `pnpm --dir server make-admin name@example.com`. It counts within a minute.
 
-A like needs a login and counts once per person. A view counts once a day per person. The numbers live beside each design, so no list ever counts rows. Our own picks are in both `inspirations.content.ts` and a migration, with the same slugs. A new pick needs both.
+A like needs a login and counts once per person. A view counts once a day per person. The numbers live beside each design, so no list ever counts rows.
 
 The strip above the header is `src/modules/sale/sale.content.ts`. Add `from` and `until` when the days are certain, or set it to `null` to remove it.
 

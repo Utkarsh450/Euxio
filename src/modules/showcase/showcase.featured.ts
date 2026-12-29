@@ -14,8 +14,6 @@ const featured: Readonly<Record<Tab, readonly string[]>> = {
     'slide-to-confirm',
   ],
   blocks: ['huddle', 'card-stack', 'agent-task', 'task-board', 'weather-card', 'voice-note'],
-  // Whole designs are no components. They come from the inspirations.
-  inspirational: [],
 };
 
 export const featuredIn = (tab: Tab): readonly ShowcaseItem[] =>

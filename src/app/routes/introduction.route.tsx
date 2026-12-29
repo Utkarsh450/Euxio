@@ -26,7 +26,7 @@ const sections = [
   },
   {
     title: 'Where the ideas come from',
-    text: 'We study good interfaces, use them, and build our own version from scratch. The Inspirational page names the sites.',
+    text: 'We study good interfaces, use them, and build our own version from scratch.',
   },
 ];
 

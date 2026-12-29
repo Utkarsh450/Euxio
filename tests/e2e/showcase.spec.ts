@@ -191,11 +191,6 @@ test('the three tabs switch, and their address can be shared', async ({ page }) 
   await page.goto('/pricing');
   await page.goto('/#huddle');
   await expect(page.locator('#huddle')).toBeInViewport();
-  await tabs.getByRole('link', { name: /^Inspirational/ }).click();
-  await expect(
-    page.locator('#showcase').getByRole('link', { name: 'See all designs' }),
-  ).toBeVisible();
-  await expect(cards).toHaveCount(0);
   await tabs.getByRole('link', { name: /^Components/ }).click();
   await expect(cards).toHaveCount(counts.shown.components);
 });
@@ -220,12 +215,12 @@ test('the home page shows a few, and leads to all of them', async ({ page }) => 
   await expect(page.locator(LIVE)).toBeVisible();
 });
 
-test('all three types fit on a small phone', async ({ page }) => {
+test('both types fit on a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto('/?show=inspirational');
+  await page.goto('/?show=blocks');
   const tabs = page.getByRole('navigation', { name: 'Library' }).getByRole('link');
   await tabs.first().scrollIntoViewIfNeeded();
-  await expect(tabs).toHaveCount(3);
+  await expect(tabs).toHaveCount(2);
   for (const tab of await tabs.all()) await expect(tab).toBeInViewport({ ratio: 1 });
   expect((await new AxeBuilder({ page }).include('#showcase').analyze()).violations).toEqual([]);
 });

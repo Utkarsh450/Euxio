@@ -31,7 +31,8 @@ it('makes everything a component, a block or a widget', () => {
 it.each([
   [null, '', 'components'],
   ['blocks', '', 'blocks'],
-  ['inspirational', '', 'inspirational'],
+  // It was a tab once, so old links still lead somewhere.
+  ['inspirational', '', 'components'],
   ['nonsense', '', 'components'],
   [null, '#huddle', 'blocks'],
   ['blocks', '#dock', 'components'],
@@ -42,7 +43,7 @@ it.each([
 });
 
 it('shows only a few of each type on the home page, each in the right tab', () => {
-  expect(groups.map(({ value }) => featuredIn(value).length)).toEqual([8, 6, 0]);
+  expect(groups.map(({ value }) => featuredIn(value).length)).toEqual([8, 6]);
   for (const tab of ['components', 'blocks'] as const) {
     expect(featuredIn(tab).every(({ group }) => group === tab)).toBe(true);
   }
