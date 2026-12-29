@@ -1,0 +1,16 @@
+/// What went wrong. The same problem is one row with a count.
+model ErrorReport {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  fingerprint Bytes    @unique
+  source      String
+  message     String
+  stack       String?
+  path        String
+  device      String?
+  times       Int      @default(1)
+  firstSeenAt DateTime @default(now()) @map("first_seen_at") @db.Timestamptz(6)
+  lastSeenAt  DateTime @default(now()) @map("last_seen_at") @db.Timestamptz(6)
+
+  @@index([lastSeenAt(sort: Desc), id(sort: Desc)], map: "error_reports_newest_idx")
+  @@map("error_reports")
+}

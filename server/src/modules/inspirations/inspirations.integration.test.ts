@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { askFor } from '../../../tests/inspirations.ts';
+import { sql } from '../../../tests/sql.ts';
 import { makeTestApp, type TestApp } from '../../../tests/test-app.ts';
 import { addViews, listCommunity, removeOldViews } from './inspirations.repository.ts';
 
@@ -12,7 +13,7 @@ beforeEach(async () => {
 afterEach(async () => test.close());
 
 const countsOf = async (slug: string) => {
-  const { rows } = await test.database.query(
+  const { rows } = await sql(
     'select likes, views::int as views from inspirations where slug = $1',
     [slug],
   );
@@ -63,7 +64,7 @@ it('counts a person once a day for each design', async () => {
   await see(['cue'], '203.0.113.8', ada);
   await see(['cue'], '203.0.113.9', ada);
   expect(await countsOf('cue')).toMatchObject({ views: 3 });
-  const { rows } = await test.database.query('select * from inspiration_views');
+  const { rows } = await sql('select * from inspiration_views');
   expect(JSON.stringify(rows)).not.toContain('203.0.113');
 });
 
@@ -92,7 +93,7 @@ it('counts again on the next day, and forgets who was here', async () => {
   }
   await removeOldViews(test.database, '2027-01-04');
   expect(await countsOf('cue')).toMatchObject({ views: 3 });
-  const { rows } = await test.database.query('select day::text from inspiration_views');
+  const { rows } = await sql('select day::text from inspiration_views');
   expect(rows).toEqual([{ day: '2027-01-04' }]);
 });
 
@@ -107,14 +108,14 @@ it.each([
 
 it('gives every design exactly once, page by page, through the index', async () => {
   await to.person('ada');
-  await test.database.query(
+  await sql(
     `insert into inspirations (slug, source, user_id, maker, title, url, idea, status, approved_at, reviewed_at)
      select 'made-' || at, 'community', (select id from users limit 1), 'Ada', 'Made ' || at,
        'https://ada.design/' || at, 'One of a great many', 'approved',
        timestamptz '2027-01-01' + (at / 3) * interval '1 second', now()
      from generate_series(1, 3000) as at`,
   );
-  await test.database.query('analyze inspirations');
+  await sql('analyze inspirations');
   const seen: string[] = [];
   let path = '';
   for (let page = 0; page < 4; page += 1) {
@@ -127,16 +128,9 @@ it('gives every design exactly once, page by page, through the index', async () 
   expect(new Set(seen).size).toBe(48);
   expect(seen[0]).toBe('made-3000');
 
-  let asked: { text: string; values: unknown[] } = { text: '', values: [] };
-  const run = test.database.query;
-  test.database.query = new Proxy(run, {
-    apply(target, self, args: [string, unknown[]]) {
-      asked = { text: args[0], values: args[1] };
-      return Reflect.apply(target, self, args) as unknown;
-    },
-  });
+  test.queries.length = 0;
   await listCommunity(test.database, { after: undefined, limit: 13 });
-  const { rows } = await run(`explain ${asked.text}`, asked.values);
+  const { rows } = await sql(`explain ${test.queries[0]}`, [13]);
   const plan = JSON.stringify(rows);
   expect(plan).toContain('inspirations_newest_idx');
   expect(plan).not.toContain('Sort');

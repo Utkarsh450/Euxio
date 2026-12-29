@@ -1,7 +1,7 @@
 import type { FastifyPluginAsyncZod } from 'fastify-type-provider-zod';
 import { z } from 'zod';
 import type { CacheStore } from '../../cache/cache.ts';
-import type { Queryable } from '../../database/database.ts';
+import type { Db } from '../../database/database.ts';
 import { errorDetails, type Logger } from '../../shared/logger.ts';
 
 const readySchema = z.object({
@@ -11,7 +11,7 @@ const readySchema = z.object({
 });
 
 interface HealthOptions {
-  database: Queryable;
+  database: Db;
   cacheStore: Pick<CacheStore, 'isReady'> | null;
   logger: Logger;
 }
@@ -37,7 +37,7 @@ export const healthRoutes: FastifyPluginAsyncZod<HealthOptions> = async (
     { schema: { response: { 200: readySchema, 503: readySchema } } },
     async (_request, reply) => {
       try {
-        await database.query('select 1');
+        await database.$queryRaw`select 1`;
         return { status: 'ok' as const, database: true, cache: cache() };
       } catch (error) {
         logger.error('Database is not reachable', errorDetails(error));

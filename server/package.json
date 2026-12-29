@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "node --env-file=.env --watch src/main.ts",
     "start": "node --env-file-if-exists=.env src/main.ts",
-    "migrate": "node --env-file-if-exists=.env scripts/migrate.ts",
+    "generate": "prisma generate",
+    "prepare": "prisma generate",
+    "migrate": "prisma migrate deploy",
     "make-admin": "node --env-file-if-exists=.env scripts/make-admin.ts",
     "backup": "node --env-file-if-exists=.env scripts/backup.ts",
     "restore": "node --env-file-if-exists=.env scripts/restore.ts",
@@ -21,6 +23,8 @@
     "@fastify/cors": "^11.4.3",
     "@fastify/helmet": "^13.2.1",
     "@fastify/rate-limit": "^11.3.1",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
     "fastify": "^5.12.10",
     "fastify-plugin": "^6.0.1",
     "fastify-type-provider-zod": "^7.0.0",
@@ -33,6 +37,7 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
+    "prisma": "7.10.1",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },

@@ -3,7 +3,13 @@
   "plugins": ["typescript", "react", "jsx-a11y", "import", "vitest", "unicorn", "oxc"],
   "categories": { "correctness": "error", "suspicious": "error" },
   "env": { "browser": true, "node": true, "es2024": true },
-  "ignorePatterns": ["build", "public/r", "src/shared/vendor", ".react-router"],
+  "ignorePatterns": [
+    "build",
+    "public/r",
+    "src/shared/vendor",
+    ".react-router",
+    "server/src/database/generated"
+  ],
   "rules": {
     "react/react-in-jsx-scope": "off",
     "react/rules-of-hooks": "error",

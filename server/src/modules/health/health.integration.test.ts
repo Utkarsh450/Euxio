@@ -16,9 +16,7 @@ it('says that it runs and that the database answers', async () => {
 });
 
 it('is not ready without the database, and does not say why', async () => {
-  test.database.query = async () => {
-    throw new Error('password is hunter2');
-  };
+  test.loseDatabase('password is hunter2');
   const ready = await test.app.inject('/health/ready');
   expect(ready.statusCode).toBe(503);
   expect(ready.json()).toEqual({ status: 'unavailable', database: false, cache: 'on' });

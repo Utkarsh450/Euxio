@@ -1,5 +1,5 @@
 import type { Cache } from '../../cache/cache.ts';
-import type { Queryable } from '../../database/database.ts';
+import type { Db } from '../../database/database.ts';
 import { writeCursor, type Cursor } from '../../shared/cursor.ts';
 import { userSchema, type User } from '../users/users.schema.ts';
 import { readDevice } from './sessions.device.ts';
@@ -33,11 +33,11 @@ export interface Sessions {
   closeOthers: (asking: Asking) => Promise<void>;
 }
 
-const keyFor = (hash: Buffer) => `session:${hash.toString('hex')}`;
+const keyFor = (hash: Uint8Array) => `session:${Buffer.from(hash).toString('hex')}`;
 
 /** Every request asks who is there, so the answer is kept for a moment. Redis never sees the token. */
-export function makeSessions(database: Queryable, cache: Cache): Sessions {
-  const forgetAll = async (hashes: Buffer[]) =>
+export function makeSessions(database: Db, cache: Cache): Sessions {
+  const forgetAll = async (hashes: Uint8Array[]) =>
     Promise.all(hashes.map(async (hash) => cache.forget(keyFor(hash))));
 
   return {
@@ -61,7 +61,7 @@ export function makeSessions(database: Queryable, cache: Cache): Sessions {
         devices: page.map(({ id, userAgent, createdAt, lastSeenAt, tokenHash }) => ({
           id,
           ...readDevice(userAgent),
-          current: tokenHash.equals(own),
+          current: own.equals(tokenHash),
           createdAt: createdAt.toISOString(),
           lastSeenAt: lastSeenAt.toISOString(),
         })),

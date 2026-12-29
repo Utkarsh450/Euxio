@@ -40,6 +40,16 @@ Build with `VITE_SITE_URL=https://name.com` and `VITE_API_URL=https://api.name.c
 3. In Google Cloud Console, add `http://localhost:4100/auth/google/callback` to the authorized redirect URIs.
 4. `pnpm --dir server migrate`, then `pnpm server`.
 
+The tables are described in `server/prisma/schema`, one file for each feature. `src/database/database.ts` makes the only Prisma client, and only the `*.repository.ts` files ask it anything. What Prisma can't write, such as `for update` or `on conflict` with a condition, is SQL with `$queryRaw`, whose values never become part of the text. To change a table, edit the schema, then run `pnpm --dir server exec prisma migrate dev --name what-changes` and read the SQL it wrote: checks, triggers and indexes on expressions are only in the migrations.
+
+### The live server
+
+The website is on Vercel. The server and its database are on Neon: `neon.ts` describes them, and `src/function.ts` runs the same server there. Vercel passes `/api` on to it (`vercel.json`), so the login cookie stays on one site.
+
+1. `neon env pull` writes the address of the database to `.env.local`, which is never committed.
+2. `pnpm migrate:live` brings its tables up to date.
+3. `neon deploy --env server/.env` sends the server. It reads `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `LIVE_COOKIE_SECRET` from that file, and nothing else.
+
 ### Requests, likes and views
 
 The server can take designs from people, let an admin approve, change and delete them, and count likes and views. The website has no pages for it at the moment: the last commit that had them is `b8ac750`. Keep `DESIGN_UPLOADS=off` until they are back. To make someone an admin, let them log in once, then run `pnpm --dir server make-admin name@example.com`. It counts within a minute.

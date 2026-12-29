@@ -14,7 +14,7 @@ export function makeSaved(database: Database, cache: Cache) {
   async function store(userId: string, changes: Change[]) {
     const names = (saved: boolean) =>
       changes.filter((change) => change.saved === saved).map(({ slug }) => slug);
-    return database.transaction(async (client) => {
+    return database.$transaction(async (client) => {
       await removeSaved(client, userId, names(false));
       await addSaved(client, userId, names(true));
       const slugs = await listSaved(client, userId);

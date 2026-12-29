@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, it } from 'vitest';
+import { sql } from '../../../tests/sql.ts';
 import { ada, makeTestApp, type TestApp } from '../../../tests/test-app.ts';
 import { webOrigin } from '../../../tests/test-env.ts';
 import { findOrAddByEmail, saveIdentity } from '../users/users.repository.ts';
@@ -12,9 +13,7 @@ beforeEach(async () => {
 afterEach(async () => test.close());
 
 const count = async (table: 'users' | 'sessions' | 'user_identities') => {
-  const { rows } = await test.database.query<{ count: number }>(
-    `select count(*)::int as count from ${table}`,
-  );
+  const { rows } = await sql<{ count: number }>(`select count(*)::int as count from ${table}`);
   return rows[0]?.count;
 };
 
@@ -43,7 +42,7 @@ it('logs a new person in, remembers them and brings them back to their page', as
 
 it('keeps only a hash of the token', async () => {
   const { session } = await test.login();
-  const { rows } = await test.database.query('select * from sessions');
+  const { rows } = await sql('select * from sessions');
   expect(session).toHaveLength(43);
   expect(JSON.stringify(rows)).not.toContain(session);
 });
@@ -66,13 +65,13 @@ it('makes one person out of two logins at the same moment', async () => {
 
 it('lets two logins of a known person finish, however they overlap', async () => {
   await test.login();
-  await test.database.transaction(async (client) => {
+  await test.database.$transaction(async (client) => {
     const user = await findOrAddByEmail(client, ada);
-    const other = test.database.transaction(async (second) => signIn(second, ada));
+    const other = test.database.$transaction(async (second) => signIn(second, ada));
     // The other login is now waiting for this person.
     await expect
       .poll(async () => {
-        const { rows } = await test.database.query(
+        const { rows } = await sql(
           "select 1 from pg_stat_activity where datname = current_database() and wait_event_type = 'Lock'",
         );
         return rows.length;
@@ -144,13 +143,13 @@ it('logs out for good, and only when the website asks', async () => {
 
 it('ends sessions that ran out, and those of suspended people', async () => {
   const { session } = await test.login();
-  await test.database.query(
+  await sql(
     "update sessions set created_at = now() - interval '31 days', expires_at = now() - interval '1 day'",
   );
   expect((await test.me(session)).json()).toEqual({ user: null });
   const second = await test.login();
   expect(await count('sessions')).toBe(1);
-  await test.database.query("update users set status = 'suspended'");
+  await sql("update users set status = 'suspended'");
   expect((await test.me(second.session)).json()).toEqual({ user: null });
   expect((await test.login()).back.headers.location).toContain('login=suspended');
 });

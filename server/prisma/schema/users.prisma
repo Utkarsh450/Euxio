@@ -1,0 +1,38 @@
+/// One row per person, however they log in. The email is unique without regard to case.
+model User {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email           String
+  emailVerifiedAt DateTime? @map("email_verified_at") @db.Timestamptz(6)
+  name            String
+  avatarUrl       String?   @map("avatar_url")
+  role            String    @default("member")
+  status          String    @default("active")
+  lastLoginAt     DateTime? @map("last_login_at") @db.Timestamptz(6)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime  @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  identities UserIdentity[]
+  sessions   Session[]
+  saved      SavedComponent[]
+  requests   Inspiration[]     @relation("requested")
+  reviews    Inspiration[]     @relation("reviewed")
+  likes      InspirationLike[]
+
+  @@map("users")
+}
+
+/// A way a person can log in. More providers can be added without changing users.
+model UserIdentity {
+  id             String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId         String   @map("user_id") @db.Uuid
+  provider       String
+  providerUserId String   @map("provider_user_id")
+  email          String
+  lastUsedAt     DateTime @default(now()) @map("last_used_at") @db.Timestamptz(6)
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@unique([provider, providerUserId])
+  @@unique([userId, provider])
+  @@map("user_identities")
+}

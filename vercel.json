@@ -5,7 +5,10 @@
   "buildCommand": "pnpm build",
   "outputDirectory": "build/client",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://euxio-api.onrender.com/:path*" },
+    {
+      "source": "/api/:path*",
+      "destination": "https://br-solitary-glade-brt0ug7j-api.compute.c-6.ap-southeast-1.aws.neon.tech/:path*"
+    },
     { "source": "/(.*)", "destination": "/__spa-fallback.html" }
   ],
   "headers": [

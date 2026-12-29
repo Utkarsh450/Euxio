@@ -1,0 +1,14 @@
+// One file for each feature, like in src/modules. Checks, triggers and indexes on expressions can't
+// be written here, so they are only in the migrations.
+generator client {
+  provider            = "prisma-client"
+  output              = "../../src/database/generated"
+  runtime             = "nodejs"
+  moduleFormat        = "esm"
+  importFileExtension = "ts"
+  previewFeatures     = ["partialIndexes"]
+}
+
+datasource db {
+  provider = "postgresql"
+}

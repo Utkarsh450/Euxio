@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { askFor } from '../../../tests/inspirations.ts';
+import { sql } from '../../../tests/sql.ts';
 import { makeTestApp, type TestApp } from '../../../tests/test-app.ts';
 import { webOrigin } from '../../../tests/test-env.ts';
 
@@ -85,38 +86,36 @@ it('refuses other websites, odd content and too much of it', async () => {
 it('notes problems of the server itself, without who asked', async () => {
   const session = await admin();
   // A real failure: the table is gone for a moment.
-  await test.database.query('alter table inspiration_likes rename to likes_away');
+  await sql('alter table inspiration_likes rename to likes_away');
   const failed = await test.app.inject({
     url: '/inspirations/liked?secret=1',
     cookies: { library_session: session },
   });
-  await test.database.query('alter table likes_away rename to inspiration_likes');
+  await sql('alter table likes_away rename to inspiration_likes');
   expect(failed.statusCode).toBe(500);
   await vi.waitFor(() => expect(test.notices).toHaveLength(1));
   const { errors } = (await list(session)).json();
   expect(errors[0]).toMatchObject({
     source: 'server',
-    message: 'relation "inspiration_likes" does not exist',
+    message: expect.stringMatching(/inspiration_likes.* does not exist/),
     path: 'GET /inspirations/liked',
   });
 });
 
 it('still tells us when the database is down', async () => {
-  test.database.query = async () => {
-    throw new Error('Connection refused');
-  };
+  test.loseDatabase('Connection refused');
   expect((await report()).statusCode).toBe(204);
   expect(test.notices).toHaveLength(1);
 });
 
 it('gives long lists in pages, and keeps no more than 500', async () => {
-  await test.database.query(
+  await sql(
     `insert into error_reports (fingerprint, source, message, path, last_seen_at)
      select sha256(number::text::bytea), 'website', 'Problem ' || number, '/', now() - number * interval '1 minute'
      from generate_series(1, 510) as number`,
   );
   await report();
-  const { rows } = await test.database.query('select count(*)::int as count from error_reports');
+  const { rows } = await sql('select count(*)::int as count from error_reports');
   expect(rows[0]).toEqual({ count: 500 });
   const session = await admin();
   const first = (await list(session)).json();

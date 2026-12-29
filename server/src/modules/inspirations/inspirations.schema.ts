@@ -62,10 +62,11 @@ export const changeBody = z.object({
   idea: lineOf(10, 160).nullable(),
 });
 
+export const statusSchema = z.enum(['pending', 'approved', 'declined']);
 export const requestSchema = z.object({
   slug: z.string(),
   title: z.string(),
-  status: z.enum(['pending', 'approved', 'declined']),
+  status: statusSchema,
   reason: z.string().nullable(),
   createdAt: z.iso.datetime(),
 });

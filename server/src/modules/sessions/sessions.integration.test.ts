@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, it } from 'vitest';
+import { sql } from '../../../tests/sql.ts';
 import { ada, makeTestApp, type TestApp } from '../../../tests/test-app.ts';
 import { webOrigin } from '../../../tests/test-env.ts';
 import { devicesResponse, PAGE_SIZE } from './sessions.schema.ts';
@@ -89,7 +90,7 @@ it('shows a browser that logs in again only once', async () => {
 
 it('gives every device exactly once, page by page, also when one goes in between', async () => {
   const cookie = await device(mac);
-  const { rows } = await test.database.query<{ id: string }>(
+  const { rows } = await sql<{ id: string }>(
     // Several at the very same moment, and others only a microsecond apart.
     `insert into sessions (user_id, token_hash, expires_at, created_at)
      select users.id, sha256(number::text::bytea), now() + interval '1 day',
@@ -109,18 +110,18 @@ it('gives every device exactly once, page by page, also when one goes in between
   expect(rows.every(({ id }) => seen.includes(id))).toBe(true);
 });
 
+const seenAt = async () =>
+  (await sql<{ at: Date }>('select last_seen_at as at from sessions')).rows[0]?.at;
+
 it('notes when a device was last here, without writing on every visit', async () => {
   const cookie = await device(mac);
-  const seenAt = async () =>
-    (await test.database.query<{ at: Date }>('select last_seen_at as at from sessions')).rows[0]
-      ?.at;
   const before = await seenAt();
   await isIn(cookie);
   expect(await seenAt()).toEqual(before);
   const other = await device(phone);
-  await test.database.query("update sessions set last_seen_at = now() - interval '2 days'");
+  await sql("update sessions set last_seen_at = now() - interval '2 days'");
   await isIn(other);
-  const { rows } = await test.database.query(
+  const { rows } = await sql(
     "select 1 from sessions where last_seen_at > now() - interval '1 minute'",
   );
   expect(rows).toHaveLength(1);
@@ -129,22 +130,22 @@ it('notes when a device was last here, without writing on every visit', async ()
 it('clears away logins that ran out, of anyone', async () => {
   test.people.set('bob', { ...ada, providerUserId: 'google-bob', email: 'bob@example.com' });
   await device(phone, 'bob');
-  await test.database.query(
+  await sql(
     "update sessions set created_at = now() - interval '31 days', expires_at = now() - interval '1 day'",
   );
   await device(mac);
-  expect((await test.database.query('select 1 from sessions')).rowCount).toBe(1);
+  expect((await sql('select 1 from sessions')).rowCount).toBe(1);
 });
 
 it('finds a late page of thousands through the index, without sorting', async () => {
   const cookie = await device(mac);
-  await test.database.query(
+  await sql(
     `insert into sessions (user_id, token_hash, expires_at, created_at)
      select users.id, sha256(number::text::bytea), now() + interval '1 day', now() - number * interval '1 minute'
      from users, generate_series(1, 5000) number`,
   );
-  await test.database.query('analyze sessions');
-  const { rows } = await test.database.query<{ 'QUERY PLAN': string }>(
+  await sql('analyze sessions');
+  const { rows } = await sql<{ 'QUERY PLAN': string }>(
     `explain (analyze, costs off) select id from sessions
      where user_id = (select id from users) and expires_at > now()
        and (created_at, id) < (now() - interval '3000 minutes', gen_random_uuid())

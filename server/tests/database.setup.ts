@@ -1,6 +1,7 @@
+import { execFile } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import { Client } from 'pg';
-import { connect } from '../src/database/database.ts';
-import { migrate } from '../src/database/migrate.ts';
 import { testDatabaseUrl } from './test-env.ts';
 
 /** Makes the test database when it is missing, then brings it up to date. */
@@ -14,7 +15,9 @@ export default async function setup() {
   if (!rowCount) await admin.query(`create database ${admin.escapeIdentifier(name)}`);
   await admin.end();
 
-  const database = connect(testDatabaseUrl, () => {});
-  await migrate(database);
-  await database.close();
+  await promisify(execFile)('pnpm', ['run', 'migrate'], {
+    cwd: fileURLToPath(new URL('..', import.meta.url)),
+    // Never the database that server/.env names.
+    env: { ...process.env, DATABASE_URL: testDatabaseUrl, DATABASE_URL_UNPOOLED: testDatabaseUrl },
+  });
 }
