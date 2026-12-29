@@ -27,6 +27,10 @@ const all = [
   'jelly-text',
   'sequin-wall',
   'foggy-window',
+  'standing-cards',
+  'card-fan',
+  'card-toss',
+  'ribbed-glass',
   'glass-keys',
   'jellyfish',
   'domino-ring',
@@ -91,7 +95,9 @@ async function open(page: Page, slug: string) {
   await page.goto(`/components/${slug}/`);
   await expect(
     live(page)
-      .locator('canvas, [data-letter], [data-tile], [data-echo], [data-jelly], [data-neon]')
+      .locator(
+        'canvas, [data-letter], [data-tile], [data-echo], [data-jelly], [data-neon], [data-card], [data-floor]',
+      )
       .first(),
   ).toBeVisible();
   // The notice lies on a corner of the stage.
@@ -911,3 +917,62 @@ test(
     await expect(live(page).getByText('2 presses')).toBeVisible();
   },
 );
+
+const tipOf = async (card: Locator) =>
+  card.evaluate((one: HTMLElement) =>
+    Number(/rotateX\(([-\d.]+)deg/.exec(one.style.transform)?.[1]),
+  );
+
+test('standing cards fall after a click, but not those before it, and stand up again', async ({
+  page,
+}) => {
+  await open(page, 'standing-cards');
+  const card = (name: string) => live(page).getByRole('button', { name });
+  await card('Slow dunes').focus();
+  await page.keyboard.press('Enter');
+  await expect.poll(async () => tipOf(card('Small shapes')), { timeout: 9000 }).toBeGreaterThan(80);
+  expect(Math.abs(await tipOf(card('Pink peak')))).toBeLessThan(1);
+  await expect
+    .poll(async () => Math.abs(await tipOf(card('Small shapes'))), { timeout: 9000 })
+    .toBeLessThan(1);
+});
+
+test('standing cards do not fall for people who prefer less motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, 'standing-cards');
+  const last = live(page).getByRole('button', { name: 'Small shapes' });
+  await live(page).getByRole('button', { name: 'Slow dunes' }).focus();
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(1500);
+  expect(Math.abs(await tipOf(last))).toBeLessThan(1);
+});
+
+test('the card fan is dragged, and a drag chooses no card', async ({ page }) => {
+  await open(page, 'card-fan');
+  const fan = live(page).getByRole('group');
+  await expect(fan).toHaveAccessibleName('Slow dunes, 5 of 9');
+  const box = await boxOf(fan);
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 90, y, { steps: 12 });
+  await page.waitForTimeout(200);
+  await page.mouse.up();
+  await expect(fan).not.toHaveAccessibleName('Slow dunes, 5 of 9');
+});
+
+test('cards are tossed with a click on their pile, and with a drag', async ({ page }) => {
+  await open(page, 'card-toss');
+  const piles = live(page).getByRole('slider', { name: 'Pictures' });
+  const box = await boxOf(piles);
+  const y = box.y + box.height * 0.6;
+  await page.mouse.click(box.x + box.width * 0.25, y);
+  await expect(piles).toHaveAttribute('aria-valuenow', '1');
+  await page.mouse.click(box.x + box.width * 0.75, y);
+  await expect(piles).toHaveAttribute('aria-valuenow', '0');
+  await page.mouse.move(box.x + 10, y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width - 10, y, { steps: 10 });
+  await page.mouse.up();
+  await expect(piles).toHaveAttribute('aria-valuenow', '9');
+});

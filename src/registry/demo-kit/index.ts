@@ -11,3 +11,4 @@ export { RangeSetting } from './range-setting.component';
 export { SelectSetting } from './select-setting.component';
 export { SwitchSetting } from './switch-setting.component';
 export { WidgetStage } from './widget-stage.component';
+export { demoPictures } from './demo-pictures';

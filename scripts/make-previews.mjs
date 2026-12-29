@@ -7,6 +7,10 @@ const address = process.argv[2] ?? 'http://localhost:5180';
 /** These fill the card themselves, so they need no artwork behind them. */
 const backgrounds = new Set([
   'jellyfish',
+  'standing-cards',
+  'card-fan',
+  'card-toss',
+  'ribbed-glass',
   'glass-keys',
   'domino-ring',
   'paper-marbling',
@@ -142,6 +146,10 @@ async function widgets(colorScheme, art) {
 
 /** These are about their movement, so they are caught in the act, on an empty page. */
 const moving = {
+  'standing-cards': [0.42, 0.45],
+  'card-fan': [0.5, 0.5],
+  'card-toss': [0.3, 0.6, 'tap'],
+  'ribbed-glass': [0.45, 0.5],
   'glass-keys': [0.34, 0.3],
   jellyfish: [0.5, 0.45],
   'domino-ring': [0.3, 0.2, 'topple'],
@@ -184,7 +192,9 @@ async function inMotion(colorScheme) {
     await page.goto(`${address}/components/${slug}`);
     const stage = page.getByRole('region', { name: /, live$/ });
     await stage
-      .locator('canvas, [data-letter], [data-tile], [data-echo], [data-jelly], [data-neon]')
+      .locator(
+        'canvas, [data-letter], [data-tile], [data-echo], [data-jelly], [data-neon], [data-card], [data-floor]',
+      )
       .first()
       .waitFor({ state: 'attached' });
     await page.addStyleTag({
