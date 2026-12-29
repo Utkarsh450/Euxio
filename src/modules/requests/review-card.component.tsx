@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { DesignPicture } from '@/modules/inspirations';
+import { TextField } from '@/shared/ui/text-field';
 import { pictureUrl, videoUrl } from './requests.api';
 import { requestsStyles as styles } from './requests.styles';
 import type { WaitingRequest } from './requests.types';
-import { TextField } from './text-field.component';
 
 interface ReviewCardProps {
   request: WaitingRequest;

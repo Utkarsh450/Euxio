@@ -1,8 +1,9 @@
 import type { Queryable } from '../../database/database.ts';
 import type { PictureType, VideoType } from './inspirations.input.ts';
 import { HAS_VIDEO } from './inspirations.repository.ts';
+import { DatabaseError } from 'pg';
 import type { ByteRange } from './inspirations.range.ts';
-import type { Design, NewRequest, Review } from './inspirations.schema.ts';
+import type { Design, DesignChange, NewRequest, Review } from './inspirations.schema.ts';
 
 const MOST_SHOWN = 20;
 
@@ -127,4 +128,35 @@ export async function readVideo(db: Queryable, id: string, { from, to }: ByteRan
     [id, from + 1, to - from + 1],
   );
   return rows[0]?.bytes ?? null;
+}
+
+const TAKEN = '23505';
+
+/** Changes a design that everyone sees. Our own picks live in the code, so they are left alone. */
+export async function changeDesign(
+  db: Queryable,
+  slug: string,
+  { title, maker, makerUrl, url, idea }: DesignChange,
+): Promise<'changed' | 'missing' | 'taken'> {
+  try {
+    const { rowCount } = await db.query(
+      `update inspirations set title = $2, maker = $3, maker_url = $4, url = $5, idea = $6
+       where slug = $1 and source = 'community' and status = 'approved'`,
+      [slug, title, maker, makerUrl, url, idea],
+    );
+    return rowCount === 1 ? 'changed' : 'missing';
+  } catch (error) {
+    // Another design has this address already.
+    if (error instanceof DatabaseError && error.code === TAKEN) return 'taken';
+    throw error;
+  }
+}
+
+/** For good, with its picture, video, likes and views. Returns false when there is none. */
+export async function deleteDesign(db: Queryable, slug: string): Promise<boolean> {
+  const { rowCount } = await db.query(
+    `delete from inspirations where slug = $1 and source = 'community' and status = 'approved'`,
+    [slug],
+  );
+  return rowCount === 1;
 }

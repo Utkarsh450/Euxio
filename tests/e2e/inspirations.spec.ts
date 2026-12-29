@@ -82,6 +82,46 @@ test('a request goes from the form, over the review, to the home page', async ({
   await expect(same).toContainText('Seen 2 times');
 });
 
+test('the admin changes a design on its card, and deletes it for everyone', async ({ browser }, {
+  repeatEachIndex,
+  retry,
+}) => {
+  const name = `Paper boat ${repeatEachIndex}${retry}`;
+  const maker = await person(browser, 'hedy', '/request/');
+  await fill(maker, name);
+  await maker.getByRole('button', { name: 'Send request' }).click();
+  await expect(maker.getByText(/^Thank you/)).toBeVisible();
+  const admin = await person(browser, 'admin', '/review/');
+  await admin.getByRole('button', { name: `Approve ${name}` }).click();
+  await expect(admin.getByText(`${name} is now under Inspirational.`)).toBeVisible();
+
+  await maker.goto('/inspirational/');
+  await expect(maker.getByRole('listitem').filter({ hasText: name })).toBeVisible();
+  await expect(maker.getByRole('button', { name: /^Edit/ })).toHaveCount(0);
+
+  await admin.goto('/inspirational/');
+  await admin.getByRole('button', { name: `Edit ${name}` }).click();
+  const dialog = admin.getByRole('dialog', { name: 'Edit design' });
+  await expect(dialog).toBeVisible();
+  expect(
+    (await new AxeBuilder({ page: admin }).include('dialog[open]').analyze()).violations,
+  ).toEqual([]);
+  await dialog.getByLabel('Name', { exact: true }).fill(`${name} sails`);
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(dialog).toHaveCount(0);
+  await maker.reload();
+  const changed = maker.getByRole('listitem').filter({ hasText: `${name} sails` });
+  await expect(changed).toBeVisible();
+
+  await admin.getByRole('button', { name: `Edit ${name} sails` }).click();
+  await dialog.getByRole('button', { name: 'Delete' }).click();
+  await dialog.getByRole('button', { name: 'Delete' }).click();
+  await expect(dialog).toHaveCount(0);
+  await maker.reload();
+  await expect(maker.getByRole('button', { name: 'Like Cue' })).toBeVisible();
+  await expect(changed).toHaveCount(0);
+});
+
 test('only the admin finds and sees the approvals', async ({ browser }) => {
   const maker = await person(browser, 'mary', '/review/');
   await expect(maker.getByText('Only the admin can see this page.')).toBeVisible();

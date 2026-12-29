@@ -232,3 +232,70 @@ it('forgets the video when it declines, and says when there is none', async () =
   expect((await to.ask('GET', `/${still}`)).json()).toMatchObject({ hasVideo: false });
   expect((await to.ask('GET', `/${still}/video`)).statusCode).toBe(404);
 });
+
+const change = (more: object = {}) => ({
+  title: 'Glass clock II',
+  maker: 'Ada and Bob',
+  makerUrl: null,
+  url: 'https://ada.design/two',
+  idea: null,
+  ...more,
+});
+const rowsLeft = async () => {
+  const tables = ['inspiration_pictures', 'inspiration_videos', 'inspiration_likes'];
+  const counts = await Promise.all(
+    tables.map(async (table) => (await test.database.query(`select 1 from ${table}`)).rowCount),
+  );
+  return counts;
+};
+
+it('lets an admin change a design, and shows it at once', async () => {
+  const slug = await to.publish(ada, admin, {});
+  await to.ask('GET', '');
+  expect((await to.ask('PUT', `/${slug}`, admin, change())).statusCode).toBe(204);
+  expect((await to.ask('GET', '')).json().designs).toMatchObject([
+    {
+      slug,
+      title: 'Glass clock II',
+      by: 'Ada and Bob',
+      byUrl: null,
+      url: 'https://ada.design/two',
+    },
+  ]);
+  // One address belongs to one design.
+  const taken = await to.ask('PUT', `/${slug}`, admin, change({ url: 'https://horizonx.so' }));
+  expect(taken.statusCode).toBe(409);
+  for (const wrong of [{ title: '' }, { url: 'http://ada.design' }, { idea: 'Short' }]) {
+    // oxlint-disable-next-line no-await-in-loop -- one after another
+    expect((await to.ask('PUT', `/${slug}`, admin, change(wrong))).statusCode).toBe(400);
+  }
+});
+
+it('lets an admin delete a design, with everything that belongs to it', async () => {
+  const slug = await to.publish(ada, admin, { video: video() });
+  await to.ask('PUT', `/${slug}/like`, ada);
+  await to.ask('GET', '');
+  expect(await rowsLeft()).toEqual([1, 1, 1]);
+  expect((await to.ask('DELETE', `/${slug}`, admin)).statusCode).toBe(204);
+  expect(await rowsLeft()).toEqual([0, 0, 0]);
+  expect((await to.ask('GET', '')).json().designs).toEqual([]);
+  expect((await to.ask('DELETE', `/${slug}`, admin)).statusCode).toBe(404);
+});
+
+it('lets nobody else change or delete, and nobody our own picks or what still waits', async () => {
+  const slug = await to.publish(ada, admin, {});
+  await to.ask('POST', '/requests', ada, design({ title: 'Second' }));
+  const [second] = await waiting();
+  for (const [who, name, status] of [
+    [ada, slug, 403],
+    [undefined, slug, 401],
+    [admin, 'cue', 404],
+    [admin, second?.slug, 404],
+  ] as const) {
+    // oxlint-disable-next-line no-await-in-loop -- one person after another
+    expect((await to.ask('PUT', `/${name}`, who, change())).statusCode).toBe(status);
+    // oxlint-disable-next-line no-await-in-loop
+    expect((await to.ask('DELETE', `/${name}`, who)).statusCode).toBe(status);
+  }
+  expect((await to.ask('GET', `/${slug}`)).json()).toMatchObject({ title: 'Glass clock' });
+});

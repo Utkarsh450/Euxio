@@ -2,7 +2,7 @@ import { apiUrl } from '@/modules/account';
 import { DesignPreview } from '@/modules/inspirations';
 import { RequestForm } from './request-form.component';
 import { useRequestForm } from './request-form.hook';
-import { addressOf, isWebsite } from './requests.check';
+import { addressOf, isWebsite } from '@/shared/lib/address';
 import { requestsStyles as styles } from './requests.styles';
 
 /** Where people ask us to show their design, and see beside it how it will look. */

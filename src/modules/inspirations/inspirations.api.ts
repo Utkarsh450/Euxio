@@ -1,5 +1,5 @@
 import { accountRequest, apiUrl } from '@/modules/account';
-import type { Counts, CommunityDesign, DesignsPage } from './inspirations.types';
+import type { Counts, CommunityDesign, DesignChange, DesignsPage } from './inspirations.types';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
@@ -78,6 +78,25 @@ export async function sendViews(slugs: readonly string[]): Promise<void> {
     // Arrives even when people leave right after looking.
     keepalive: true,
   });
+}
+
+const pathOf = (slug: string) => `/inspirations/${encodeURIComponent(slug)}`;
+
+/** Only for admins. The server checks it too. */
+export async function changeDesign(
+  slug: string,
+  { title, url, idea, by, byUrl }: DesignChange,
+): Promise<void> {
+  await accountRequest(pathOf(slug), {
+    method: 'PUT',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ title, url, idea, maker: by, makerUrl: byUrl }),
+  });
+}
+
+/** For good. Only for admins, like the one above. */
+export async function deleteDesign(slug: string): Promise<void> {
+  await accountRequest(pathOf(slug), { method: 'DELETE' });
 }
 
 export const pictureUrl = (slug: string) =>

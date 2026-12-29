@@ -30,6 +30,8 @@ export const inspirationsStyles = {
     'absolute inset-0 size-full object-cover object-top transition-opacity duration-300 ease-out-soft',
   /* In the corner that designs use least. It is small, with room around it for fingers. */
   play: 'group/play absolute top-1.5 right-1.5 inline-flex size-11 cursor-pointer items-center justify-center rounded-full',
+  /* For admins, in the other corner. */
+  edit: 'group/play absolute top-1.5 left-1.5 inline-flex size-11 cursor-pointer items-center justify-center rounded-full',
   playFace:
     'inline-flex size-8 items-center justify-center rounded-full bg-black/55 text-white ring-1 ring-white/15 backdrop-blur-md transition duration-150 group-hover/play:bg-black/80 motion-safe:group-active/play:scale-92',
   /* Fades in over the gray frame, which waits in its size. */

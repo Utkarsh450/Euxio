@@ -1,11 +1,10 @@
 import { CircleAlert, CircleCheck } from 'lucide-react';
 import { useId } from 'react';
+import { Problem, TextField } from '@/shared/ui/text-field';
 import { PictureField } from './picture-field.component';
-import { Problem } from './problem.component';
 import type { useRequestForm } from './request-form.hook';
 import { limits } from './requests.check';
 import { requestsStyles as styles } from './requests.styles';
-import { TextField } from './text-field.component';
 
 const labels = {
   writing: 'Send request',

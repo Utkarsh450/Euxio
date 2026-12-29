@@ -1,6 +1,6 @@
 import { ImagePlus } from 'lucide-react';
 import { useId, useState } from 'react';
-import { Problem } from './problem.component';
+import { Problem } from '@/shared/ui/text-field';
 import { requestsStyles as styles } from './requests.styles';
 import type { ReadyPicture } from './requests.types';
 

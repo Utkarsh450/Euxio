@@ -53,6 +53,15 @@ export const requestBody = z.object({
   mayShow: z.literal(true),
 });
 
+/** What an admin can change on a design that everyone sees. */
+export const changeBody = z.object({
+  title: lineOf(2, 60),
+  maker: lineOf(1, 60),
+  makerUrl: publicUrl.nullable(),
+  url: publicUrl.nullable(),
+  idea: lineOf(10, 160).nullable(),
+});
+
 export const requestSchema = z.object({
   slug: z.string(),
   title: z.string(),
@@ -73,6 +82,7 @@ export const reviewBody = z.discriminatedUnion('decision', [
 export type Counts = z.infer<typeof countsSchema>;
 export type Design = z.infer<typeof designSchema>;
 export type DesignsPage = z.infer<typeof designsResponse>;
+export type DesignChange = z.infer<typeof changeBody>;
 export type NewRequest = z.infer<typeof requestBody>;
 export type OwnRequest = z.infer<typeof requestSchema>;
 export type Review = z.infer<typeof reviewBody>;

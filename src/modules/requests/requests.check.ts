@@ -1,17 +1,7 @@
+import { addressOf, isWebsite } from '@/shared/lib/address';
 import type { Draft, Problems } from './requests.types';
 
 export const limits = { title: 60, maker: 60 } as const;
-
-/** People rarely write the start of an address, so we add it. */
-export function addressOf(text: string): string {
-  const address = text.trim();
-  return address === '' || /^[a-z][a-z0-9+.-]*:/i.test(address) ? address : `https://${address}`;
-}
-
-export const isWebsite = (text: string) =>
-  URL.canParse(text) &&
-  new URL(text).protocol === 'https:' &&
-  /\.[a-z][a-z0-9-]+$/.test(new URL(text).hostname);
 
 /** What people can fix before anything is sent. The server checks all of it again. */
 export function check(draft: Draft, hasPicture: boolean): Problems {

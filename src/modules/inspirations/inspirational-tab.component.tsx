@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
 import { CommunityCard } from './community-card.component';
+import { DesignEditorSlot } from './design-editor.slot';
 import { teamSites } from './inspirations.content';
 import { useInspirations } from './inspirations.hook';
 import { useInspirationsStore } from './inspirations.store';
@@ -18,6 +19,7 @@ export function InspirationalTab() {
   const designs = useInspirationsStore((state) => state.designs).slice(0, SHOWN);
   return (
     <div>
+      <DesignEditorSlot />
       <ul className={styles.tabGrid}>
         {designs.map((design) => (
           <CommunityCard key={design.slug} design={design} />

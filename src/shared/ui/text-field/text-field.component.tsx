@@ -1,6 +1,6 @@
 import { useId, type ChangeEvent } from 'react';
 import { Problem } from './problem.component';
-import { requestsStyles as styles } from './requests.styles';
+import { textFieldStyles as styles } from './text-field.styles';
 
 interface TextFieldProps {
   name: string;

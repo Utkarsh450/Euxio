@@ -6,6 +6,7 @@ import type { Database } from '../../database/database.ts';
 import { makeGuard } from '../auth/auth.guard.ts';
 import { makeSessions } from '../sessions/sessions.service.ts';
 import {
+  changeBody,
   REQUEST_BYTES,
   requestBody,
   requestsResponse,
@@ -86,6 +87,26 @@ export const requestsRoutes: FastifyPluginAsyncZod<RequestsOptions> = async (
     async (request, reply) => {
       const { id } = await requireAdmin(request);
       await requests.review(id, request.params.slug, request.body);
+      return reply.code(204).send(null);
+    },
+  );
+
+  app.put(
+    '/inspirations/:slug',
+    { schema: { params: slugParams, body: changeBody, response: { 204: z.null() } } },
+    async (request, reply) => {
+      await requireAdmin(request);
+      await requests.change(request.params.slug, request.body);
+      return reply.code(204).send(null);
+    },
+  );
+
+  app.delete(
+    '/inspirations/:slug',
+    { schema: { params: slugParams, response: { 204: z.null() } } },
+    async (request, reply) => {
+      await requireAdmin(request);
+      await requests.remove(request.params.slug);
       return reply.code(204).send(null);
     },
   );

@@ -4,12 +4,14 @@ import { AppError } from '../../shared/app-error.ts';
 import { makeSlug } from '../../shared/slug.ts';
 import type { User } from '../users/users.schema.ts';
 import { readRange } from './inspirations.range.ts';
-import type { NewRequest, OwnRequest, Review } from './inspirations.schema.ts';
-import { forgetLists } from './inspirations.service.ts';
+import type { DesignChange, NewRequest, OwnRequest, Review } from './inspirations.schema.ts';
+import { forgetLists, noDesign } from './inspirations.service.ts';
 import {
   addRequest,
+  changeDesign,
   countWaiting,
   decide,
+  deleteDesign,
   findPicture,
   findVideo,
   listRequests,
@@ -53,6 +55,18 @@ export function makeRequests(database: Database, cache: Cache) {
         decide(client, adminId, slug, review),
       );
       if (!isDone) throw new AppError(404, 'no_such_request', 'This request is not waiting');
+      await forgetLists(cache);
+    },
+    async change(slug: string, change: DesignChange): Promise<void> {
+      const result = await changeDesign(database, slug, change);
+      if (result === 'missing') throw noDesign();
+      if (result === 'taken') {
+        throw new AppError(409, 'already_here', 'Another design has this address');
+      }
+      await forgetLists(cache);
+    },
+    async remove(slug: string): Promise<void> {
+      if (!(await deleteDesign(database, slug))) throw noDesign();
       await forgetLists(cache);
     },
     async picture(slug: string, findUser: FindUser) {

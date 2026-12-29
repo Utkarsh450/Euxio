@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import { apiUrl } from '@/modules/account';
 import { CommunityDesigns } from './community-designs.component';
+import { DesignEditorSlot } from './design-editor.slot';
 import { inspirationGroups } from './inspirations.content';
 import { useInspirations } from './inspirations.hook';
 import { inspirationsStyles as styles } from './inspirations.styles';
@@ -23,6 +24,7 @@ export function Inspirations() {
           Request a design
         </Link>
       </header>
+      <DesignEditorSlot />
       {apiUrl && <SharedDesign />}
       {apiUrl && <CommunityDesigns {...community} />}
       {inspirationGroups.map(({ title, sites }) => (

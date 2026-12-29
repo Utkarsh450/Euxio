@@ -1,5 +1,5 @@
 import { accountRequest, apiUrl } from '@/modules/account';
-import { addressOf } from './requests.check';
+import { addressOf } from '@/shared/lib/address';
 import type { Draft, ReadyPicture, WaitingRequest } from './requests.types';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>

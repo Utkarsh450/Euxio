@@ -33,5 +33,8 @@ export function useSharedDesign(): Shared {
     };
   }, [slug]);
 
-  return found && found.slug === slug ? found.design : null;
+  const change = useInspirationsStore((state) => (slug ? state.changed[slug] : undefined));
+  if (!found || found.slug !== slug) return null;
+  if (change !== undefined) return change ?? 'gone';
+  return found.design;
 }

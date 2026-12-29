@@ -17,6 +17,9 @@ export interface CommunityDesign {
   hasVideo: boolean;
 }
 
+/** What an admin can change. */
+export type DesignChange = Pick<CommunityDesign, 'title' | 'url' | 'idea' | 'by' | 'byUrl'>;
+
 export interface DesignsPage {
   designs: readonly (CommunityDesign & Counts)[];
   next: string | null;

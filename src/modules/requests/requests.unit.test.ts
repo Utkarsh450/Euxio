@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { addressOf, check, messageFor } from './requests.check';
+import { addressOf } from '@/shared/lib/address';
+import { check, messageFor } from './requests.check';
 import { fit } from './requests.picture';
 
 const good = {

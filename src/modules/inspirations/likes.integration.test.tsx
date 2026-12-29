@@ -3,9 +3,17 @@ import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { MemoryRouter } from 'react-router';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { ResponseError, useAccountId, useIsLoggedIn, useOpenLogin } from '@/modules/account';
+import {
+  ResponseError,
+  useAccountId,
+  useIsAdmin,
+  useIsLoggedIn,
+  useOpenLogin,
+} from '@/modules/account';
 import { CommunityCard } from './community-card.component';
 import {
+  changeDesign,
+  deleteDesign,
   fetchDesign,
   fetchDesigns,
   fetchLiked,
@@ -22,11 +30,14 @@ vi.mock(import('@/modules/account'), async (load) => ({
   ...(await load()),
   apiUrl: 'http://api.test',
   useAccountId: vi.fn<typeof useAccountId>(),
+  useIsAdmin: vi.fn<typeof useIsAdmin>(),
   useIsLoggedIn: vi.fn<typeof useIsLoggedIn>(),
   useOpenLogin: vi.fn<typeof useOpenLogin>(),
 }));
 vi.mock(import('./inspirations.api'), async (load) => ({
   ...(await load()),
+  changeDesign: vi.fn<typeof changeDesign>(),
+  deleteDesign: vi.fn<typeof deleteDesign>(),
   fetchDesign: vi.fn<typeof fetchDesign>(),
   fetchDesigns: vi.fn<typeof fetchDesigns>(),
   fetchLiked: vi.fn<typeof fetchLiked>(),
@@ -49,7 +60,14 @@ const make = (at: number) => ({
 
 beforeEach(() => {
   vi.resetAllMocks();
-  useInspirationsStore.setState({ counts: {}, liked: [], designs: [], next: null });
+  useInspirationsStore.setState({
+    counts: {},
+    liked: [],
+    designs: [],
+    next: null,
+    editing: null,
+    changed: {},
+  });
   vi.mocked(useOpenLogin).mockReturnValue(openLogin);
   vi.mocked(useAccountId).mockReturnValue('ada');
   vi.mocked(useIsLoggedIn).mockReturnValue(true);
@@ -223,4 +241,52 @@ it('leads nowhere without an address, but still to its maker', () => {
   const [link, ...others] = screen.getAllByRole('link');
   expect(link).toHaveAttribute('href', 'https://social.design/@ada');
   expect(others).toEqual([]);
+});
+
+const press = async (name: string) => userEvent.click(await screen.findByRole('button', { name }));
+const edit = async (name: string) =>
+  userEvent.click(await screen.findByRole('button', { name: `Edit ${name}` }));
+
+it('lets only an admin edit, and shows the change at once', async () => {
+  const { unmount } = await open(<Inspirations />);
+  expect(await screen.findByText('Made 1')).toBeVisible();
+  expect(screen.queryByRole('button', { name: /^Edit/ })).toBeNull();
+  unmount();
+
+  vi.mocked(useIsAdmin).mockReturnValue(true);
+  await open(<Inspirations />);
+  // Our own picks live in the code.
+  expect(screen.queryByRole('button', { name: 'Edit Cue' })).toBeNull();
+  await edit('Made 1');
+  const dialog = await screen.findByRole('dialog', { name: 'Edit design' });
+  const name = within(dialog).getByLabelText('Name');
+  await userEvent.clear(name);
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
+  expect(name).toHaveFocus();
+  expect(changeDesign).not.toHaveBeenCalled();
+  await userEvent.type(name, 'New name');
+  await userEvent.type(within(dialog).getByLabelText(/^Their social link/), 'x.com/ada');
+  expect((await axe.run(dialog)).violations).toEqual([]);
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }));
+  expect(await screen.findByText('New name')).toBeVisible();
+  expect(changeDesign).toHaveBeenCalledWith(
+    'made-1',
+    expect.objectContaining({ title: 'New name', byUrl: 'https://x.com/ada' }),
+  );
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it('deletes only after a second question, and says when it did not work', async () => {
+  vi.mocked(useIsAdmin).mockReturnValue(true);
+  vi.mocked(deleteDesign).mockRejectedValueOnce(new ResponseError(500));
+  await open(<Inspirations />);
+  await edit('Made 1');
+  await press('Delete');
+  expect(screen.getByRole('button', { name: 'Keep it' })).toHaveFocus();
+  expect(deleteDesign).not.toHaveBeenCalled();
+  await press('Delete');
+  expect(await screen.findByText(/That didn’t work/)).toBeVisible();
+  await press('Delete');
+  await waitFor(() => expect(screen.queryByText('Made 1')).toBeNull());
+  expect(deleteDesign).toHaveBeenCalledWith('made-1');
 });
