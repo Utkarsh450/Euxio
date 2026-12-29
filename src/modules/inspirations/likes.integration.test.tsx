@@ -134,10 +134,10 @@ it('loads more, without showing one twice, and can try again', async () => {
   expect(screen.queryByRole('button', { name: 'Show more' })).toBeNull();
 });
 
-it('fills the tab of the home page with eight designs, the newest first', async () => {
+it('fills the tab of the home page with six designs, the newest first', async () => {
   await open(<InspirationalTab />);
   const cards = screen.getAllByRole('listitem');
-  expect(cards).toHaveLength(8);
+  expect(cards).toHaveLength(6);
   expect(cards[0]).toHaveTextContent('Made 1');
   expect(screen.getByRole('link', { name: 'See all designs' })).toHaveAttribute(
     'href',

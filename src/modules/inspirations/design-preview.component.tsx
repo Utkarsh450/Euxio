@@ -1,4 +1,4 @@
-import { ChevronRight, Eye, Heart, Image } from 'lucide-react';
+import { ArrowUpRight, Eye, Heart, Image } from 'lucide-react';
 import { useReducedMotion } from '@/shared/lib/use-reduced-motion';
 import { DesignFace } from './design-face.component';
 import { DesignVideo } from './design-video.component';
@@ -35,25 +35,25 @@ export function DesignPreview({ title, by, picture, video, link }: DesignPreview
         <p className={styles.name}>
           {title.trim() || <span className={`${styles.softBar} h-5 w-40`} />}
         </p>
+        <p className={styles.by}>
+          {by.trim() ? `By ${by.trim()}` : <span className={`${styles.softBar} h-3 w-24`} />}
+        </p>
         <div className={styles.foot}>
-          <span className={styles.by}>
-            {by.trim() ? `By ${by.trim()}` : <span className={`${styles.softBar} h-3 w-24`} />}
-          </span>
           <span className={styles.counts}>
             <span className={styles.views}>
               <Eye className={styles.countIcon} />0
             </span>
-            <span className={styles.views}>
+            <span className={`${styles.views} px-2.5`}>
               <Heart className={styles.countIcon} />0
             </span>
           </span>
+          {link && (
+            <span className={styles.visit}>
+              {placeLabel(link)}
+              <ArrowUpRight className={styles.arrow} />
+            </span>
+          )}
         </div>
-        {link && (
-          <span className={styles.visit}>
-            {placeLabel(link)}
-            <ChevronRight className={styles.arrow} />
-          </span>
-        )}
       </DesignFace>
     </div>
   );

@@ -8,7 +8,7 @@ import { inspirationsStyles as styles } from './inspirations.styles';
 import { TeamCard } from './team-card.component';
 
 /** Two full rows on most screens. */
-const SHOWN = 8;
+const SHOWN = 6;
 /** Those that something here started from come first: their picture says the most. */
 const picks = teamSites.filter(({ made }) => made).concat(teamSites.filter(({ made }) => !made));
 

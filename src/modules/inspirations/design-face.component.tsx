@@ -8,16 +8,10 @@ interface DesignFaceProps {
   children: ReactNode;
 }
 
-/**
- * The picture melts into the lower part of the card. The colors there are the same picture again,
- * large and out of focus, so they always match, whatever people send.
- */
+/** The picture melts into the color of the card, where the text is. */
 export function DesignFace({ picture, over, children }: DesignFaceProps) {
   return (
     <>
-      <span aria-hidden className={styles.mist}>
-        {picture}
-      </span>
       <span className={styles.frame}>
         {picture}
         {over}

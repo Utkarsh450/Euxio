@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, type PointerEvent, type ReactNode } from 'react';
 import { DesignCounts } from './design-counts.component';
 import { DesignFace } from './design-face.component';
@@ -53,21 +53,21 @@ export function DesignCard({
       <DesignFace picture={picture} over={over}>
         <p className={styles.name}>{title}</p>
         {idea && <p className={styles.idea}>{idea}</p>}
+        <p className={styles.by}>{by ? `By ${by}` : 'Our pick'}</p>
         {children}
         <div className={styles.foot}>
-          <span className={styles.by}>{by ? `By ${by}` : 'Our pick'}</span>
           <DesignCounts slug={slug} title={title} />
+          {goal && (
+            <a href={goal} target="_blank" rel="noreferrer nofollow ugc" className={styles.visit}>
+              <span>
+                <span className="sr-only">{title}: </span>
+                {url ? 'Visit website' : placeLabel(goal)}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </span>
+              <ArrowUpRight aria-hidden className={styles.arrow} />
+            </a>
+          )}
         </div>
-        {goal && (
-          <a href={goal} target="_blank" rel="noreferrer nofollow ugc" className={styles.visit}>
-            <span>
-              <span className="sr-only">{title}: </span>
-              {url ? 'Visit website' : placeLabel(goal)}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </span>
-            <ChevronRight aria-hidden className={styles.arrow} />
-          </a>
-        )}
       </DesignFace>
     </li>
   );
