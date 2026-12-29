@@ -2,7 +2,6 @@
 export const hints: Readonly<Record<string, string>> = {
   'standing-cards': 'Point at a card, click it to tip the row, or drag to walk around.',
   'bent-wall': 'Drag the wall, or open a tile and use it.',
-  'passport-check': 'Press Start and watch it read the page.',
   'security-check': 'Solve them one by one to close the shield.',
   'pause-plan': 'Press Pause membership and choose how long.',
   'card-fan': 'Drag or flick the fan, or click a card.',

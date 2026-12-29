@@ -3,7 +3,7 @@ import { expect, test, type Page } from './test';
 import { biggestStep, boxOf, record } from './record';
 import { showTheme } from './show-theme';
 
-/* The bent wall, and the cards that check a passport, protect an account and pause a plan. */
+/* The bent wall, and the cards that protect an account and pause a plan. */
 const live = (page: Page) => page.getByRole('region', { name: /, live$/ });
 async function open(page: Page, slug: string) {
   await page.goto(`/components/${slug}/`);
@@ -44,19 +44,6 @@ test('a tile of the wall opens in the middle, can be used, and goes back', async
   await expect(live(page).getByRole('button', { name: 'Open Counter' })).toBeFocused();
 });
 
-test('the passport is read step by step with the keyboard alone', async ({ page }) => {
-  await open(page, 'passport-check');
-  const card = live(page).locator('section');
-  const before = await boxOf(card);
-  await live(page).getByRole('button', { name: 'Start: Passport' }).focus();
-  for (const next of ['Start: Your face', 'Start: Proof of address', 'Open your account']) {
-    await page.keyboard.press('Enter');
-    await expect(live(page).getByRole('button', { name: next })).toBeFocused({ timeout: 15_000 });
-  }
-  await expect(live(page).getByText('3 of 3 verified')).toBeVisible();
-  expect((await boxOf(card)).height).toBeCloseTo(before.height, 0);
-});
-
 test('the plan card changes its height without a jump', async ({ page }) => {
   await open(page, 'pause-plan');
   const samples = await record(live(page).locator('section'), 'height', async () => {
@@ -76,9 +63,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 375, height: 812 });
     await open(page, 'bent-wall');
-    for (const slug of ['bent-wall', 'passport-check', 'security-check', 'pause-plan']) {
+    for (const slug of ['bent-wall', 'security-check', 'pause-plan']) {
       await page.goto(`/components/${slug}/`);
-      const start = live(page).getByRole('button', { name: /^(Start|Sign out|Pause)/ });
+      const start = live(page).getByRole('button', { name: /^(Sign out|Pause)/ });
       if ((await start.count()) > 0) await start.first().click();
       await page.waitForTimeout(400);
       const { violations } = await new AxeBuilder({ page }).include('main').analyze();

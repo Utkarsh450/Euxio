@@ -14,10 +14,6 @@ const loaders: Record<string, LoadDemo> = {
   'bent-wall': async () => ({
     default: (await import('@/registry/components/bent-wall/bent-wall.demo')).BentWallDemo,
   }),
-  'passport-check': async () => ({
-    default: (await import('@/registry/components/passport-check/passport-check.demo'))
-      .PassportCheckDemo,
-  }),
   'security-check': async () => ({
     default: (await import('@/registry/components/security-check/security-check.demo'))
       .SecurityCheckDemo,

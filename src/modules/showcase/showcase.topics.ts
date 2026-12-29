@@ -37,12 +37,6 @@ const info: Readonly<Record<string, TopicInfo>> = {
     keywords: '3d gallery grid curved lens drag pan canvas infinite tiles zoom',
     round: 23,
   },
-  'passport-check': {
-    topic: 'work',
-    keywords: 'identity kyc verify onboarding document scan bank',
-    round: 23,
-    workspace: true,
-  },
   'security-check': {
     topic: 'work',
     keywords: 'account shield protect password devices audit',

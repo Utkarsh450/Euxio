@@ -93,7 +93,6 @@ const notOnHome = [
   'agent-diff',
   'agent-composer',
   'agent-fleet',
-  'passport-check',
   'security-check',
   'pause-plan',
 ];

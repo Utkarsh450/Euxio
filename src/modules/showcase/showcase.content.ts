@@ -66,7 +66,6 @@ import { weatherCardMeta } from '@/registry/components/weather-card/weather-card
 import { jellyfishMeta } from '@/registry/components/jellyfish/jellyfish.meta';
 import { dominoRingMeta } from '@/registry/components/domino-ring/domino-ring.meta';
 import { bentWallMeta } from '@/registry/components/bent-wall/bent-wall.meta';
-import { passportCheckMeta } from '@/registry/components/passport-check/passport-check.meta';
 import { securityCheckMeta } from '@/registry/components/security-check/security-check.meta';
 import { pausePlanMeta } from '@/registry/components/pause-plan/pause-plan.meta';
 import { cardFanMeta } from '@/registry/components/card-fan/card-fan.meta';
@@ -218,7 +217,6 @@ const listed = [
   { ...contextMenuMeta, group: 'components', height: 328 },
   { ...sankeyChartMeta, group: 'blocks', height: 456 },
   { ...questionCardsMeta, group: 'blocks', height: 440 },
-  { ...passportCheckMeta, group: 'blocks', height: 488 },
   { ...securityCheckMeta, group: 'blocks', height: 488 },
   { ...pausePlanMeta, group: 'blocks', height: 440 },
   { ...weatherCardMeta, group: 'blocks', height: 488 },
