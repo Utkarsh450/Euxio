@@ -34,6 +34,14 @@ it('gives every visitor behind the proxy of the host a limit of their own', asyn
   expect((await askOften(test, 20, from('203.0.113.2')))(429)).toBe(0);
 });
 
+it('counts proxies whose addresses change, and believes no more of them', async () => {
+  const test = await start({ ...testEnv, trustedProxies: 2 });
+  // The visitor, then the first proxy. The second one is the sender itself.
+  expect((await askOften(test, 25, from('203.0.113.1, 192.0.2.7')))(429)).toBe(5);
+  expect((await askOften(test, 20, from('203.0.113.2, 192.0.2.8')))(429)).toBe(0);
+  expect((await askOften(test, 5, from('198.51.100.1, 203.0.113.1, 192.0.2.7')))(429)).toBe(5);
+});
+
 it('does not believe a visitor who names another address', async () => {
   const test = await start({ ...testEnv, trustedProxies: ['10.0.0.0/8'] });
   const answers = await Promise.all(

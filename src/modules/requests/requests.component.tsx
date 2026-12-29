@@ -2,6 +2,7 @@ import { apiUrl } from '@/modules/account';
 import { DesignPreview } from '@/modules/inspirations';
 import { RequestForm } from './request-form.component';
 import { useRequestForm } from './request-form.hook';
+import { takesDesigns } from '@/shared/config/design-uploads';
 import { addressOf, isWebsite } from '@/shared/lib/address';
 import { requestsStyles as styles } from './requests.styles';
 
@@ -18,7 +19,7 @@ export function Requests() {
         A website, an app or a small detail you’re proud of. We look at each one ourselves, and the
         ones we approve appear under Inspirational.
       </p>
-      {apiUrl ? (
+      {apiUrl && takesDesigns ? (
         <div className={styles.columns}>
           <RequestForm {...request} />
           {/* It repeats the form, so there is nothing new to read out. */}
@@ -35,7 +36,9 @@ export function Requests() {
         </div>
       ) : (
         <p className={styles.off}>
-          Requests aren’t set up here. This copy of the website runs without its server.
+          {apiUrl
+            ? 'We don’t take designs at the moment.'
+            : 'Requests aren’t set up here. This copy of the website runs without its server.'}
         </p>
       )}
     </article>

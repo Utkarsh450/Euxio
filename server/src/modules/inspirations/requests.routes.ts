@@ -3,6 +3,7 @@ import { z } from 'zod';
 import type { Cache } from '../../cache/cache.ts';
 import type { Env } from '../../config/env.ts';
 import type { Database } from '../../database/database.ts';
+import { AppError } from '../../shared/app-error.ts';
 import { makeGuard } from '../auth/auth.guard.ts';
 import { makeSessions } from '../sessions/sessions.service.ts';
 import {
@@ -57,6 +58,9 @@ export const requestsRoutes: FastifyPluginAsyncZod<RequestsOptions> = async (
       config: perMinute(10),
       // Before the body is read, so nobody can make us read large ones without a login.
       onRequest: async (request) => {
+        if (!env.takesDesigns) {
+          throw new AppError(403, 'requests_closed', 'We take no designs at the moment');
+        }
         await requireUser(request);
       },
     },

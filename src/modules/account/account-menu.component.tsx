@@ -5,6 +5,7 @@ import { useDismiss } from '@/registry/core/dismiss';
 import { AccountFace } from './account-face.component';
 import { useAccountStore } from './account.store';
 import { accountStyles as styles } from './account.styles';
+import { takesDesigns } from '@/shared/config/design-uploads';
 import type { AccountUser } from './account.types';
 
 export function AccountMenu({ user }: { user: AccountUser }) {
@@ -51,7 +52,7 @@ export function AccountMenu({ user }: { user: AccountUser }) {
           <MonitorSmartphone aria-hidden className={styles.icon} />
           Your devices
         </Link>
-        {user.isAdmin && (
+        {user.isAdmin && takesDesigns && (
           <Link to="/review" onClick={() => setOpen(false)} className={styles.item}>
             <Inbox aria-hidden className={styles.icon} />
             Approvals

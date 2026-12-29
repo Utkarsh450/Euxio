@@ -1,3 +1,4 @@
+import { takesDesigns } from '@/shared/config/design-uploads';
 import { pageMeta } from '@/shared/lib/page-meta';
 import { SimplePage } from '@/shared/ui/simple-page';
 
@@ -25,10 +26,14 @@ const sections = [
     title: 'Views and likes',
     text: 'Under Inspirational we count how often each design is seen, once a day per visitor. To avoid counting you twice, we keep a scrambled code made from your account or network address. It changes every day, can’t be read back without our server’s secret key, and is deleted within a few days of new visits. Only the total stays. If you like a design, we keep that with your account. Others see only the number.',
   },
-  {
-    title: 'If you request a design',
-    text: 'We keep what you send: the name, the picture or video, who made it with their social link, and our answer. We remove hidden details, such as the place, from a picture or an MP4 video before it leaves your browser. If we approve it, everyone sees it with the name and link you gave. If we decline it, we delete the picture and the video.',
-  },
+  ...(takesDesigns
+    ? [
+        {
+          title: 'If you request a design',
+          text: 'We keep what you send: the name, the picture or video, who made it with their social link, and our answer. We remove hidden details, such as the place, from a picture or an MP4 video before it leaves your browser. If we approve it, everyone sees it with the name and link you gave. If we decline it, we delete the picture and the video.',
+        },
+      ]
+    : []),
   {
     title: 'If something breaks',
     text: 'When a part of this website fails, it tells our server what went wrong, on which page, and in which browser, so we can fix it. We leave out who you are and your network address, and remove email addresses from the text. A problem that has not happened for 90 days is deleted when we next look, or when something new breaks.',

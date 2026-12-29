@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router';
+import { takesDesigns } from '@/shared/config/design-uploads';
 import { CommunityCard } from './community-card.component';
 import { DesignEditorSlot } from './design-editor.slot';
 import { teamSites } from './inspirations.content';
@@ -33,9 +34,11 @@ export function InspirationalTab() {
           See all designs
           <ArrowRight aria-hidden className="size-4" />
         </Link>
-        <Link to="/request" className={styles.quiet}>
-          Show yours here
-        </Link>
+        {takesDesigns && (
+          <Link to="/request" className={styles.quiet}>
+            Show yours here
+          </Link>
+        )}
       </div>
     </div>
   );

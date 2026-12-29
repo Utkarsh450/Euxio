@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, it } from 'vitest';
 import { askFor, design } from '../../../tests/inspirations.ts';
 import { mp4, webp } from '../../../tests/pictures.ts';
 import { makeTestApp, type TestApp } from '../../../tests/test-app.ts';
+import { testEnv } from '../../../tests/test-env.ts';
 
 let test: TestApp;
 let to: ReturnType<typeof askFor>;
@@ -298,4 +299,15 @@ it('lets nobody else change or delete, and nobody our own picks or what still wa
     expect((await to.ask('DELETE', `/${name}`, who)).statusCode).toBe(status);
   }
   expect((await to.ask('GET', `/${slug}`)).json()).toMatchObject({ title: 'Glass clock' });
+});
+
+it('takes no designs when that is turned off', async () => {
+  const closed = await makeTestApp({ ...testEnv, takesDesigns: false });
+  try {
+    const answer = await askFor(closed).ask('POST', '/requests', ada, design());
+    expect(answer.statusCode).toBe(403);
+    expect(answer.json()).toMatchObject({ error: { code: 'requests_closed' } });
+  } finally {
+    await closed.close();
+  }
 });

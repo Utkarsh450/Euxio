@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { apiUrl, useAccountId } from '@/modules/account';
+import { takesDesigns } from '@/shared/config/design-uploads';
 import { fetchDesigns, fetchLiked, fetchTeam } from './inspirations.api';
 import { useInspirationsStore } from './inspirations.store';
 
@@ -16,6 +17,7 @@ export function useInspirations() {
   const [work, setWork] = useState<'more' | 'failed' | null>(null);
 
   const loadFirst = useCallback(() => {
+    if (!takesDesigns) return;
     fetchDesigns().then(
       (page) => {
         useInspirationsStore.getState().addPage(page, true);

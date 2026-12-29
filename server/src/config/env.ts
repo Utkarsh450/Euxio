@@ -20,19 +20,30 @@ const envSchema = z
       .pipe(z.array(origin).min(1)),
     /**
      * The proxies of the host, separated by commas. Only they are believed when they say who a
-     * visitor is. "none" when visitors reach this server directly.
+     * visitor is. "none" when visitors reach this server directly. "hops:2" believes the last two
+     * proxies, whatever their address: only right when everyone comes through them.
      */
     TRUSTED_PROXIES: z
-      .string()
-      .transform((value) => value.split(',').map((part) => part.trim()))
-      .transform((parts) => (parts.join() === 'none' ? [] : parts))
-      .pipe(
-        z.array(
-          // Everyone could then pretend to be someone else.
-          address.refine((value) => !value.endsWith('/0'), 'This trusts everyone'),
-        ),
-      )
+      .union([
+        // Hosts whose proxies change their addresses can only be counted.
+        z
+          .string()
+          .regex(/^hops:[1-5]$/)
+          .transform((value) => Number(value.slice(5))),
+        z
+          .string()
+          .transform((value) => value.split(',').map((part) => part.trim()))
+          .transform((parts) => (parts.join() === 'none' ? [] : parts))
+          .pipe(
+            z.array(
+              // Everyone could then pretend to be someone else.
+              address.refine((value) => !value.endsWith('/0'), 'This trusts everyone'),
+            ),
+          ),
+      ])
       .optional(),
+    /** "off" takes no designs from people. */
+    DESIGN_UPLOADS: z.enum(['on', 'off']).default('on'),
     DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
     /** Optional. Without it, every answer comes from the database. */
     REDIS_URL: z.url({ protocol: /^rediss?$/ }).optional(),
@@ -74,6 +85,7 @@ export function readEnv(source: NodeJS.ProcessEnv) {
     /** People return here after the login. */
     webOrigin: data.WEB_ORIGINS[0] ?? '',
     trustedProxies: data.TRUSTED_PROXIES ?? [],
+    takesDesigns: data.DESIGN_UPLOADS === 'on',
     databaseUrl: data.DATABASE_URL,
     redisUrl: data.REDIS_URL ?? null,
     cookieSecret: data.COOKIE_SECRET,

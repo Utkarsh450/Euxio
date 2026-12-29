@@ -42,13 +42,18 @@ const REQUEST_IN = 120_000;
 const ANSWER_IN = 25_000;
 const LOOK_EVERY = 2000;
 
+/** Who is believed about the address of a visitor: certain addresses, or the nearest few proxies. */
+const trustOf = (proxies: Env['trustedProxies']) => {
+  if (typeof proxies === 'number') return (_address: string, hop: number) => hop < proxies;
+  return proxies.length > 0 ? proxies : false;
+};
+
 /** Puts the parts together. It opens nothing itself, so tests can hand in their own. */
 export async function buildApp(parts: AppParts) {
-  const { trustedProxies } = parts.env;
   const app = Fastify({
     bodyLimit: 100_000,
     genReqId: () => randomUUID(),
-    trustProxy: trustedProxies.length > 0 ? trustedProxies : false,
+    trustProxy: trustOf(parts.env.trustedProxies),
     requestTimeout: REQUEST_IN,
     handlerTimeout: ANSWER_IN,
     http: { headersTimeout: HEADERS_IN, connectionsCheckingInterval: LOOK_EVERY },
