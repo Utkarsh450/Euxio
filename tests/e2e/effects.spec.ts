@@ -27,6 +27,7 @@ const all = [
   'jelly-text',
   'sequin-wall',
   'foggy-window',
+  'glass-keys',
   'jellyfish',
   'domino-ring',
   'paper-marbling',
@@ -546,6 +547,7 @@ test('the new canvases stand still for people who prefer less motion', async ({ 
     'soap-bubbles',
     'sequin-wall',
     'foggy-window',
+    'glass-keys',
     'jellyfish',
     'domino-ring',
     'paper-marbling',
@@ -889,3 +891,23 @@ test('jellyfish gather around a quiet hand and scatter from a click', async ({ p
   await page.mouse.up();
   await expect.poll(near, { timeout: 4000, intervals: [50] }).toBeLessThan(crowd / 2);
 });
+
+test(
+  'glass keys go down under a pointer and under their letter',
+  { tag: '@graphics' },
+  async ({ page }) => {
+    await open(page, 'glass-keys');
+    await page.getByRole('slider', { name: 'Speed' }).fill('0');
+    const canvas = live(page).locator('canvas.-z-1');
+    await page.mouse.move(1, 1);
+    await page.waitForTimeout(1500);
+    const rest = await picture(canvas);
+    await page.keyboard.down('u');
+    await page.waitForTimeout(120);
+    expect(await changeBetween(page, rest, await picture(canvas))).toBeGreaterThan(VISIBLE);
+    await page.keyboard.up('u');
+    await expect(live(page).getByText('1 press', { exact: true })).toBeVisible();
+    await live(page).getByRole('button', { name: 'Inbox, 3 unread' }).click();
+    await expect(live(page).getByText('2 presses')).toBeVisible();
+  },
+);

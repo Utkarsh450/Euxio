@@ -7,6 +7,9 @@ const loaders: Record<string, LoadDemo> = {
   jellyfish: async () => ({
     default: (await import('@/registry/components/jellyfish/jellyfish.demo')).JellyfishDemo,
   }),
+  'glass-keys': async () => ({
+    default: (await import('@/registry/components/glass-keys/glass-keys.demo')).GlassKeysDemo,
+  }),
   'domino-ring': async () => ({
     default: (await import('@/registry/components/domino-ring/domino-ring.demo')).DominoRingDemo,
   }),

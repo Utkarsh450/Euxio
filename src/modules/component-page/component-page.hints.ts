@@ -1,5 +1,6 @@
 /** What to do first. Many components rest until someone touches them. */
 export const hints: Readonly<Record<string, string>> = {
+  'glass-keys': 'Press a key, or type E, U, X, I, O and Space.',
   jellyfish: 'Hold still and they come to you, or click to startle them.',
   'domino-ring': 'Click any domino to tip it.',
   'paper-marbling': 'Move to comb the paint, click for a drop, or hold for rings.',

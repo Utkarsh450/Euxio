@@ -69,6 +69,7 @@ import { questionCardsMeta } from '@/registry/components/question-cards/question
 import { weatherCardMeta } from '@/registry/components/weather-card/weather-card.meta';
 import { jellyfishMeta } from '@/registry/components/jellyfish/jellyfish.meta';
 import { dominoRingMeta } from '@/registry/components/domino-ring/domino-ring.meta';
+import { glassKeysMeta } from '@/registry/components/glass-keys/glass-keys.meta';
 import { horizonGlowMeta } from '@/registry/components/horizon-glow/horizon-glow.meta';
 import { inkDriftMeta } from '@/registry/components/ink-drift/ink-drift.meta';
 import { lightCurtainMeta } from '@/registry/components/light-curtain/light-curtain.meta';
@@ -138,6 +139,7 @@ const listed = [
   { ...decodingTextMeta, group: 'components', height: 240 },
   { ...jellyTextMeta, group: 'components', height: 264 },
   { ...neonTextMeta, group: 'components', height: 264 },
+  { ...glassKeysMeta, group: 'components', height: 328 },
   { ...jellyfishMeta, group: 'components', height: 328 },
   { ...dominoRingMeta, group: 'components', height: 328 },
   { ...horizonGlowMeta, group: 'components', height: 328 },

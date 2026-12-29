@@ -7,6 +7,7 @@ const address = process.argv[2] ?? 'http://localhost:5180';
 /** These fill the card themselves, so they need no artwork behind them. */
 const backgrounds = new Set([
   'jellyfish',
+  'glass-keys',
   'domino-ring',
   'paper-marbling',
   'butterflies',
@@ -141,6 +142,7 @@ async function widgets(colorScheme, art) {
 
 /** These are about their movement, so they are caught in the act, on an empty page. */
 const moving = {
+  'glass-keys': [0.34, 0.3],
   jellyfish: [0.5, 0.45],
   'domino-ring': [0.3, 0.2, 'topple'],
   'horizon-glow': [0.5, 0.75, 'hold'],

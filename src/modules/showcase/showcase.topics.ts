@@ -27,6 +27,11 @@ const info: Readonly<Record<string, TopicInfo>> = {
   'decoding-text': { topic: 'text', keywords: 'scramble encrypted matrix headline', round: 5 },
   'word-flip': { topic: 'text', keywords: 'rotating words typewriter headline', round: 5 },
 
+  'glass-keys': {
+    topic: 'kinetic',
+    keywords: 'keyboard keycap refraction 3d button press shader webgl links hero',
+    round: 20,
+  },
   jellyfish: {
     topic: 'backgrounds',
     keywords: 'sea ocean water glow swim deep animal canvas hero',
