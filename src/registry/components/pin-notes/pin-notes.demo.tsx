@@ -5,7 +5,7 @@ import { pinNotesMeta } from './pin-notes.meta';
 import type { Pin } from './pin-notes.types';
 
 const colors = [
-  { value: '#2563eb', label: 'Blue', color: '#2563eb' },
+  { value: '#4873cd', label: 'Blue', color: '#4873cd' },
   { value: '#c2410c', label: 'Orange', color: '#c2410c' },
   { value: '#7c3aed', label: 'Violet', color: '#7c3aed' },
   { value: '#0f766e', label: 'Teal', color: '#0f766e' },

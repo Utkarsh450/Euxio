@@ -12,13 +12,13 @@ const looks = [
 ] as const;
 type Look = (typeof looks)[number]['value'];
 const palettes = {
-  fire: ['#f5a300', '#ff7a1a', '#e5383b', '#1f6bff', '#00a3a3'],
-  sea: ['#8ef0ff', '#00c2d1', '#1f6bff', '#0a3fd6'],
+  fire: ['#f5a300', '#ff7a1a', '#e5383b', '#4d7cdc', '#00a3a3'],
+  sea: ['#8ef0ff', '#00c2d1', '#4d7cdc', '#2f56b0'],
   meadow: ['#ffe14d', '#9bdc28', '#12a150', '#00a3a3'],
 } as const;
 
 const people = [
-  { name: 'M', color: '#1f6bff' },
+  { name: 'M', color: '#4d7cdc' },
   { name: 'L', color: '#c94f00' },
   { name: 'A', color: '#0b7a3b' },
 ];

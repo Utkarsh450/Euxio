@@ -10,7 +10,7 @@ const first = [
     id: 'inbox',
     label: 'New tickets',
     done: '12 found',
-    icon: <Inbox className="text-[#1f6bff]" />,
+    icon: <Inbox className="text-[#4d7cdc]" />,
     x: 14,
     y: 46,
   },
@@ -66,7 +66,7 @@ const links = [
 /** Which steps run at the same time, one group after the other. */
 const groups = [['inbox'], ['read', 'sort'], ['write'], ['send', 'tell']];
 const colors = [
-  { value: '#1f6bff', label: 'Blue', color: '#1f6bff' },
+  { value: '#4d7cdc', label: 'Blue', color: '#4d7cdc' },
   { value: '#12a150', label: 'Green', color: '#12a150' },
   { value: '#e8437f', label: 'Pink', color: '#e8437f' },
   { value: '#ff7a1a', label: 'Orange', color: '#ff7a1a' },

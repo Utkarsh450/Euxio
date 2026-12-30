@@ -18,7 +18,7 @@ const bad = 'text-red-700 dark:text-red-300';
 
 export const statusColors = {
   queued: 'text-muted-foreground',
-  running: 'text-blue-700 dark:text-blue-300',
+  running: 'text-[#33579f] dark:text-[#b8ccf8]',
   waiting: 'text-amber-800 dark:text-amber-300',
   done: good,
   failed: bad,
@@ -31,7 +31,7 @@ export const statusColors = {
 /** The same color, very light, behind the word. */
 export const statusTints = {
   queued: 'bg-foreground/6',
-  running: 'bg-blue-500/12',
+  running: 'bg-[#4d7cdc]/12',
   waiting: 'bg-amber-500/16',
   done: 'bg-emerald-500/12',
   failed: 'bg-red-500/10',

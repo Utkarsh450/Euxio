@@ -5,7 +5,7 @@ import { dotSeaMeta } from './dot-sea.meta';
 
 const palettes = [
   { value: 'orange', label: 'Orange', color: '#ff6a1f' },
-  { value: 'blue', label: 'Blue', color: '#0a84ff' },
+  { value: 'blue', label: 'Blue', color: '#4d7cdc' },
   { value: 'green', label: 'Green', color: '#1fb454' },
   { value: 'pink', label: 'Pink', color: '#ff3d81' },
 ] as const;

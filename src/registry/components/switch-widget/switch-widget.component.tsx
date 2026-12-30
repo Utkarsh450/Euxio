@@ -33,7 +33,10 @@ export function SwitchWidget({
         />
         <span
           aria-hidden
-          style={{ backgroundColor: on ? '#0a84ff' : '#74747a' }}
+          style={{
+            backgroundColor: on ? '#4d7cdc' : '#74747a',
+            boxShadow: on ? '0 0 16px -1px rgb(77 124 220 / 0.7)' : 'none',
+          }}
           className={styles.icon}
         >
           {icon}

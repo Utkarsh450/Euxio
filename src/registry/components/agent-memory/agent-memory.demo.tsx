@@ -10,7 +10,7 @@ const usual: readonly MemoryItem[] = [
     id: 'reports',
     text: 'Reports go to Ines on Mondays, before 10',
     from: 'Chat · 3 Dec',
-    icon: <MessageSquare aria-hidden className="text-[#1f6bff]" />,
+    icon: <MessageSquare aria-hidden className="text-[#4d7cdc]" />,
   },
   {
     id: 'currency',
@@ -22,7 +22,7 @@ const usual: readonly MemoryItem[] = [
     id: 'names',
     text: 'Branches are named after the ticket, like BIL-204',
     from: 'Chat · today',
-    icon: <MessageSquare aria-hidden className="text-[#1f6bff]" />,
+    icon: <MessageSquare aria-hidden className="text-[#4d7cdc]" />,
     isNew: true,
   },
   {

@@ -23,7 +23,7 @@ export const agentFleetStyles = {
   need: 'min-w-0 grow line-clamp-2 text-foreground wrap-anywhere',
   time: 'shrink-0 tabular-nums',
   track: 'mt-1 block h-0.5 overflow-hidden rounded-full bg-foreground/8',
-  bar: 'block size-full origin-left rounded-full bg-blue-600 transition-transform duration-300 ease-out motion-reduce:transition-none dark:bg-blue-400',
+  bar: 'block size-full origin-left rounded-full bg-[#3a62b8] transition-transform duration-300 ease-out motion-reduce:transition-none dark:bg-[#8fb0f2]',
   /* The place stays when there is no button, so the words do not move. */
   tools: 'flex w-7 shrink-0',
   tool: 'relative flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground outline-none transition-[color,background-color,opacity] duration-150 before:absolute before:-inset-y-2 before:-right-1 before:left-0 hover:bg-foreground/6 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring *:[svg]:size-3.5',

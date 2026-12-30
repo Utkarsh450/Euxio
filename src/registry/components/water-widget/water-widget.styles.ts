@@ -5,7 +5,7 @@ export const waterWidgetStyles = {
   water: 'absolute inset-x-0 top-0 h-full',
   wave: 'absolute top-0 left-0 h-[120%] w-[200%]',
   back: 'fill-[#64b5ff] opacity-55',
-  front: 'fill-(--widget-tint-fill,#0b72e0)',
+  front: 'fill-(--widget-tint-fill,#4873cd)',
   words: 'absolute inset-x-0 top-7 flex flex-col items-center',
   label: 'text-[10px] tracking-[0.06em] uppercase opacity-85',
   amount: 'mt-1 flex text-[26px] leading-none font-medium tracking-[-0.022em]',

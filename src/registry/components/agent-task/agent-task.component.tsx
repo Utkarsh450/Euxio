@@ -21,7 +21,7 @@ export function AgentTask({
   priority,
   runtime,
   icon = <Hexagon aria-hidden className="fill-current/30" />,
-  color = '#3b82f6',
+  color = '#4d7cdc',
   actions,
   onRetry,
   open: openProp,

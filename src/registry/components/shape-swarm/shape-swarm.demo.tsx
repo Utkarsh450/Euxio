@@ -19,7 +19,7 @@ const looks = [
 ] as const;
 type Look = (typeof looks)[number]['value'];
 const palettes = {
-  dusk: ['#1f6bff', '#e8437f', '#ffae34'],
+  dusk: ['#4d7cdc', '#e8437f', '#ffae34'],
   reef: ['#0a4fe0', '#00b3b3', '#7bd934'],
   candy: ['#8b3dff', '#ff4fa3', '#ff8a5c'],
 } as const;

@@ -8,7 +8,7 @@ import type { LiveRun } from './live-runs.types';
 
 const scout: AgentIdentity = { id: 'scout', name: 'Scout', color: '#0b7f7f' };
 const writer: AgentIdentity = { id: 'writer', name: 'Writer', color: '#c2316a' };
-const builder: AgentIdentity = { id: 'builder', name: 'Builder', color: '#1f5fe0' };
+const builder: AgentIdentity = { id: 'builder', name: 'Builder', color: '#3a62b8' };
 
 /** What a run does, and until which second. */
 type Part = readonly [until: number, activity: PixelActivity, note: string];

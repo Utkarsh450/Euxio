@@ -2,7 +2,7 @@ import { agentCard } from '@/registry/core/agent-status';
 
 /** `--lens` is the color of the frame. Change it with a class or a style. */
 export const typeLensStyles = {
-  root: 'w-full max-w-sm text-[0.8125rem] leading-5 [--lens:#2563eb]',
+  root: 'w-full max-w-sm text-[0.8125rem] leading-5 [--lens:#4873cd]',
   frame: 'relative',
   layer: 'pointer-events-none absolute inset-0',
   part: 'pointer-events-auto absolute cursor-help rounded-sm outline-none focus-visible:ring-3 focus-visible:ring-(--lens)/60 focus-visible:ring-offset-4 focus-visible:ring-offset-transparent',

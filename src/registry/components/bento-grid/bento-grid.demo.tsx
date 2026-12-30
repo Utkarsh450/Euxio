@@ -43,7 +43,7 @@ const tiles = [
     id: 'ferry',
     title: 'Last ferry 21:40',
     text: 'It leaves on the minute. The next one goes at six in the morning.',
-    className: 'bg-[#1450d2] text-white',
+    className: 'bg-[#4873cd] text-white',
   },
   {
     id: 'peak',

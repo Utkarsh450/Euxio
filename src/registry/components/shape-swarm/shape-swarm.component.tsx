@@ -5,7 +5,7 @@ import { cn } from '@/registry/core/utils';
 import { createShapeSwarm } from './shape-swarm.engine';
 import type { ShapeSwarmProps } from './shape-swarm.types';
 
-const dusk: ShaderColors = ['#1f6bff', '#e8437f', '#ffae34'];
+const dusk: ShaderColors = ['#4d7cdc', '#e8437f', '#ffae34'];
 
 /** Grains that build a shape. Give it another one, and they fly over and build that. */
 export function ShapeSwarm({

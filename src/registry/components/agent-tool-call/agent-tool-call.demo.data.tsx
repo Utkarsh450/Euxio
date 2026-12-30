@@ -14,7 +14,7 @@ const usual: readonly Tool[] = [
     id: 'search',
     name: 'search_web',
     summary: 'Look for team plans under $20',
-    icon: <Search className="text-blue-600 dark:text-blue-400" />,
+    icon: <Search className="text-[#3a62b8] dark:text-[#8fb0f2]" />,
     input: { query: 'crm team pricing', limit: 3, after: '2026-01-01' },
     output: [
       { title: 'Northwind pricing', price: 12 },
@@ -49,7 +49,7 @@ const long: readonly Tool[] = [
     name: 'company_knowledge_base__search_documents_with_filters_v2',
     summary:
       'Look through every contract, invoice and message of the last four years for places that mention a price change without a date',
-    icon: <Search className="text-blue-600 dark:text-blue-400" />,
+    icon: <Search className="text-[#3a62b8] dark:text-[#8fb0f2]" />,
     input: {
       path: '/Volumes/Shared/Legal/Contracts/2021-2024/Final/Final-2/really-final-please-use-this-one.pdf',
       question: 'Which contracts change the price, by how much, and who agreed to it? '.repeat(4),

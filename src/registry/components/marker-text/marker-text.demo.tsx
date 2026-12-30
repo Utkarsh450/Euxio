@@ -22,7 +22,7 @@ export function MarkerTextDemo() {
           an afternoon
         </MarkerText>{' '}
         with code that is{' '}
-        <MarkerText look="circle" delay={0.9} color="#1f6bff">
+        <MarkerText look="circle" delay={0.9} color="#4d7cdc">
           really yours
         </MarkerText>
       </p>

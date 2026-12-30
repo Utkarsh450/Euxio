@@ -159,6 +159,17 @@ async function widgets(colorScheme, art) {
 
 /** These are about their movement, so they are caught in the act, on an empty page. */
 const moving = {
+  'cohort-chart': [0.02, 0.05],
+  'command-menu': [0.02, 0.05],
+  'contour-map': [0.5, 0.5],
+  'dot-sea': [0.5, 0.5],
+  kaleidoscope: [0.5, 0.5],
+  'light-curtain': [0.5, 0.5],
+  'paper-plane': [0.02, 0.05],
+  'question-cards': [0.02, 0.05],
+  'sankey-chart': [0.02, 0.05],
+  'switch-widget': [0.02, 0.05],
+  'water-widget': [0.02, 0.05],
   'standing-cards': [0.42, 0.45],
   'card-fan': [0.5, 0.5],
   'bent-wall': [0.5, 0.5],

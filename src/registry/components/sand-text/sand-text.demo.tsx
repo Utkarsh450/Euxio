@@ -6,13 +6,13 @@ import { sandTextMeta } from './sand-text.meta';
 const words = ['Drift', 'Dunes', 'Desert'];
 const palettes = [
   { value: 'ember', label: 'Ember', color: 'linear-gradient(90deg,#ff3d6e,#ff8a1f)' },
-  { value: 'sea', label: 'Sea', color: 'linear-gradient(90deg,#0a84ff,#1fc7b6)' },
+  { value: 'sea', label: 'Sea', color: 'linear-gradient(90deg,#4d7cdc,#1fc7b6)' },
   { value: 'text', label: 'Text color', color: 'var(--foreground)' },
 ] as const;
 type Palette = (typeof palettes)[number]['value'];
 const colors: Readonly<Record<Palette, readonly string[] | undefined>> = {
   ember: ['#ff3d6e', '#ff5a4a', '#ff7432', '#ff8a1f'],
-  sea: ['#0a84ff', '#119be8', '#18b1cf', '#1fc7b6'],
+  sea: ['#4d7cdc', '#119be8', '#18b1cf', '#1fc7b6'],
   text: undefined,
 };
 

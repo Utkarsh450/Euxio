@@ -11,7 +11,7 @@ export const cohortChartStyles = {
   line: 'fill-none stroke-muted-foreground/30 stroke-[1.25px] transition-[stroke] duration-200 [stroke-linejoin:round]',
   average: 'fill-none stroke-muted-foreground stroke-[1.5px] [stroke-dasharray:4_4]',
   chosen:
-    'fill-none stroke-blue-600 stroke-[2.5px] [stroke-linecap:round] [stroke-linejoin:round] dark:stroke-blue-400',
+    'fill-none stroke-[#3a62b8] stroke-[2.5px] [stroke-linecap:round] [stroke-linejoin:round] dark:stroke-[#8fb0f2]',
   guide: 'absolute inset-y-0 w-px bg-foreground/25',
   corner: 'p-0 text-left font-normal text-muted-foreground',
   people: 'p-0 pr-1.5 text-right font-normal text-muted-foreground',
@@ -29,10 +29,10 @@ export const cohortChartStyles = {
 
 /** From few to many. Every pair of colors is readable, in light and in dark mode. */
 export const heat = [
-  'bg-blue-50 text-blue-950 dark:bg-blue-950/60 dark:text-blue-100',
-  'bg-blue-100 text-blue-950 dark:bg-blue-950 dark:text-blue-100',
-  'bg-blue-200 text-blue-950 dark:bg-blue-900 dark:text-blue-50',
-  'bg-blue-300 text-blue-950 dark:bg-blue-800 dark:text-white',
-  'bg-blue-600 text-white dark:bg-blue-600 dark:text-white',
-  'bg-blue-800 text-white dark:bg-blue-300 dark:text-blue-950',
+  'bg-[#f0f4fe] text-[#152648] dark:bg-[#152648]/60 dark:text-[#e2eafc]',
+  'bg-[#e2eafc] text-[#152648] dark:bg-[#152648] dark:text-[#e2eafc]',
+  'bg-[#d0defa] text-[#152648] dark:bg-[#1d3463] dark:text-[#f0f4fe]',
+  'bg-[#b8ccf8] text-[#152648] dark:bg-[#274580] dark:text-white',
+  'bg-[#3a62b8] text-white dark:bg-[#3a62b8] dark:text-white',
+  'bg-[#274580] text-white dark:bg-[#b8ccf8] dark:text-[#152648]',
 ] as const;

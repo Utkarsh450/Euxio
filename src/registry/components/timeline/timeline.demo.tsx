@@ -4,7 +4,7 @@ import { Timeline } from './timeline.component';
 import { timelineMeta } from './timeline.meta';
 
 const colors = [
-  { value: '#1f6bff', label: 'Blue', color: '#1f6bff' },
+  { value: '#4d7cdc', label: 'Blue', color: '#4d7cdc' },
   { value: '#12a150', label: 'Green', color: '#12a150' },
   { value: '#ff7a1a', label: 'Orange', color: '#ff7a1a' },
 ] as const;
@@ -48,7 +48,7 @@ const items = [
 ];
 
 export function TimelineDemo() {
-  const [color, setColor] = useState<Color>('#1f6bff');
+  const [color, setColor] = useState<Color>('#4d7cdc');
   const box = useRef<HTMLElement>(null);
   return (
     <DemoStage

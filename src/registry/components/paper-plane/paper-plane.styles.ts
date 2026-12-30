@@ -13,13 +13,13 @@ export const paperPlaneStyles = {
   form: 'flex flex-col px-5 pt-4 pb-4 text-[#2b2a27]',
   label: 'text-sm font-semibold',
   field:
-    'mt-1 min-h-0 w-full grow resize-none bg-[repeating-linear-gradient(transparent_0_27px,#dcd5c4_27px_28px)] bg-local text-base leading-7 outline-none placeholder:text-[#78725f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2456d6]',
+    'mt-1 min-h-0 w-full grow resize-none bg-[repeating-linear-gradient(transparent_0_27px,#dcd5c4_27px_28px)] bg-local text-base leading-7 outline-none placeholder:text-[#78725f] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4873cd]',
   foot: 'mt-3 flex min-h-11 items-center justify-between gap-3',
   error: 'text-sm text-[#b3261e]',
-  send: 'ml-auto flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[#2456d6] px-4.5 text-sm font-medium text-white outline-none transition hover:bg-[#1c48b8] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#2456d6] active:scale-97',
+  send: 'ml-auto flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[#4873cd] px-4.5 text-sm font-medium text-white outline-none transition hover:bg-[#3f68bd] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#4873cd] active:scale-97',
   sendIcon: 'size-4',
   sent: 'flex flex-col items-center justify-center text-center duration-300',
-  check: 'mb-3 flex size-11 items-center justify-center rounded-full bg-[#2456d6] text-white',
+  check: 'mb-3 flex size-11 items-center justify-center rounded-full bg-[#4873cd] text-white',
   sentTitle: 'font-semibold',
   sentText: 'mt-0.5 text-sm text-muted-foreground',
   again:

@@ -17,14 +17,14 @@ export const agentComposerStyles = {
   fileTools: 'flex shrink-0 items-center',
   fileTool: `${tool} size-6 rounded-md *:[svg]:size-3.5`,
   track: 'absolute inset-x-0 bottom-0 h-0.5 bg-foreground/8',
-  bar: 'size-full origin-left bg-blue-600 transition-transform duration-200 ease-out motion-reduce:transition-none dark:bg-blue-400',
+  bar: 'size-full origin-left bg-[#3a62b8] transition-transform duration-200 ease-out motion-reduce:transition-none dark:bg-[#8fb0f2]',
   /* The text grows with what is written, and then scrolls. */
   scroll: 'max-h-44 overflow-y-auto overscroll-contain',
   field: 'grid',
   /* Both lie on each other, so they must break their lines at the same places. */
   text: 'col-start-1 row-start-1 min-h-16 w-full min-w-0 px-3.5 pt-3 pb-1.5 font-[inherit] text-sm leading-5.5 whitespace-pre-wrap wrap-anywhere pointer-coarse:text-base pointer-coarse:leading-6',
   mirror: 'pointer-events-none text-transparent select-none',
-  mention: 'rounded-[0.25rem] bg-blue-500/14 dark:bg-blue-400/22',
+  mention: 'rounded-[0.25rem] bg-[#4d7cdc]/14 dark:bg-[#8fb0f2]/22',
   textarea:
     'block resize-none overflow-hidden bg-transparent outline-none placeholder:text-muted-foreground',
   error:

@@ -11,7 +11,7 @@ const looks = [
 ] as const;
 type Look = (typeof looks)[number]['value'];
 const liquids = {
-  blue: { color: '#1450d2', ink: '#ffffff' },
+  blue: { color: '#4873cd', ink: '#ffffff' },
   lime: { color: '#c8f031', ink: '#17200a' },
   coral: { color: '#ff6b4a', ink: '#2a0a02' },
 } as const;

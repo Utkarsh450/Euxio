@@ -21,7 +21,7 @@ export const pausePlanStyles = {
     'absolute inset-0 rounded-full bg-card shadow-[0_0_0_1px_rgb(0_0_0/0.05),0_1px_2px_rgb(0_0_0/0.1),0_3px_6px_-2px_rgb(0_0_0/0.08)] dark:bg-foreground/12 dark:shadow-none',
   months: 'mt-3 grid auto-cols-fr grid-flow-col gap-1 rounded-2xl bg-muted p-1.5',
   month:
-    'flex flex-col items-center gap-0.5 rounded-xl py-2 text-[0.8125rem] leading-5 text-muted-foreground tabular-nums transition-colors duration-250 data-[state=next]:bg-[#1f6bff] data-[state=next]:text-white data-[state=skipped]:line-through data-[state=skipped]:decoration-foreground/30',
+    'flex flex-col items-center gap-0.5 rounded-xl py-2 text-[0.8125rem] leading-5 text-muted-foreground tabular-nums transition-[background-color,box-shadow,color] duration-250 data-[state=next]:bg-[#4873cd] data-[state=next]:shadow-[0_0_18px_-1px_rgb(77_124_220/0.7)] data-[state=next]:text-white data-[state=skipped]:line-through data-[state=skipped]:decoration-foreground/30',
   monthName: 'font-medium',
   saving: 'mt-3 text-muted-foreground',
   actions: 'mt-5 flex justify-end gap-2',

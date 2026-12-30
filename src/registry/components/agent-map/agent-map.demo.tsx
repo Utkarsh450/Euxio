@@ -89,7 +89,7 @@ export function AgentMapDemo() {
                   ...agent('lead'),
                   label: 'Planner',
                   role: 'Claude Opus 5.6',
-                  icon: <Compass className="text-[#1f6bff]" />,
+                  icon: <Compass className="text-[#4d7cdc]" />,
                 },
               ],
             },
@@ -135,7 +135,7 @@ export function AgentMapDemo() {
                   id: 'web',
                   label: 'Web',
                   role: '12 suppliers',
-                  icon: <Globe className="text-[#1f6bff]" />,
+                  icon: <Globe className="text-[#4d7cdc]" />,
                 },
                 {
                   id: 'mail',

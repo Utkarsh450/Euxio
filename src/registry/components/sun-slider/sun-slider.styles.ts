@@ -11,9 +11,9 @@ export const sunSliderStyles = {
   /* The whole curve is the slider. */
   input: 'absolute inset-0 m-0 size-full cursor-grab touch-pan-y opacity-0 active:cursor-grabbing',
   horizon: 'stroke-border',
-  day: 'fill-none stroke-[#1f6bff] stroke-[2.5]',
+  day: 'fill-none stroke-[#4d7cdc] stroke-[2.5] drop-shadow-[0_0_5px_rgb(77_124_220/0.7)]',
   /* The part of the day that is over. */
-  light: 'fill-[#1f6bff]/14 stroke-none',
+  light: 'fill-[#4d7cdc]/14 stroke-none',
   night: 'fill-none stroke-foreground/22 stroke-2',
   tick: 'stroke-foreground/25',
   plumb: 'stroke-foreground/25',

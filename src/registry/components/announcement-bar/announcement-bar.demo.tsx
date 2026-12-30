@@ -5,11 +5,11 @@ import { announcementBarMeta } from './announcement-bar.meta';
 
 const looks = [
   { value: 'ink', label: 'Ink', color: 'var(--foreground)' },
-  { value: 'blue', label: 'Blue', color: '#1450d2' },
+  { value: 'blue', label: 'Blue', color: '#4873cd' },
   { value: 'lime', label: 'Lime', color: '#c8f031' },
 ] as const;
 type Look = (typeof looks)[number]['value'];
-const classes = { ink: '', blue: 'bg-[#1450d2] text-white', lime: 'bg-[#c8f031] text-[#17200a]' };
+const classes = { ink: '', blue: 'bg-[#4873cd] text-white', lime: 'bg-[#c8f031] text-[#17200a]' };
 
 const messages = [
   {
