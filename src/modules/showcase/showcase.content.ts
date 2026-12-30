@@ -73,10 +73,8 @@ import { weatherCardMeta } from '@/registry/components/weather-card/weather-card
 import { jellyfishMeta } from '@/registry/components/jellyfish/jellyfish.meta';
 import { dominoRingMeta } from '@/registry/components/domino-ring/domino-ring.meta';
 import { voiceThreadsMeta } from '@/registry/components/voice-threads/voice-threads.meta';
-import { blackHoleMeta } from '@/registry/components/black-hole/black-hole.meta';
 import { burnAwayMeta } from '@/registry/components/burn-away/burn-away.meta';
 import { shapeSwarmMeta } from '@/registry/components/shape-swarm/shape-swarm.meta';
-import { plasmaBallMeta } from '@/registry/components/plasma-ball/plasma-ball.meta';
 import { dotWaveMeta } from '@/registry/components/dot-wave/dot-wave.meta';
 import { twoFactorMeta } from '@/registry/components/two-factor/two-factor.meta';
 import { tearTicketMeta } from '@/registry/components/tear-ticket/tear-ticket.meta';
@@ -145,10 +143,8 @@ const listed = [
   { ...fireworksMeta, group: 'components', height: 328 },
   { ...silkRibbonsMeta, group: 'components', height: 328 },
   { ...voiceThreadsMeta, group: 'components', height: 328 },
-  { ...blackHoleMeta, group: 'components', height: 400 },
   { ...burnAwayMeta, group: 'components', height: 400 },
   { ...shapeSwarmMeta, group: 'components', height: 400 },
-  { ...plasmaBallMeta, group: 'components', height: 400 },
   { ...dotWaveMeta, group: 'components', height: 440 },
   { ...twoFactorMeta, group: 'components', height: 460 },
   { ...tearTicketMeta, group: 'components', height: 520 },

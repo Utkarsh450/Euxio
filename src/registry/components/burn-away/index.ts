@@ -1,2 +1,2 @@
 export { BurnAway } from './burn-away.component';
-export type { BurnAwayProps } from './burn-away.types';
+export type { BurnAwayProps, BurnPicture } from './burn-away.types';

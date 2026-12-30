@@ -1,40 +1,14 @@
-import { animate, useMotionValue, useReducedMotion, type MotionValue } from 'motion/react';
+import { animate, useMotionValue, useReducedMotion } from 'motion/react';
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
-import type { TurnPicture } from './picture-turn.types';
+import type { BurnAwayProps } from './burn-away.types';
 
-interface Options {
-  pictures: readonly TurnPicture[];
-  /** Seconds until the old picture is gone. */
-  leaves: number;
-  /** Seconds the new one takes to arrive. At 0 it already lies below the old one. */
-  arrives: number;
-  onTurn?: ((index: number) => void) | undefined;
-}
+type Options = Required<Pick<BurnAwayProps, 'pictures' | 'duration'>> & {
+  onTurn: BurnAwayProps['onTurn'] | undefined;
+};
+type Phase = 'rests' | 'burns' | 'waits';
 
-type Phase = 'rests' | 'leaves' | 'waits' | 'arrives';
-
-type Curve = [number, number, number, number];
-/** What only covers the next picture starts at once. What has to make room for it gathers speed. */
-const curves = {
-  uncovers: [0.3, 0.25, 0.7, 0.85],
-  leaves: [0.45, 0, 0.75, 0.6],
-  arrives: [0.16, 1, 0.3, 1],
-} satisfies Record<string, Curve>;
-
-const run = (
-  gone: MotionValue<number>,
-  curve: keyof typeof curves,
-  duration: number,
-  done: () => void,
-) =>
-  animate(gone, curve === 'arrives' ? 0 : 1, {
-    duration,
-    ease: curves[curve],
-    onComplete: done,
-  });
-
-/** Changes a picture for the next one while a shader takes the old one apart. `gone` goes from 0 to 1. */
-export function usePictureTurn({ pictures, leaves, arrives, onTurn }: Options) {
+/** Burns a picture, with the next one below it. `gone` goes from 0 to 1. */
+export function useBurnAway({ pictures, duration, onTurn }: Options) {
   const still = useReducedMotion() ?? false;
   const [index, setIndex] = useState(0);
   const [below, setBelow] = useState(1);
@@ -69,16 +43,9 @@ export function usePictureTurn({ pictures, leaves, arrives, onTurn }: Options) {
     setReady(true);
     if (phase.current !== 'waits') return;
     setBelow(index + 1);
-    if (arrives === 0) {
-      gone.set(0);
-      phase.current = 'rests';
-      return;
-    }
-    phase.current = 'arrives';
-    running.current = run(gone, 'arrives', arrives, () => {
-      phase.current = 'rests';
-    });
-  }, [index, arrives, gone]);
+    gone.set(0);
+    phase.current = 'rests';
+  }, [index, gone]);
 
   const swap = () => {
     const following = (index + 1) % pictures.length;
@@ -95,8 +62,7 @@ export function usePictureTurn({ pictures, leaves, arrives, onTurn }: Options) {
     fromY,
     onPicture,
     turn: (event: MouseEvent<HTMLElement>) => {
-      // One that is still arriving may leave again at once.
-      if (pictures.length < 2 || phase.current === 'leaves' || phase.current === 'waits') return;
+      if (pictures.length < 2 || phase.current !== 'rests') return;
       const plain = refused.current === next;
       if (!ready || still || plain) {
         if (plain) setReady(false);
@@ -108,11 +74,14 @@ export function usePictureTurn({ pictures, leaves, arrives, onTurn }: Options) {
       const keyboard = event.detail === 0;
       fromX.set(keyboard ? 0 : (event.clientX - box.left - box.width / 2) / box.height);
       fromY.set(keyboard ? 0 : (box.top + box.height / 2 - event.clientY) / box.height);
-      phase.current = 'leaves';
-      running.current?.stop();
-      running.current = run(gone, arrives === 0 ? 'uncovers' : 'leaves', leaves, () => {
-        phase.current = 'waits';
-        swap();
+      phase.current = 'burns';
+      running.current = animate(gone, 1, {
+        duration,
+        ease: [0.3, 0.25, 0.7, 0.85],
+        onComplete: () => {
+          phase.current = 'waits';
+          swap();
+        },
       });
     },
   };

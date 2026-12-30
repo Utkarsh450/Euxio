@@ -37,11 +37,6 @@ const info: Readonly<Record<string, TopicInfo>> = {
     keywords: 'ai agent assistant orb microphone speech audio wave listening',
     round: 24,
   },
-  'black-hole': {
-    topic: 'kinetic',
-    keywords: 'space gravity lens photo gallery bend swallow interstellar webgl shader',
-    round: 27,
-  },
   'burn-away': {
     topic: 'kinetic',
     keywords: 'fire flame photo gallery burn reveal ash ember transition webgl shader',
@@ -50,11 +45,6 @@ const info: Readonly<Record<string, TopicInfo>> = {
   'shape-swarm': {
     topic: 'kinetic',
     keywords: 'particles morph 3d points dots swarm sphere heart webgl',
-    round: 27,
-  },
-  'plasma-ball': {
-    topic: 'kinetic',
-    keywords: 'lightning electricity tesla glass globe energy webgl shader',
     round: 27,
   },
   'dot-wave': {

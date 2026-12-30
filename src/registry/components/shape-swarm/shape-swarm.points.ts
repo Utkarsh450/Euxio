@@ -32,9 +32,10 @@ void main() {
   float far = length(gl_PointCoord - 0.5) * 2.0;
   float solid = smoothstep(1.0, 0.35, far);
   float light = solid * vLight;
-  /* On a dark page light adds up. On a light one the grains cover each other. */
+  /* A grain is never brighter than it is solid, or Chrome shows nothing of it on some graphics cards. */
+  float bright = max(vColor.r, max(vColor.g, vColor.b));
   light = mix(min(light * 1.5, 1.0), light, uDark);
-  result = vec4(vColor * light, light * (1.0 - uDark));
+  result = vec4(vColor * light, light * mix(1.0, bright, uDark));
 }`;
 
 function link(gl: WebGL2RenderingContext) {
@@ -92,12 +93,13 @@ export function createPoints(gl: WebGL2RenderingContext, lucks: Float32Array) {
   const speeds = attribute('aSpeed', 3);
   attribute('aLuck', 1)(lucks);
   gl.enable(gl.BLEND);
-  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
   return (at: Float32Array, speed: Float32Array, look: Look) => {
     gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
+    // On a dark page light adds up. On a light one the grains cover each other.
+    gl.blendFunc(gl.ONE, look.dark ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
     places(at);
     speeds(speed);
     gl.uniformMatrix3fv(uniforms.turn, false, look.turn);

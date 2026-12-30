@@ -200,10 +200,8 @@ const moving = {
   'tear-ticket': [0.05, 0.05],
   'picture-drop': [0.05, 0.05],
   'dot-wave': [0.05, 0.05],
-  'black-hole': [0.56, 0.42],
   'burn-away': [0.44, 0.6, 'tap'],
   'shape-swarm': [0.03, 0.05],
-  'plasma-ball': [0.6, 0.34, 'hold'],
 };
 /** What has to be done first to see what these are about. */
 const scenes = {
