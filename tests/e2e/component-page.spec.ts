@@ -20,7 +20,7 @@ for (const width of [360, 768, 1024, 1280, 1920]) {
       await showTheme(page, colorScheme);
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.setViewportSize({ width, height: 900 });
-      await page.goto('/components/');
+      await page.goto('/components/decoding-text/');
       await page.getByRole('button', { name: 'Decline' }).click();
       await expect(stage(page).getByRole('button', { name: 'Next line' })).toBeVisible();
       await expect(page.getByRole('table')).toBeVisible();
@@ -107,7 +107,7 @@ test('downloads only the demo that is open, and the next one when you point at i
     const name = /assets\/([\w-]+)\.demo-/.exec(request.url())?.[1];
     if (name) demos.push(name);
   });
-  await page.goto('/components/', { waitUntil: 'networkidle' });
+  await page.goto('/components/decoding-text/', { waitUntil: 'networkidle' });
   expect(demos).toEqual(['decoding-text']);
   await nav(page).getByRole('link', { name: /^Dock/ }).hover();
   await expect.poll(() => demos).toEqual(['decoding-text', 'dock']);

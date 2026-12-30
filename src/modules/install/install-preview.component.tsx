@@ -1,12 +1,10 @@
 import { ArrowUpRight, CodeXml, Eye } from 'lucide-react';
 import { useId, useState } from 'react';
 import { SeasonCap } from '@/modules/seasons';
-import { SlideToConfirm } from '@/registry/components/slide-to-confirm';
+import { InstallSlider } from './install-slider.component';
 import { featured, palettes, usageCode } from './install.content';
 import { installStyles as styles, paletteBackground } from './install.styles';
 import type { PaletteName } from './install.types';
-
-const pretendToPay = () => new Promise<void>((resolve) => setTimeout(resolve, 1200));
 
 export function InstallPreview() {
   const group = useId();
@@ -34,13 +32,7 @@ export function InstallPreview() {
             <code>{usageCode}</code>
           </pre>
         ) : (
-          <SlideToConfirm
-            label="Slide to pay $80"
-            pendingLabel="Paying"
-            successLabel="Paid"
-            resetAfter={2200}
-            onConfirm={pretendToPay}
-          />
+          <InstallSlider />
         )}
       </div>
       <div className={styles.bar}>
