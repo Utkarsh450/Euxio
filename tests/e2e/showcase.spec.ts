@@ -222,5 +222,8 @@ test('both types fit on a small phone', async ({ page }) => {
   await tabs.first().scrollIntoViewIfNeeded();
   await expect(tabs).toHaveCount(2);
   for (const tab of await tabs.all()) await expect(tab).toBeInViewport({ ratio: 0.99 });
-  expect((await new AxeBuilder({ page }).include('#showcase').analyze()).violations).toEqual([]);
+  // The previews fade in when they are seen. Halfway through, their contrast says nothing.
+  await expect
+    .poll(async () => (await new AxeBuilder({ page }).include('#showcase').analyze()).violations)
+    .toEqual([]);
 });

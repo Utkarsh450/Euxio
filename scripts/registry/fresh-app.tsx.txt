@@ -36,6 +36,10 @@ import { AgentTask } from '@/components/agent-task';
 import { Jellyfish } from '@/components/jellyfish';
 import { DominoRing } from '@/components/domino-ring';
 import { VoiceThreads } from '@/components/voice-threads';
+import { BlackHole } from '@/components/black-hole';
+import { BurnAway } from '@/components/burn-away';
+import { ShapeSwarm } from '@/components/shape-swarm';
+import { PlasmaBall } from '@/components/plasma-ball';
 import { DotWave } from '@/components/dot-wave';
 import { TwoFactor } from '@/components/two-factor';
 import { TearTicket } from '@/components/tear-ticket';
@@ -246,6 +250,10 @@ export function App() {
       <DominoRing className="h-40">Hello</DominoRing>
       <StandingCards label="Row" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
       <VoiceThreads state="listening" level={() => 0.5} />
+      <BlackHole className="h-40" mass={1.2} pictures={[{ src: '/a.webp', alt: 'A' }]} />
+      <BurnAway className="h-40" ragged={0.5} pictures={[{ src: '/a.webp', alt: 'A' }]} />
+      <ShapeSwarm className="h-40" shape="heart" count={2000} />
+      <PlasmaBall className="h-40" bolts={4} />
       <DotWave state="a">Hello</DotWave>
       <TwoFactor setupUrl="otpauth://totp/a?secret=JBSWY3DP" onVerify={() => {}} />
       <TearTicket

@@ -16,6 +16,6 @@ export interface ShaderSettings {
   picture?: string | undefined;
   colors: ShaderColors;
   speed: number;
-  /** Numbers the fragment shader reads, by the name of their uniform. */
-  values: Readonly<Record<string, number>>;
+  /** Numbers the fragment shader reads, by the name of their uniform. A function is asked every frame. */
+  values: Readonly<Record<string, number | (() => number)>>;
 }

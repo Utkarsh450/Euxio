@@ -1,5 +1,9 @@
 /** What to do first. Many components rest until someone touches them. */
 export const hints: Readonly<Record<string, string>> = {
+  'black-hole': 'Move over the picture, then press it.',
+  'burn-away': 'Press the picture where the fire should begin.',
+  'shape-swarm': 'Pick another shape, drag to turn it, or press to blow it apart.',
+  'plasma-ball': 'Move over the glass, then hold it.',
   'dot-wave': 'Press Ship it, then Join.',
   'two-factor': 'Press “I scanned it”, then type any six digits.',
   'tear-ticket': 'Pull the lower part of the ticket down until it comes off.',

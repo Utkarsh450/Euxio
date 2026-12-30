@@ -15,6 +15,18 @@ const loaders: Record<string, LoadDemo> = {
     default: (await import('@/registry/components/voice-threads/voice-threads.demo'))
       .VoiceThreadsDemo,
   }),
+  'black-hole': async () => ({
+    default: (await import('@/registry/components/black-hole/black-hole.demo')).BlackHoleDemo,
+  }),
+  'burn-away': async () => ({
+    default: (await import('@/registry/components/burn-away/burn-away.demo')).BurnAwayDemo,
+  }),
+  'shape-swarm': async () => ({
+    default: (await import('@/registry/components/shape-swarm/shape-swarm.demo')).ShapeSwarmDemo,
+  }),
+  'plasma-ball': async () => ({
+    default: (await import('@/registry/components/plasma-ball/plasma-ball.demo')).PlasmaBallDemo,
+  }),
   'dot-wave': async () => ({
     default: (await import('@/registry/components/dot-wave/dot-wave.demo')).DotWaveDemo,
   }),
