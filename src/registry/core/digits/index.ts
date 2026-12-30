@@ -1,0 +1,1 @@
+export { toCode } from './digits';

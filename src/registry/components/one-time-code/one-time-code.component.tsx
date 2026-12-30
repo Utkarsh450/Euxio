@@ -4,7 +4,7 @@ import { useId, useState } from 'react';
 import { useAsyncAction } from '@/registry/core/async-status';
 import { instant, shake, spring } from '@/registry/core/motion';
 import { cn } from '@/registry/core/utils';
-import { toCode } from './one-time-code.digits';
+import { toCode } from '@/registry/core/digits';
 import { oneTimeCodeStyles as styles } from './one-time-code.styles';
 import type { OneTimeCodeProps } from './one-time-code.types';
 import { playSound } from '@/registry/core/sound';

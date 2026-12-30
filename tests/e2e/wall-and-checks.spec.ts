@@ -79,6 +79,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
       'agent-map',
       'agent-connections',
       'live-runs',
+      'tear-ticket',
+      'picture-drop',
+      'two-factor',
+      'dot-wave',
     ]) {
       await page.goto(`/components/${slug}/`);
       const start = live(page).getByRole('button', { name: /^(Sign out|Pause membership)/ });
