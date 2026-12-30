@@ -11,7 +11,7 @@ const itemAt = (pathname: string) => {
   return libraryItems.find(({ slug }) => slug === open);
 };
 
-/** In the words people search with. The plain address shows the first component, so it points there. */
+/** In the words people search with. */
 export function meta({ location }: Route.MetaArgs) {
   const item = itemAt(location.pathname);
   if (!item) {
@@ -32,23 +32,21 @@ function NotFound() {
     <SimplePage
       compact
       title="There’s no component here"
-      lead="The address may have changed. Choose one from the list, or start with the first."
+      lead="The address may have changed. Choose one from the list, or look at all of them."
       sections={[]}
     >
       <Link
         to="/components"
         className="mt-8 inline-flex min-h-11 hover-lift items-center rounded-full bg-foreground px-5 text-small font-medium text-background"
       >
-        Go to the first component
+        See all components
       </Link>
     </SimplePage>
   );
 }
 
-/** Also the plain /components address, which opens the first component. */
 export default function ComponentRoute({ params }: Route.ComponentProps) {
-  const item = itemAt(`/components/${params.slug ?? ''}`);
-  // The plain address opens the first one by itself, so nobody chose it.
-  useVisit(params.slug ? item?.slug : undefined);
+  const item = itemAt(`/components/${params.slug}`);
+  useVisit(item?.slug);
   return item ? <ComponentPage key={item.slug} item={item} /> : <NotFound />;
 }

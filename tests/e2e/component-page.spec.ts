@@ -125,13 +125,13 @@ test('nothing jumps while the page loads', async ({ page }) => {
       }
     }).observe({ type: 'layout-shift', buffered: true });
   });
-  await page.goto('/components/', { waitUntil: 'networkidle' });
+  await page.goto('/components/decoding-text/', { waitUntil: 'networkidle' });
   expect(await page.evaluate(() => Number(Reflect.get(window, 'shift')))).toBeLessThan(0.05);
 });
 
 test('on a phone the list opens above the page and closes once you choose', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
-  await page.goto('/components/', { waitUntil: 'networkidle' });
+  await page.goto('/components/decoding-text/', { waitUntil: 'networkidle' });
   const toggle = page.getByRole('button', { name: 'Browse the library' });
   await toggle.click();
   await nav(page).getByRole('link', { name: 'One-time code' }).click();

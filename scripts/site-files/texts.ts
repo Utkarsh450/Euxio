@@ -27,15 +27,11 @@ interface Overview {
   components: readonly ListedComponent[];
 }
 
-const AGENTS = 'For AI agent apps';
-/** What we are known for comes first. The rest keeps the order of the website. */
+/** In the order of the website. */
 function byTopic(components: readonly ListedComponent[]) {
-  const groups = new Map<string, ListedComponent[]>([[AGENTS, []]]);
-  for (const one of components) {
-    const topic = one.name.startsWith('agent-') ? AGENTS : one.topic;
-    groups.set(topic, [...(groups.get(topic) ?? []), one]);
-  }
-  return [...groups].filter(([, list]) => list.length > 0);
+  const groups = new Map<string, ListedComponent[]>();
+  for (const one of components) groups.set(one.topic, [...(groups.get(one.topic) ?? []), one]);
+  return [...groups];
 }
 
 /** A map of the library for AI tools, as https://llmstxt.org describes it. */

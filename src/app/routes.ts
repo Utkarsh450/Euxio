@@ -3,7 +3,8 @@ import { index, layout, route, type RouteConfig } from '@react-router/dev/routes
 export default [
   index('routes/home.route.tsx'),
   layout('layout/library.layout.tsx', [
-    route('components/:slug?', 'routes/component.route.tsx'),
+    route('components', 'routes/components.route.tsx'),
+    route('components/:slug', 'routes/component.route.tsx'),
     route('saved', 'routes/saved.route.tsx'),
     route('devices', 'routes/devices.route.tsx'),
     route('introduction', 'routes/introduction.route.tsx'),

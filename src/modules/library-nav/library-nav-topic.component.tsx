@@ -11,6 +11,8 @@ import { libraryNavStyles as styles } from './library-nav.styles';
 
 interface LibraryNavTopicProps {
   label: string;
+  /** Where its pictures are. */
+  to: string;
   items: readonly ShowcaseItem[];
   kind: Kind;
   openSlug: string | null;
@@ -21,17 +23,19 @@ interface LibraryNavTopicProps {
 /** One category and the names in it. */
 export function LibraryNavTopic({
   label,
+  to,
   items,
   kind,
   openSlug,
   onFollow,
   onPeek,
 }: LibraryNavTopicProps) {
-  if (items.length === 0) return null;
   return (
     <div className={styles.topic}>
       <p className={styles.title}>
-        {label}
+        <Link to={to} onClick={onFollow} className={styles.titleLink}>
+          {label}
+        </Link>
         <span className={styles.count}>{items.length}</span>
       </p>
       <ul aria-label={label}>

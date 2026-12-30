@@ -180,8 +180,8 @@ test('a link to one card goes to it, also an old one with a tab', async ({ page 
 test('the home page shows a few, and leads to all of them', async ({ page }) => {
   await expect(page.locator('#widgets')).toHaveCount(0);
   await page.getByRole('link', { name: `Browse all ${counts.all} components` }).click();
-  await expect(page).toHaveURL(/\/components\/[\w-]+$/);
-  await expect(page.locator(LIVE)).toBeVisible();
+  await expect(page).toHaveURL(/\/components$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Components');
 });
 
 test('the cards fit on a small phone', async ({ page }) => {
