@@ -1,0 +1,59 @@
+name: Release installer
+
+# `git tag euxio-ui@1.2.3` and pushing it publishes that version to npm. There is no password:
+# npm knows this file and trusts it. See docs/deployment.md.
+on:
+  push:
+    tags: ['euxio-ui@*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Install in new projects (${{ matrix.test }})
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        test: [registry, frameworks]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag names the version in package.json
+        env:
+          TAG: ${{ github.ref_name }}
+        run: test "$TAG" = "euxio-ui@$(node -p "require('./packages/cli/package.json').version")"
+      - uses: ./.github/actions/setup
+      - if: matrix.test == 'frameworks'
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - run: pnpm test:${{ matrix.test }}
+
+  publish:
+    name: Publish to npm
+    needs: test
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/euxio-ui
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      # npm signs where it was built, so everyone can check that it came from this code.
+      - run: npm publish --access public
+        working-directory: packages/cli
+      - run: gh release create "$TAG" --generate-notes --verify-tag
+        env:
+          TAG: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}

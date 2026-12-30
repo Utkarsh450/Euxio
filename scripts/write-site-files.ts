@@ -37,6 +37,11 @@ await Promise.all([
       components,
     }),
   ),
+  // Says which version is live, so a release can be checked.
+  writeFile(
+    `${output}/version.json`,
+    JSON.stringify({ commit: process.env['VERCEL_GIT_COMMIT_SHA'] ?? null }),
+  ),
   ...guides.map((name) =>
     copyFile(path.join(library, 'guides', name), path.join(output, 'components', name)),
   ),

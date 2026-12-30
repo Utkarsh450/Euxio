@@ -22,7 +22,8 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: 'pnpm build && pnpm preview',
+      // On GitHub it is built once, for all parts of the tests.
+      command: process.env['SITE_IS_BUILT'] ? 'pnpm preview' : 'pnpm build && pnpm preview',
       url: 'http://localhost:4173',
       env: { VITE_API_URL: 'http://localhost:4110', VITE_SITE_URL: 'https://library.test' },
       reuseExistingServer: false,
