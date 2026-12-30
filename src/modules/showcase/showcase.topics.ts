@@ -37,6 +37,61 @@ const info: Readonly<Record<string, TopicInfo>> = {
     keywords: 'ai agent assistant orb microphone speech audio wave listening',
     round: 24,
   },
+  magnetic: {
+    topic: 'kinetic',
+    keywords: 'button hover cursor attract pull spring cta wrapper',
+    round: 29,
+  },
+  lightbox: {
+    topic: 'media',
+    keywords: 'gallery image zoom fullscreen modal photos viewer swipe',
+    round: 29,
+  },
+  'scroll-stack': {
+    topic: 'kinetic',
+    keywords: 'sticky cards pile scroll landing sections steps process',
+    round: 29,
+  },
+  'marker-text': {
+    topic: 'text',
+    keywords: 'highlight underline circle annotation handwriting pen emphasis headline',
+    round: 29,
+  },
+  'scroll-words': {
+    topic: 'text',
+    keywords: 'scroll reveal paragraph fade reading manifesto landing opacity',
+    round: 29,
+  },
+  'split-flap': {
+    topic: 'text',
+    keywords: 'departure board airport station flip letters retro display',
+    round: 29,
+  },
+  'flood-button': {
+    topic: 'kinetic',
+    keywords: 'cta liquid fill hover ink water call to action link magnetic',
+    round: 28,
+  },
+  'foil-card': {
+    topic: 'kinetic',
+    keywords: 'hologram holographic membership credit pricing tilt shine iridescent trading',
+    round: 28,
+  },
+  'peel-sticker': {
+    topic: 'kinetic',
+    keywords: 'coupon discount code reveal label corner fold paper gift',
+    round: 28,
+  },
+  'picture-trail': {
+    topic: 'kinetic',
+    keywords: 'hero cursor mouse images follow landing agency portfolio',
+    round: 28,
+  },
+  'picture-strip': {
+    topic: 'kinetic',
+    keywords: 'gallery accordion expand images slices portfolio travel hover',
+    round: 28,
+  },
   'burn-away': {
     topic: 'kinetic',
     keywords: 'fire flame photo gallery burn reveal ash ember transition webgl shader',

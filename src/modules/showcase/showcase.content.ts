@@ -73,6 +73,17 @@ import { weatherCardMeta } from '@/registry/components/weather-card/weather-card
 import { jellyfishMeta } from '@/registry/components/jellyfish/jellyfish.meta';
 import { dominoRingMeta } from '@/registry/components/domino-ring/domino-ring.meta';
 import { voiceThreadsMeta } from '@/registry/components/voice-threads/voice-threads.meta';
+import { magneticMeta } from '@/registry/components/magnetic/magnetic.meta';
+import { lightboxMeta } from '@/registry/components/lightbox/lightbox.meta';
+import { scrollStackMeta } from '@/registry/components/scroll-stack/scroll-stack.meta';
+import { markerTextMeta } from '@/registry/components/marker-text/marker-text.meta';
+import { scrollWordsMeta } from '@/registry/components/scroll-words/scroll-words.meta';
+import { splitFlapMeta } from '@/registry/components/split-flap/split-flap.meta';
+import { floodButtonMeta } from '@/registry/components/flood-button/flood-button.meta';
+import { foilCardMeta } from '@/registry/components/foil-card/foil-card.meta';
+import { peelStickerMeta } from '@/registry/components/peel-sticker/peel-sticker.meta';
+import { pictureTrailMeta } from '@/registry/components/picture-trail/picture-trail.meta';
+import { pictureStripMeta } from '@/registry/components/picture-strip/picture-strip.meta';
 import { burnAwayMeta } from '@/registry/components/burn-away/burn-away.meta';
 import { shapeSwarmMeta } from '@/registry/components/shape-swarm/shape-swarm.meta';
 import { dotWaveMeta } from '@/registry/components/dot-wave/dot-wave.meta';
@@ -143,6 +154,17 @@ const listed = [
   { ...fireworksMeta, group: 'components', height: 328 },
   { ...silkRibbonsMeta, group: 'components', height: 328 },
   { ...voiceThreadsMeta, group: 'components', height: 328 },
+  { ...magneticMeta, group: 'components', height: 328 },
+  { ...lightboxMeta, group: 'components', height: 400 },
+  { ...scrollStackMeta, group: 'components', height: 440 },
+  { ...markerTextMeta, group: 'components', height: 328 },
+  { ...scrollWordsMeta, group: 'components', height: 440 },
+  { ...splitFlapMeta, group: 'components', height: 360 },
+  { ...floodButtonMeta, group: 'components', height: 328 },
+  { ...foilCardMeta, group: 'components', height: 400 },
+  { ...peelStickerMeta, group: 'components', height: 360 },
+  { ...pictureTrailMeta, group: 'components', height: 440 },
+  { ...pictureStripMeta, group: 'components', height: 400 },
   { ...burnAwayMeta, group: 'components', height: 400 },
   { ...shapeSwarmMeta, group: 'components', height: 400 },
   { ...dotWaveMeta, group: 'components', height: 440 },

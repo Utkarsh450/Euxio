@@ -36,6 +36,17 @@ import { AgentTask } from '@/components/agent-task';
 import { Jellyfish } from '@/components/jellyfish';
 import { DominoRing } from '@/components/domino-ring';
 import { VoiceThreads } from '@/components/voice-threads';
+import { Magnetic } from '@/components/magnetic';
+import { MarkerText } from '@/components/marker-text';
+import { ScrollWords } from '@/components/scroll-words';
+import { SplitFlap } from '@/components/split-flap';
+import { ScrollStack } from '@/components/scroll-stack';
+import { Lightbox } from '@/components/lightbox';
+import { FloodButton } from '@/components/flood-button';
+import { FoilCard } from '@/components/foil-card';
+import { PeelSticker } from '@/components/peel-sticker';
+import { PictureTrail } from '@/components/picture-trail';
+import { PictureStrip } from '@/components/picture-strip';
 import { BurnAway } from '@/components/burn-away';
 import { ShapeSwarm } from '@/components/shape-swarm';
 import { DotWave } from '@/components/dot-wave';
@@ -248,6 +259,21 @@ export function App() {
       <DominoRing className="h-40">Hello</DominoRing>
       <StandingCards label="Row" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
       <VoiceThreads state="listening" level={() => 0.5} />
+      <Magnetic strength={0.4}>
+        <button type="button">Talk</button>
+      </Magnetic>
+      <MarkerText look="circle">Hello</MarkerText>
+      <ScrollWords>Read me slowly</ScrollWords>
+      <SplitFlap lines={['OSLO 10:05']} />
+      <ScrollStack cards={[{ id: 'a', content: 'A' }]} />
+      <Lightbox pictures={[{ id: 'a', src: '/a.webp', alt: 'A' }]} />
+      <FloodButton color="tomato">Start</FloodButton>
+      <FoilCard foil="gold">Mina</FoilCard>
+      <PeelSticker label="Peel" under="Code">
+        20% off
+      </PeelSticker>
+      <PictureTrail pictures={['/a.webp']}>Hello</PictureTrail>
+      <PictureStrip label="Places" pictures={[{ id: 'a', src: '/a.webp', title: 'A' }]} />
       <BurnAway className="h-40" ragged={0.5} pictures={[{ src: '/a.webp', alt: 'A' }]} />
       <ShapeSwarm className="h-40" shape="heart" count={2000} />
       <DotWave state="a">Hello</DotWave>

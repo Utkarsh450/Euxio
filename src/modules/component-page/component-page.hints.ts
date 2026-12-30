@@ -1,5 +1,16 @@
 /** What to do first. Many components rest until someone touches them. */
 export const hints: Readonly<Record<string, string>> = {
+  magnetic: 'Bring the pointer close to a button, slowly.',
+  lightbox: 'Open a photo, then use the arrow keys or drag it down.',
+  'scroll-stack': 'Scroll inside the box.',
+  'marker-text': 'Pick another marker to see it drawn again.',
+  'scroll-words': 'Scroll inside the box.',
+  'split-flap': 'Press Next board.',
+  'flood-button': 'Come in from different sides, and leave on another.',
+  'foil-card': 'Move over the card and watch the foil.',
+  'peel-sticker': 'Pull the lower right corner up and to the left.',
+  'picture-trail': 'Move across the stage.',
+  'picture-strip': 'Point at another photo, or use Tab.',
   'burn-away': 'Press the picture where the fire should begin.',
   'shape-swarm': 'Pick another shape, drag to turn it, or press to blow it apart.',
   'dot-wave': 'Press Ship it, then Join.',

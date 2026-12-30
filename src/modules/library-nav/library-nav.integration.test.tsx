@@ -52,7 +52,8 @@ describe('LibraryNav', () => {
       );
     }
     // The plain address opens the first one.
-    expect(current()).toEqual([expect.stringMatching(/^Decoding text/)]);
+    const first = within(nav()).getByRole('list', { name: topics[0]?.label });
+    expect(current()).toEqual([within(first).getAllByRole('link')[0]?.textContent]);
   });
 
   it('shows one part of the library, and stays in it', async () => {

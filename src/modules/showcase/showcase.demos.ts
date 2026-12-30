@@ -15,6 +15,41 @@ const loaders: Record<string, LoadDemo> = {
     default: (await import('@/registry/components/voice-threads/voice-threads.demo'))
       .VoiceThreadsDemo,
   }),
+  magnetic: async () => ({
+    default: (await import('@/registry/components/magnetic/magnetic.demo')).MagneticDemo,
+  }),
+  lightbox: async () => ({
+    default: (await import('@/registry/components/lightbox/lightbox.demo')).LightboxDemo,
+  }),
+  'scroll-stack': async () => ({
+    default: (await import('@/registry/components/scroll-stack/scroll-stack.demo')).ScrollStackDemo,
+  }),
+  'marker-text': async () => ({
+    default: (await import('@/registry/components/marker-text/marker-text.demo')).MarkerTextDemo,
+  }),
+  'scroll-words': async () => ({
+    default: (await import('@/registry/components/scroll-words/scroll-words.demo')).ScrollWordsDemo,
+  }),
+  'split-flap': async () => ({
+    default: (await import('@/registry/components/split-flap/split-flap.demo')).SplitFlapDemo,
+  }),
+  'flood-button': async () => ({
+    default: (await import('@/registry/components/flood-button/flood-button.demo')).FloodButtonDemo,
+  }),
+  'foil-card': async () => ({
+    default: (await import('@/registry/components/foil-card/foil-card.demo')).FoilCardDemo,
+  }),
+  'peel-sticker': async () => ({
+    default: (await import('@/registry/components/peel-sticker/peel-sticker.demo')).PeelStickerDemo,
+  }),
+  'picture-trail': async () => ({
+    default: (await import('@/registry/components/picture-trail/picture-trail.demo'))
+      .PictureTrailDemo,
+  }),
+  'picture-strip': async () => ({
+    default: (await import('@/registry/components/picture-strip/picture-strip.demo'))
+      .PictureStripDemo,
+  }),
   'burn-away': async () => ({
     default: (await import('@/registry/components/burn-away/burn-away.demo')).BurnAwayDemo,
   }),
