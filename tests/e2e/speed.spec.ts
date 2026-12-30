@@ -29,8 +29,8 @@ test('the home page opens without the pictures further down, and loads them on t
   const near = new Set(images.filter(({ isNear }) => isNear).map(({ path }) => path));
   expect(seen.filter((path) => !near.has(path))).toEqual([]);
   expect(near.size).toBeLessThan(all.size / 2);
-  await page.locator('#water-picture').scrollIntoViewIfNeeded();
-  const cover = page.locator('#water-picture img').first();
+  await page.locator('#picture-drop').scrollIntoViewIfNeeded();
+  const cover = page.locator('#picture-drop img').first();
   await expect
     .poll(() => cover.evaluate((image: HTMLImageElement) => image.naturalWidth))
     .toBeGreaterThan(0);
@@ -54,8 +54,8 @@ test('the home page downloads a demo, and the animation library, only when you c
   // Before that, its place already shows the finished component.
   const slider = page.locator('#install').getByRole('slider', { name: 'Slide to pay $80' });
   await expect(slider).toBeAttached();
-  await page.locator('#dock').scrollIntoViewIfNeeded();
-  await expect.poll(() => has('dock.demo-')).toBe(true);
+  await page.locator('#burn-away').scrollIntoViewIfNeeded();
+  await expect.poll(() => has('burn-away.demo-')).toBe(true);
   await slider.scrollIntoViewIfNeeded();
   await expect.poll(() => has('slide-to-confirm')).toBe(true);
   await slider.focus();

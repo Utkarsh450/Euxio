@@ -46,7 +46,7 @@ test('a failed agent moves up, but not under the pointer, and a retry works', as
   await expect(button(page, /^Tester/)).toContainText('Running');
 });
 
-test('rows glide to their new places', async ({ page }) => {
+test('rows glide to their new places', { tag: '@graphics' }, async ({ page }) => {
   await open(page);
   await button(page, 'Stop Writer').focus();
   const seen = await rows(page)

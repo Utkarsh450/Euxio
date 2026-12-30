@@ -1,5 +1,5 @@
 import { showcaseItems } from '../../src/modules/showcase/showcase.content';
-import { featuredIn } from '../../src/modules/showcase/showcase.featured';
+import { featuredItems } from '../../src/modules/showcase/showcase.featured';
 
 const inGroup = (name: string) => showcaseItems.filter(({ group }) => group === name).length;
 
@@ -10,5 +10,5 @@ export const counts = {
   widgets: inGroup('widgets'),
   all: showcaseItems.length,
   /** On the home page. */
-  shown: { components: featuredIn('components').length, blocks: featuredIn('blocks').length },
+  shown: featuredItems.length,
 };

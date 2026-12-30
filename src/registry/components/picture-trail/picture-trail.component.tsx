@@ -36,6 +36,7 @@ export function PictureTrail({
       <div aria-hidden className="pointer-events-none absolute inset-0 isolate -z-1">
         {Array.from({ length: pool }, (_, slot) => (
           <img
+            loading="lazy"
             key={slot}
             data-trail
             src={pictures[slot % pictures.length]}

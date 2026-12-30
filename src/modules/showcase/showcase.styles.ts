@@ -1,17 +1,11 @@
 export const showcaseStyles = {
   /* Clipped sideways: with very large text a closed menu would be wider than the page. */
   root: 'mx-auto overflow-x-clip max-w-[1280px] scroll-mt-20 px-gutter pt-16 lg:pt-24',
-  layout:
-    'mt-10 scroll-mt-20 lg:mt-20 lg:grid lg:grid-cols-[12.5rem_minmax(0,1fr)] lg:items-start lg:gap-12',
-  sidebar: 'flex gap-1 lg:sticky lg:top-24 lg:flex-col',
-  group:
-    'relative flex min-h-11 items-center gap-3 rounded-control px-3 text-muted-foreground transition-colors duration-200 hover:text-foreground aria-[current=true]:bg-secondary aria-[current=true]:text-foreground',
-  /* Three names need all the room on a phone. */
-  groupIcon: 'size-4.5 shrink-0 max-sm:hidden',
   /* Masonry: `dense` puts each card in the highest free place, keeping the reading order close. */
-  grid: 'mt-6 grid auto-rows-[0.5rem] grid-flow-row-dense gap-x-4 md:grid-cols-2 lg:mt-0',
+  grid: 'mt-10 grid auto-rows-[0.5rem] grid-flow-row-dense gap-x-4 md:grid-cols-2 lg:mt-20 xl:grid-cols-3',
   /* A menu may open over the next card. The card stays on top until its menu has closed. */
   item: 'relative z-0 mb-4 flex min-w-0 scroll-mt-24 flex-col rounded-[22px] border border-border/60 bg-muted p-2 transition-[z-index,opacity] delay-[300ms,0ms] duration-[0ms,300ms] target:outline-2 target:outline-offset-2 target:outline-ring focus-within:z-20 focus-within:delay-0 starting:opacity-0',
+  wide: 'xl:col-span-2',
   demo: 'min-h-0 grow',
   /* Waits a moment, so a fast download shows no flash. */
   demoLoading:

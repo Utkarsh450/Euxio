@@ -58,6 +58,7 @@ export function StandingCards({
                 className={styles.card}
               >
                 <img
+                  loading="lazy"
                   src={src}
                   alt=""
                   draggable={false}

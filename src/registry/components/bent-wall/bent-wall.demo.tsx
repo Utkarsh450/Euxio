@@ -52,6 +52,7 @@ const tiles: readonly WallTile[] = Array.from({ length: 12 }, (_, index) => {
     label: picture.label,
     content: (
       <img
+        loading="lazy"
         src={picture.src}
         alt={picture.label}
         draggable={false}

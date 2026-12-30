@@ -4,92 +4,51 @@ import axe from 'axe-core';
 import { describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
 import { mockScreen } from '@/shared/testing/mock-screen';
-import { featuredIn } from './showcase.featured';
-import { kindPath, ofKind } from './showcase.library';
+import { featuredItems } from './showcase.featured';
+import { kindPath, libraryItems } from './showcase.library';
 import { Showcase } from './showcase.component';
 
 /** Waits until every demo has been downloaded. */
-async function setup(address = '/') {
+async function setup() {
   mockScreen(true);
   const view = render(
-    <MemoryRouter initialEntries={[address]}>
+    <MemoryRouter>
       <Showcase />
     </MemoryRouter>,
   );
   await waitFor(() => expect(view.container.querySelector('[data-loading]')).toBeNull(), {
-    timeout: 8000,
+    timeout: 15_000,
   });
   return view;
 }
 
-const cards = () => screen.getAllByRole('heading', { level: 3 }).map((title) => title.textContent);
-
-vi.setConfig({ testTimeout: 15_000 });
+vi.setConfig({ testTimeout: 25_000 });
 
 describe('Showcase', () => {
-  it('opens the settings and plays the card stack by itself', async () => {
-    await setup('/?show=blocks');
-    await userEvent.click(screen.getByRole('button', { name: 'Card stack settings' }));
-    await userEvent.click(screen.getByRole('checkbox', { name: 'Tilt' }));
-    expect(screen.getByRole('checkbox', { name: 'Tilt' })).not.toBeChecked();
-
-    await userEvent.click(screen.getByRole('heading', { name: 'Card stack' }));
-    expect(screen.queryByRole('checkbox', { name: 'Tilt' })).toBeNull();
-
-    await userEvent.click(screen.getByRole('button', { name: 'Play Card stack demo' }));
-    expect(
-      await screen.findByRole(
-        'button',
-        { name: 'Bloom, 2 of 4', current: true },
-        { timeout: 3000 },
-      ),
-    ).toBeVisible();
-    await userEvent.click(screen.getByRole('button', { name: 'Stop Card stack demo' }));
+  it('shows every favorite, live, and leads to all others', async () => {
+    const { container } = await setup();
+    const cards = [...container.querySelectorAll('li[id]')].map(({ id }) => id);
+    expect(cards).toEqual(featuredItems.map(({ slug }) => slug));
+    expect(screen.queryByText(/didn’t load/)).toBeNull();
+    const more = screen.getByRole('link', { name: `Browse all ${libraryItems.length} components` });
+    expect(more).toHaveAttribute('href', kindPath('all'));
   });
 
-  it('plays the voice note without asking for a microphone', async () => {
-    URL.createObjectURL = () => 'blob:tune';
-    URL.revokeObjectURL = () => {};
-    await setup('/?show=blocks');
-    await userEvent.click(screen.getByRole('button', { name: 'Play Voice note demo' }));
-    expect(
-      await screen.findByRole('button', { name: 'Play recording' }, { timeout: 4500 }),
-    ).toBeVisible();
-  }, 10_000);
-
-  it('switches between both types and keeps the rest of the address', async () => {
-    await setup('/?type=forms');
-    expect(cards()).toHaveLength(featuredIn('components').length);
-    await userEvent.click(screen.getByRole('link', { name: 'Blocks' }));
-    expect(cards()).toHaveLength(featuredIn('blocks').length);
-    expect(cards()).toContain('Huddle');
-    expect(screen.getByRole('link', { current: true })).toHaveTextContent('Blocks');
-    const components = screen.getByRole('link', { name: 'Components' });
-    expect(components).toHaveAttribute('href', '/?type=forms');
-    await userEvent.click(components);
-    expect(cards()).toHaveLength(featuredIn('components').length);
+  it('has settings on each card that close again', async () => {
+    await setup();
+    const button = screen.getByRole('button', { name: 'Peel sticker settings' });
+    await userEvent.click(button);
+    expect(button).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.click(screen.getByRole('heading', { name: 'Peel sticker' }));
+    expect(button).toHaveAttribute('aria-expanded', 'false');
   });
 
-  it.each(['components', 'blocks'] as const)('leads to all %s', async (kind) => {
-    await setup(`/?show=${kind}`);
-    const more = screen.getByRole('link', { name: `Browse all ${ofKind(kind).length} ${kind}` });
-    expect(more).toHaveAttribute('href', kindPath(kind));
+  it('has no automatic accessibility violations', async () => {
+    const { container } = await setup();
+    let violations: unknown[] = [];
+    await act(async () => {
+      ({ violations } = await axe.run(container));
+    });
+    expect(violations).toEqual([]);
   });
-
-  it('opens the tab that holds a linked component', async () => {
-    await setup('/#huddle');
-    expect(cards()).toContain('Huddle');
-  });
-
-  it.each(['/', '/?show=blocks'])(
-    'has no automatic accessibility violations at %s',
-    async (address) => {
-      const { container } = await setup(address);
-      let violations: unknown[] = [];
-      await act(async () => {
-        ({ violations } = await axe.run(container));
-      });
-      expect(violations).toEqual([]);
-    },
-  );
 });

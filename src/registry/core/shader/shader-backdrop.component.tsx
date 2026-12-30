@@ -28,7 +28,9 @@ export function ShaderBackdrop({
   const engine = useRef<ShaderEngine | null>(null);
   const latest = useRef<ShaderSettings>({ colors, speed, values, trail, picture });
   const pictureReady = useRef(onPicture);
-  const [plain, setPlain] = useState(false);
+  /** Before the page runs, nothing is drawn yet. Without WebGL it stays plain. */
+  const [state, setState] = useState<'waiting' | 'plain' | 'live'>('waiting');
+  const plain = state === 'plain';
   const still = useReducedMotion() ?? false;
 
   useEffect(() => {
@@ -48,7 +50,7 @@ export function ShaderBackdrop({
       settings: latest.current,
       onPicture: () => pictureReady.current?.(),
     });
-    setPlain(engine.current === null);
+    setState(engine.current === null ? 'plain' : 'live');
     return () => {
       engine.current?.destroy();
       engine.current = null;
@@ -60,6 +62,7 @@ export function ShaderBackdrop({
     <div
       {...props}
       ref={root}
+      data-waiting={state === 'waiting' || undefined}
       data-plain={plain || undefined}
       style={
         plain

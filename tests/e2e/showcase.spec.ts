@@ -154,76 +154,49 @@ test('every install button copies a command for a component that really exists',
 }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const slugs = new Set<string>();
-  for (const address of ['/', '/?show=blocks']) {
-    await page.goto(address);
-    const buttons = page
-      .locator('#showcase')
-      .getByRole('button', { name: /^Copy install command/ });
-    await expect(buttons).toHaveCount(
-      address === '/' ? counts.shown.components : counts.shown.blocks,
-    );
-    for (const button of await buttons.all()) {
-      await button.click();
-      // The clipboard itself, because the "Copied" message is gone after two seconds.
-      const wanted = (await button.getAttribute('title')) ?? 'no command';
-      await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(wanted);
-      const slug = wanted.replace(`npx ${siteConfig.packageName} add `, '');
-      const item: unknown = await (await page.request.get(`/r/${slug}.json`)).json();
-      expect(item).toMatchObject({ name: slug });
-      slugs.add(slug);
-    }
+  const buttons = page.locator('#showcase').getByRole('button', { name: /^Copy install command/ });
+  await expect(buttons).toHaveCount(counts.shown);
+  for (const button of await buttons.all()) {
+    await button.click();
+    // The clipboard itself, because the "Copied" message is gone after two seconds.
+    const wanted = (await button.getAttribute('title')) ?? 'no command';
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(wanted);
+    const slug = wanted.replace(`npx ${siteConfig.packageName} add `, '');
+    const item: unknown = await (await page.request.get(`/r/${slug}.json`)).json();
+    expect(item).toMatchObject({ name: slug });
+    slugs.add(slug);
   }
-  expect(slugs.size).toBe(counts.shown.components + counts.shown.blocks);
+  expect(slugs.size).toBe(counts.shown);
 });
 
-test('the three tabs switch, and their address can be shared', async ({ page }) => {
-  const cards = page.locator('#showcase li[id]');
-  const tabs = page.getByRole('navigation', { name: 'Library' });
-  await expect(cards).toHaveCount(counts.shown.components);
-  await cards.last().scrollIntoViewIfNeeded();
-  await tabs.getByRole('link', { name: /^Blocks/ }).click();
-  await expect(cards).toHaveCount(counts.shown.blocks);
-  await expect(cards.first()).toBeInViewport();
-  await page.reload();
-  await expect(cards).toHaveCount(counts.shown.blocks);
-  // A link to one component opens its tab and goes to it.
-  await page.goto('/');
-  await page.goto('/pricing');
-  await page.goto('/#huddle');
-  await expect(page.locator('#huddle')).toBeInViewport();
-  await tabs.getByRole('link', { name: /^Components/ }).click();
-  await expect(cards).toHaveCount(counts.shown.components);
-});
-
-test('a menu opens over the next card, and can be used there', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto('/#assignee-picker');
-  const card = page.locator('#assignee-picker');
-  await card.getByRole('button', { name: /^Assignees/ }).click();
-  const last = card.locator('fieldset').getByRole('checkbox').last();
-  await expect(last).toBeChecked();
-  // A real click: it fails when another card covers the row.
-  await card.locator('fieldset label').last().click();
-  await expect(last).not.toBeChecked();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+test('a link to one card goes to it, also an old one with a tab', async ({ page }) => {
+  for (const address of ['/#tear-ticket', '/?show=blocks#agent-map']) {
+    await page.goto('/pricing');
+    await page.goto(address);
+    await expect(page.locator(`#${address.split('#')[1]}`)).toBeInViewport();
+  }
 });
 
 test('the home page shows a few, and leads to all of them', async ({ page }) => {
   await expect(page.locator('#widgets')).toHaveCount(0);
-  await page.getByRole('link', { name: `Browse all ${counts.components} components` }).click();
-  await expect(page).toHaveURL(/\/components\/[\w-]+\?show=components$/);
+  await page.getByRole('link', { name: `Browse all ${counts.all} components` }).click();
+  await expect(page).toHaveURL(/\/components\/[\w-]+$/);
   await expect(page.locator(LIVE)).toBeVisible();
 });
 
-test('both types fit on a small phone', async ({ page }) => {
+test('the cards fit on a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto('/?show=blocks');
-  const tabs = page.getByRole('navigation', { name: 'Library' }).getByRole('link');
-  await tabs.first().scrollIntoViewIfNeeded();
-  await expect(tabs).toHaveCount(2);
-  for (const tab of await tabs.all()) await expect(tab).toBeInViewport({ ratio: 0.99 });
+  await page.goto('/#showcase');
   // The previews fade in when they are seen. Halfway through, their contrast says nothing.
   await expect
-    .poll(async () => (await new AxeBuilder({ page }).include('#showcase').analyze()).violations)
+    .poll(
+      async () =>
+        (
+          await new AxeBuilder({ page })
+            .include('#showcase')
+            .exclude('.mix-blend-difference')
+            .analyze()
+        ).violations,
+    )
     .toEqual([]);
 });

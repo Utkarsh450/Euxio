@@ -371,8 +371,8 @@ for (const colorScheme of ['light', 'dark']) {
     deviceScaleFactor: 2,
     reducedMotion: 'reduce',
   });
-  for (const show of ['components', 'blocks']) {
-    await page.goto(`${address}/?show=${show}`);
+  {
+    await page.goto(address);
     await page.locator('#showcase li[id]').first().waitFor();
     await page.addStyleTag({
       content:

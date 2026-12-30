@@ -4,6 +4,48 @@ import type { DemoLoaders } from './showcase.demos.types';
 
 const loaders: DemoLoaders = {
   ...featuredLoaders,
+  dock: async () => ({
+    default: (await import('@/registry/components/dock/dock.demo')).DockDemo,
+  }),
+  'jelly-text': async () => ({
+    default: (await import('@/registry/components/jelly-text/jelly-text.demo')).JellyTextDemo,
+  }),
+  'sky-lanterns': async () => ({
+    default: (await import('@/registry/components/sky-lanterns/sky-lanterns.demo')).SkyLanternsDemo,
+  }),
+  'tilt-card': async () => ({
+    default: (await import('@/registry/components/tilt-card/tilt-card.demo')).TiltCardDemo,
+  }),
+  'assignee-picker': async () => ({
+    default: (await import('@/registry/components/assignee-picker/assignee-picker.demo'))
+      .AssigneePickerDemo,
+  }),
+  'water-picture': async () => ({
+    default: (await import('@/registry/components/water-picture/water-picture.demo'))
+      .WaterPictureDemo,
+  }),
+  'slide-to-confirm': async () => ({
+    default: (await import('@/registry/components/slide-to-confirm/slide-to-confirm.demo'))
+      .SlideToConfirmDemo,
+  }),
+  huddle: async () => ({
+    default: (await import('@/registry/components/huddle/huddle.demo')).HuddleDemo,
+  }),
+  'card-stack': async () => ({
+    default: (await import('@/registry/components/card-stack/card-stack.demo')).CardStackDemo,
+  }),
+  'agent-task': async () => ({
+    default: (await import('@/registry/components/agent-task/agent-task.demo')).AgentTaskDemo,
+  }),
+  'task-board': async () => ({
+    default: (await import('@/registry/components/task-board/task-board.demo')).TaskBoardDemo,
+  }),
+  'weather-card': async () => ({
+    default: (await import('@/registry/components/weather-card/weather-card.demo')).WeatherCardDemo,
+  }),
+  'voice-note': async () => ({
+    default: (await import('@/registry/components/voice-note/voice-note.demo')).VoiceNoteDemo,
+  }),
   'bento-grid': async () => ({
     default: (await import('@/registry/components/bento-grid/bento-grid.demo')).BentoGridDemo,
   }),
@@ -29,14 +71,6 @@ const loaders: DemoLoaders = {
   jellyfish: async () => ({
     default: (await import('@/registry/components/jellyfish/jellyfish.demo')).JellyfishDemo,
   }),
-  'standing-cards': async () => ({
-    default: (await import('@/registry/components/standing-cards/standing-cards.demo'))
-      .StandingCardsDemo,
-  }),
-  'voice-threads': async () => ({
-    default: (await import('@/registry/components/voice-threads/voice-threads.demo'))
-      .VoiceThreadsDemo,
-  }),
   magnetic: async () => ({
     default: (await import('@/registry/components/magnetic/magnetic.demo')).MagneticDemo,
   }),
@@ -45,9 +79,6 @@ const loaders: DemoLoaders = {
   }),
   'scroll-stack': async () => ({
     default: (await import('@/registry/components/scroll-stack/scroll-stack.demo')).ScrollStackDemo,
-  }),
-  'marker-text': async () => ({
-    default: (await import('@/registry/components/marker-text/marker-text.demo')).MarkerTextDemo,
   }),
   'scroll-words': async () => ({
     default: (await import('@/registry/components/scroll-words/scroll-words.demo')).ScrollWordsDemo,
@@ -61,34 +92,9 @@ const loaders: DemoLoaders = {
   'foil-card': async () => ({
     default: (await import('@/registry/components/foil-card/foil-card.demo')).FoilCardDemo,
   }),
-  'peel-sticker': async () => ({
-    default: (await import('@/registry/components/peel-sticker/peel-sticker.demo')).PeelStickerDemo,
-  }),
-  'picture-trail': async () => ({
-    default: (await import('@/registry/components/picture-trail/picture-trail.demo'))
-      .PictureTrailDemo,
-  }),
   'picture-strip': async () => ({
     default: (await import('@/registry/components/picture-strip/picture-strip.demo'))
       .PictureStripDemo,
-  }),
-  'burn-away': async () => ({
-    default: (await import('@/registry/components/burn-away/burn-away.demo')).BurnAwayDemo,
-  }),
-  'shape-swarm': async () => ({
-    default: (await import('@/registry/components/shape-swarm/shape-swarm.demo')).ShapeSwarmDemo,
-  }),
-  'dot-wave': async () => ({
-    default: (await import('@/registry/components/dot-wave/dot-wave.demo')).DotWaveDemo,
-  }),
-  'two-factor': async () => ({
-    default: (await import('@/registry/components/two-factor/two-factor.demo')).TwoFactorDemo,
-  }),
-  'tear-ticket': async () => ({
-    default: (await import('@/registry/components/tear-ticket/tear-ticket.demo')).TearTicketDemo,
-  }),
-  'picture-drop': async () => ({
-    default: (await import('@/registry/components/picture-drop/picture-drop.demo')).PictureDropDemo,
   }),
   'sun-slider': async () => ({
     default: (await import('@/registry/components/sun-slider/sun-slider.demo')).SunSliderDemo,
@@ -98,9 +104,6 @@ const loaders: DemoLoaders = {
   }),
   'rope-flow': async () => ({
     default: (await import('@/registry/components/rope-flow/rope-flow.demo')).RopeFlowDemo,
-  }),
-  'bent-wall': async () => ({
-    default: (await import('@/registry/components/bent-wall/bent-wall.demo')).BentWallDemo,
   }),
   'security-check': async () => ({
     default: (await import('@/registry/components/security-check/security-check.demo'))
@@ -117,9 +120,6 @@ const loaders: DemoLoaders = {
   }),
   'ribbed-glass': async () => ({
     default: (await import('@/registry/components/ribbed-glass/ribbed-glass.demo')).RibbedGlassDemo,
-  }),
-  'glass-keys': async () => ({
-    default: (await import('@/registry/components/glass-keys/glass-keys.demo')).GlassKeysDemo,
   }),
   'domino-ring': async () => ({
     default: (await import('@/registry/components/domino-ring/domino-ring.demo')).DominoRingDemo,
@@ -188,9 +188,6 @@ const loaders: DemoLoaders = {
   'letter-pit': async () => ({
     default: (await import('@/registry/components/letter-pit/letter-pit.demo')).LetterPitDemo,
   }),
-  'horizon-glow': async () => ({
-    default: (await import('@/registry/components/horizon-glow/horizon-glow.demo')).HorizonGlowDemo,
-  }),
   'ink-drift': async () => ({
     default: (await import('@/registry/components/ink-drift/ink-drift.demo')).InkDriftDemo,
   }),
@@ -209,9 +206,6 @@ const loaders: DemoLoaders = {
   }),
   'weight-wave': async () => ({
     default: (await import('@/registry/components/weight-wave/weight-wave.demo')).WeightWaveDemo,
-  }),
-  'pixel-swap': async () => ({
-    default: (await import('@/registry/components/pixel-swap/pixel-swap.demo')).PixelSwapDemo,
   }),
   'one-time-code': async () => ({
     default: (await import('@/registry/components/one-time-code/one-time-code.demo'))
@@ -347,13 +341,6 @@ const loaders: DemoLoaders = {
   'agent-budget': async () => ({
     default: (await import('@/registry/components/agent-budget/agent-budget.demo')).AgentBudgetDemo,
   }),
-  'agent-map': async () => ({
-    default: (await import('@/registry/components/agent-map/agent-map.demo')).AgentMapDemo,
-  }),
-  'agent-connections': async () => ({
-    default: (await import('@/registry/components/agent-connections/agent-connections.demo'))
-      .AgentConnectionsDemo,
-  }),
   'live-runs': async () => ({
     default: (await import('@/registry/components/live-runs/live-runs.demo')).LiveRunsDemo,
   }),
@@ -455,10 +442,6 @@ const loaders: DemoLoaders = {
     default: (await import('@/registry/components/deploy-status/deploy-status.demo'))
       .DeployStatusDemo,
   }),
-  'control-center': async () => ({
-    default: (await import('@/registry/components/control-center/control-center.demo'))
-      .ControlCenterDemo,
-  }),
   'order-widget': async () => ({
     default: (await import('@/registry/components/order-widget/order-widget.demo')).OrderWidgetDemo,
   }),
@@ -471,9 +454,6 @@ const loaders: DemoLoaders = {
   'battery-widget': async () => ({
     default: (await import('@/registry/components/battery-widget/battery-widget.demo'))
       .BatteryWidgetDemo,
-  }),
-  'now-playing': async () => ({
-    default: (await import('@/registry/components/now-playing/now-playing.demo')).NowPlayingDemo,
   }),
   'compass-widget': async () => ({
     default: (await import('@/registry/components/compass-widget/compass-widget.demo'))

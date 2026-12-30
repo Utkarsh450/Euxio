@@ -7,5 +7,5 @@ const GAP = 16;
 /** How many rows a card takes, for a demo of this height in pixels. */
 export const rowSpan = (demoHeight: number) => Math.ceil((demoHeight + FRAME + GAP) / ROW);
 
-/** In winter, snow settles on three cards in each tab, however many there are. */
+/** In winter, snow settles on three cards near the top, however many there are. */
 export const hasSnow = (index: number) => index === 1 || index === 5 || index === 8;

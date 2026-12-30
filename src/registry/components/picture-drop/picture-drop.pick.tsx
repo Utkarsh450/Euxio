@@ -51,7 +51,7 @@ export function Pick({ picture, chosen, onMove, onChoose }: PickProps) {
       }}
       className={styles.pick}
     >
-      <img src={picture.src} alt="" draggable={false} className={styles.thumb} />
+      <img loading="lazy" src={picture.src} alt="" draggable={false} className={styles.thumb} />
     </motion.button>
   );
 }

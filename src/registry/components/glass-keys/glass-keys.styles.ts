@@ -2,7 +2,7 @@ export const glassKeysStyles = {
   root: 'group/keys flex flex-col items-center justify-center gap-[2.2em] px-4 py-10 [font-size:clamp(0.55rem,2cqw,1rem)]',
   list: 'm-0 flex w-full list-none justify-center gap-[1.4em] p-0',
   item: 'm-0 flex max-w-full min-w-0 flex-col items-center text-center',
-  key: 'relative block cursor-pointer rounded-[30%/30%] outline-offset-4 focus-visible:outline-3 focus-visible:outline-ring group-data-plain/keys:bg-[linear-gradient(160deg,var(--from),var(--to))]',
+  key: 'relative block cursor-pointer rounded-[30%/30%] outline-offset-4 focus-visible:outline-3 focus-visible:outline-ring group-data-plain/keys:bg-[linear-gradient(160deg,var(--from),var(--to))] group-data-waiting/keys:bg-[linear-gradient(160deg,var(--from),var(--to))]',
   /* All of them get the same share of the row. */
   slot: 'w-[8.6em]',
   square: 'aspect-square w-full',

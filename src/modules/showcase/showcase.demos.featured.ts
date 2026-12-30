@@ -5,46 +5,66 @@ export const featuredLoaders = {
   'koi-pond': async () => ({
     default: (await import('@/registry/components/koi-pond/koi-pond.demo')).KoiPondDemo,
   }),
-  dock: async () => ({
-    default: (await import('@/registry/components/dock/dock.demo')).DockDemo,
+  'horizon-glow': async () => ({
+    default: (await import('@/registry/components/horizon-glow/horizon-glow.demo')).HorizonGlowDemo,
   }),
-  'jelly-text': async () => ({
-    default: (await import('@/registry/components/jelly-text/jelly-text.demo')).JellyTextDemo,
+  'voice-threads': async () => ({
+    default: (await import('@/registry/components/voice-threads/voice-threads.demo'))
+      .VoiceThreadsDemo,
   }),
-  'sky-lanterns': async () => ({
-    default: (await import('@/registry/components/sky-lanterns/sky-lanterns.demo')).SkyLanternsDemo,
+  'standing-cards': async () => ({
+    default: (await import('@/registry/components/standing-cards/standing-cards.demo'))
+      .StandingCardsDemo,
   }),
-  'tilt-card': async () => ({
-    default: (await import('@/registry/components/tilt-card/tilt-card.demo')).TiltCardDemo,
+  'peel-sticker': async () => ({
+    default: (await import('@/registry/components/peel-sticker/peel-sticker.demo')).PeelStickerDemo,
   }),
-  'assignee-picker': async () => ({
-    default: (await import('@/registry/components/assignee-picker/assignee-picker.demo'))
-      .AssigneePickerDemo,
+  'burn-away': async () => ({
+    default: (await import('@/registry/components/burn-away/burn-away.demo')).BurnAwayDemo,
   }),
-  'water-picture': async () => ({
-    default: (await import('@/registry/components/water-picture/water-picture.demo'))
-      .WaterPictureDemo,
+  'picture-drop': async () => ({
+    default: (await import('@/registry/components/picture-drop/picture-drop.demo')).PictureDropDemo,
   }),
-  'slide-to-confirm': async () => ({
-    default: (await import('@/registry/components/slide-to-confirm/slide-to-confirm.demo'))
-      .SlideToConfirmDemo,
+  'shape-swarm': async () => ({
+    default: (await import('@/registry/components/shape-swarm/shape-swarm.demo')).ShapeSwarmDemo,
   }),
-  huddle: async () => ({
-    default: (await import('@/registry/components/huddle/huddle.demo')).HuddleDemo,
+  'tear-ticket': async () => ({
+    default: (await import('@/registry/components/tear-ticket/tear-ticket.demo')).TearTicketDemo,
   }),
-  'card-stack': async () => ({
-    default: (await import('@/registry/components/card-stack/card-stack.demo')).CardStackDemo,
+  'agent-map': async () => ({
+    default: (await import('@/registry/components/agent-map/agent-map.demo')).AgentMapDemo,
   }),
-  'agent-task': async () => ({
-    default: (await import('@/registry/components/agent-task/agent-task.demo')).AgentTaskDemo,
+  'picture-trail': async () => ({
+    default: (await import('@/registry/components/picture-trail/picture-trail.demo'))
+      .PictureTrailDemo,
   }),
-  'task-board': async () => ({
-    default: (await import('@/registry/components/task-board/task-board.demo')).TaskBoardDemo,
+  'two-factor': async () => ({
+    default: (await import('@/registry/components/two-factor/two-factor.demo')).TwoFactorDemo,
   }),
-  'weather-card': async () => ({
-    default: (await import('@/registry/components/weather-card/weather-card.demo')).WeatherCardDemo,
+  'dot-wave': async () => ({
+    default: (await import('@/registry/components/dot-wave/dot-wave.demo')).DotWaveDemo,
   }),
-  'voice-note': async () => ({
-    default: (await import('@/registry/components/voice-note/voice-note.demo')).VoiceNoteDemo,
+  'agent-connections': async () => ({
+    default: (await import('@/registry/components/agent-connections/agent-connections.demo'))
+      .AgentConnectionsDemo,
+  }),
+  'now-playing': async () => ({
+    default: (await import('@/registry/components/now-playing/now-playing.demo')).NowPlayingDemo,
+  }),
+  'glass-keys': async () => ({
+    default: (await import('@/registry/components/glass-keys/glass-keys.demo')).GlassKeysDemo,
+  }),
+  'bent-wall': async () => ({
+    default: (await import('@/registry/components/bent-wall/bent-wall.demo')).BentWallDemo,
+  }),
+  'marker-text': async () => ({
+    default: (await import('@/registry/components/marker-text/marker-text.demo')).MarkerTextDemo,
+  }),
+  'pixel-swap': async () => ({
+    default: (await import('@/registry/components/pixel-swap/pixel-swap.demo')).PixelSwapDemo,
+  }),
+  'control-center': async () => ({
+    default: (await import('@/registry/components/control-center/control-center.demo'))
+      .ControlCenterDemo,
   }),
 } satisfies DemoLoaders;
