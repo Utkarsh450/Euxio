@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
-import { useCanvasEngine } from '@/registry/core/canvas-engine';
+import { useMemo, useRef } from 'react';
 import type { ShaderColors } from '@/registry/core/shader';
+import { useStage } from '@/registry/core/stage-loop';
 import { cn } from '@/registry/core/utils';
 import { createShapeSwarm } from './shape-swarm.engine';
 import type { ShapeSwarmProps } from './shape-swarm.types';
@@ -21,19 +21,14 @@ export function ShapeSwarm({
     () => ({ shape, colors, count: Math.round(Math.min(20_000, Math.max(1, count))), grain }),
     [shape, colors, count, grain],
   );
-  const { host, canvas } = useCanvasEngine(createShapeSwarm, settings);
+  const host = useRef<HTMLDivElement>(null);
+  useStage(host, createShapeSwarm, settings);
   return (
     <div
       {...(label ? { role: 'img', 'aria-label': label } : {})}
       {...props}
       ref={host}
       className={cn('relative isolate touch-pan-y select-none', className)}
-    >
-      <canvas
-        ref={canvas}
-        aria-hidden
-        className="pointer-events-none absolute inset-0 size-full transition-[color] duration-75"
-      />
-    </div>
+    />
   );
 }

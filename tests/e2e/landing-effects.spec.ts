@@ -112,6 +112,39 @@ test('a photo is dragged away, and stays when it is let go early', async ({ page
   await expect(dialog).toHaveCount(0);
 });
 
+test('the marker reaches the words on a small phone, and they stay readable', async ({ page }) => {
+  await showTheme(page, 'dark');
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/components/marker-text/');
+  const words = live(page).getByText('an afternoon', { exact: true });
+  await words.scrollIntoViewIfNeeded();
+  // Dark words on a dark page would be gone without the ink below them.
+  await expect(words).toHaveCSS('color', 'rgb(26, 26, 26)');
+  const ink = live(page).locator('svg path[d$="Z"]').first();
+  await expect
+    .poll(async () => ink.evaluate((one) => getComputedStyle(one).clipPath))
+    .toMatch(/^inset\(0/);
+  await expect
+    .poll(async () => ink.evaluate((one) => getComputedStyle(one).clipPath))
+    .not.toContain('100%');
+});
+
+test('a photo on its way back is not stopped by a new window size', async ({ page }) => {
+  await open(page, 'lightbox');
+  await live(page).getByRole('button', { name: 'Slow dunes' }).click();
+  await page.waitForTimeout(600);
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1000, height: 700 });
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+});
+
+test('letters keep their order on a page from right to left', async ({ page }) => {
+  await open(page, 'split-flap');
+  await live(page).evaluate((stage) => stage.setAttribute('dir', 'rtl'));
+  const cells = live(page).locator('p [aria-hidden]').first().locator('> span');
+  expect((await boxOf(cells.nth(0))).x).toBeLessThan((await boxOf(cells.nth(1))).x);
+});
+
 for (const theme of ['light', 'dark'] as const) {
   test(`all six are accessible and fit a phone in ${theme} mode`, async ({ page }) => {
     await showTheme(page, theme);

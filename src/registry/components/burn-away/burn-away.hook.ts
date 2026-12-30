@@ -13,6 +13,7 @@ export function useBurnAway({ pictures, duration, onTurn }: Options) {
   const [index, setIndex] = useState(0);
   const [below, setBelow] = useState(1);
   const [ready, setReady] = useState(false);
+  const [burning, setBurning] = useState(false);
   const gone = useMotionValue(0);
   const fromX = useMotionValue(0);
   const fromY = useMotionValue(0);
@@ -45,6 +46,7 @@ export function useBurnAway({ pictures, duration, onTurn }: Options) {
     setBelow(index + 1);
     gone.set(0);
     phase.current = 'rests';
+    setBurning(false);
   }, [index, gone]);
 
   const swap = () => {
@@ -57,6 +59,7 @@ export function useBurnAway({ pictures, duration, onTurn }: Options) {
     shown: at(index),
     below: at(below),
     ready,
+    burning,
     gone,
     fromX,
     fromY,
@@ -75,6 +78,7 @@ export function useBurnAway({ pictures, duration, onTurn }: Options) {
       fromX.set(keyboard ? 0 : (event.clientX - box.left - box.width / 2) / box.height);
       fromY.set(keyboard ? 0 : (box.top + box.height / 2 - event.clientY) / box.height);
       phase.current = 'burns';
+      setBurning(true);
       running.current = animate(gone, 1, {
         duration,
         ease: [0.3, 0.25, 0.7, 0.85],

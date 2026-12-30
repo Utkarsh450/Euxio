@@ -1,9 +1,12 @@
 export const twoFactorStyles = {
-  root: 'w-83 max-w-full p-6',
+  root: 'w-83 max-w-full p-6 max-[359px]:p-4',
   title: 'flex justify-center text-center text-base leading-6 font-semibold tracking-[-0.01em]',
   text: 'mt-0.5 flex min-h-5 justify-center text-center text-sm leading-5 text-muted-foreground',
   wrong: 'text-destructive',
-  stage: 'relative mx-auto mt-5 w-70',
+  /* The squares fly between fixed places, so on a narrow card all of it gets smaller together. */
+  room: '@container mt-5',
+  stage:
+    'relative mx-auto w-70 @max-[279px]:[zoom:0.85] @max-[237px]:[zoom:0.72] @max-[201px]:[zoom:0.6]',
   /* White in dark mode too: many scanners can not read light squares on black. */
   tile: 'absolute rounded-[20px] bg-white transition-[opacity,height] duration-250 ease-out motion-reduce:transition-none',
   stones: 'pointer-events-none absolute inset-x-0 top-0 h-52',

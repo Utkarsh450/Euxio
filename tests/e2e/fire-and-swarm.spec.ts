@@ -87,6 +87,32 @@ test('the swarm stands still for people who prefer less motion', async ({ page }
   expect(await picture(live(page))).toBe(still);
 });
 
+test('nothing is drawn while nothing burns', { tag: '@graphics' }, async ({ page }) => {
+  await page.addInitScript(() => {
+    // oxlint-disable-next-line typescript/unbound-method -- it is called with its own canvas below
+    const draw = WebGL2RenderingContext.prototype.drawArrays;
+    Object.assign(window, { drawn: 0 });
+    WebGL2RenderingContext.prototype.drawArrays = function count(...how) {
+      if (
+        this.canvas instanceof HTMLCanvasElement &&
+        this.canvas.closest('[aria-label$=", live"]')
+      ) {
+        Object.assign(window, { drawn: Number(Reflect.get(window, 'drawn')) + 1 });
+      }
+      draw.apply(this, how);
+    };
+  });
+  const drawn = async () => page.evaluate(() => Number(Reflect.get(window, 'drawn')));
+  await open(page, 'burn-away');
+  await expect(live(page).getByRole('img')).toHaveClass(/opacity-0/);
+  await page.waitForTimeout(2500);
+  const rest = await drawn();
+  await page.waitForTimeout(800);
+  expect(await drawn()).toBe(rest);
+  await live(page).getByRole('button', { name: 'Next picture' }).click();
+  await expect.poll(drawn).toBeGreaterThan(rest + 20);
+});
+
 for (const theme of ['light', 'dark'] as const) {
   test(
     `every grain is as solid as it is bright in ${theme} mode`,

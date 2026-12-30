@@ -18,7 +18,9 @@ export function usePeel(onPeel: (() => void) | undefined) {
   const x = useMotionValue(WAITS);
   const y = useMotionValue(WAITS * 0.8);
   const fade = useMotionValue(1);
-  const drag = useRef<{ x: number; y: number; moved: number; scale: number } | null>(null);
+  const drag = useRef<{ x: number; y: number; scale: number } | null>(null);
+  /** The hand has pulled, so the click at the end of it is not a press. */
+  const pulled = useRef(false);
   const running = useRef<{ stop: () => void }[]>([]);
   const stop = () => running.current.forEach((one) => one.stop());
   useEffect(() => () => running.current.forEach((one) => one.stop()), []);
@@ -107,12 +109,12 @@ export function usePeel(onPeel: (() => void) | undefined) {
       onPointerDown: (event: PointerEvent<HTMLElement>) => {
         if (event.button !== 0 || state !== 'on' || !root.current) return;
         stop();
+        pulled.current = false;
         capturePointer(event.currentTarget, event.pointerId);
         const scale = scaleOf(root.current);
         drag.current = {
           x: event.clientX / scale + x.get(),
           y: event.clientY / scale + y.get(),
-          moved: 0,
           scale,
         };
       },
@@ -120,7 +122,7 @@ export function usePeel(onPeel: (() => void) | undefined) {
         const now = drag.current;
         if (!now || state !== 'on') return;
         const [toX, toY] = [now.x - event.clientX / now.scale, now.y - event.clientY / now.scale];
-        now.moved = Math.max(now.moved, Math.hypot(toX - x.get(), toY - y.get()));
+        if (Math.hypot(toX - x.get(), toY - y.get()) > 4) pulled.current = true;
         // Paper cannot be pulled out of its own corner.
         x.set(Math.max(2, toX));
         y.set(Math.max(2, toY));
@@ -131,9 +133,8 @@ export function usePeel(onPeel: (() => void) | undefined) {
       },
       onPointerUp: () => {
         if (!drag.current || state !== 'on') return;
-        const { moved } = drag.current;
         drag.current = null;
-        if (moved > 3) rest(true);
+        if (pulled.current) rest(true);
       },
       onPointerCancel: () => {
         drag.current = null;
@@ -143,7 +144,8 @@ export function usePeel(onPeel: (() => void) | undefined) {
     /** A press without a pull, or a key, takes it off as well. */
     press: (event: { currentTarget: HTMLElement }) => {
       hadFocus.current = event.currentTarget.matches(':focus');
-      if (Math.hypot(x.get(), y.get()) < INVITES * 1.6) peel();
+      if (!pulled.current) peel();
+      pulled.current = false;
     },
   };
 }

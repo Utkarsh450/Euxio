@@ -16,6 +16,8 @@ export function SplitFlap({
   return (
     <div
       {...props}
+      // Letters stand in the order of the word, also on a page that runs from right to left.
+      dir="ltr"
       className={cn(
         'inline-flex flex-col gap-[0.16em] rounded-[0.5em] bg-[#101114] p-[0.42em] font-mono text-2xl font-semibold shadow-[inset_0_1px_1px_rgb(255_255_255/0.12)]',
         className,

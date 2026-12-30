@@ -37,8 +37,10 @@ export function PictureStrip({
               initial={false}
               animate={{ flexGrow: isOpen ? 7 : 1 }}
               transition={move}
-              onPointerEnter={(event) => {
-                if (event.pointerType !== 'touch') setOpen(index);
+              // Only when the hand moves. The photos move below a hand that rests, too.
+              onPointerMove={(event) => {
+                const moved = event.movementX !== 0 || event.movementY !== 0;
+                if (moved && event.pointerType !== 'touch') setOpen(index);
               }}
               onFocus={(event) => {
                 if (event.currentTarget.matches(':focus-visible')) setOpen(index);

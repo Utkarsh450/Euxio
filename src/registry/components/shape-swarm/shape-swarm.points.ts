@@ -78,8 +78,10 @@ export function createPoints(gl: WebGL2RenderingContext, lucks: Float32Array) {
     colors: place('uColors'),
     dark: place('uDark'),
   };
+  const buffers: WebGLBuffer[] = [];
   const attribute = (name: string, size: number) => {
     const buffer = gl.createBuffer();
+    buffers.push(buffer);
     const at = gl.getAttribLocation(program, name);
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.enableVertexAttribArray(at);
@@ -94,20 +96,26 @@ export function createPoints(gl: WebGL2RenderingContext, lucks: Float32Array) {
   attribute('aLuck', 1)(lucks);
   gl.enable(gl.BLEND);
 
-  return (at: Float32Array, speed: Float32Array, look: Look) => {
-    gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
-    gl.clearColor(0, 0, 0, 0);
-    gl.clear(gl.COLOR_BUFFER_BIT);
-    // On a dark page light adds up. On a light one the grains cover each other.
-    gl.blendFunc(gl.ONE, look.dark ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
-    places(at);
-    speeds(speed);
-    gl.uniformMatrix3fv(uniforms.turn, false, look.turn);
-    gl.uniform2f(uniforms.fit, ...look.fit);
-    gl.uniform1f(uniforms.grain, look.grain);
-    gl.uniform1f(uniforms.time, look.time);
-    gl.uniform3fv(uniforms.colors, look.colors);
-    gl.uniform1f(uniforms.dark, Number(look.dark));
-    gl.drawArrays(gl.POINTS, 0, lucks.length);
+  return {
+    draw(at: Float32Array, speed: Float32Array, look: Look) {
+      gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      // On a dark page light adds up. On a light one the grains cover each other.
+      gl.blendFunc(gl.ONE, look.dark ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
+      places(at);
+      speeds(speed);
+      gl.uniformMatrix3fv(uniforms.turn, false, look.turn);
+      gl.uniform2f(uniforms.fit, ...look.fit);
+      gl.uniform1f(uniforms.grain, look.grain);
+      gl.uniform1f(uniforms.time, look.time);
+      gl.uniform3fv(uniforms.colors, look.colors);
+      gl.uniform1f(uniforms.dark, Number(look.dark));
+      gl.drawArrays(gl.POINTS, 0, lucks.length);
+    },
+    destroy() {
+      for (const buffer of buffers) gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+    },
   };
 }

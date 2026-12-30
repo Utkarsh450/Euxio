@@ -1,8 +1,11 @@
-import { motion, useReducedMotion } from 'motion/react';
+import { motion, useInView, useReducedMotion } from 'motion/react';
+import { useRef } from 'react';
 import { instant } from '@/registry/core/motion';
 import { cn } from '@/registry/core/utils';
 import { strokes } from './marker-text.strokes';
 import type { MarkerTextProps } from './marker-text.types';
+
+const pen = [0.5, 0.1, 0.2, 1] as const;
 
 /** Draws over your words like somebody with a pen, once they are on the screen. */
 export function MarkerText({
@@ -14,17 +17,24 @@ export function MarkerText({
   ...props
 }: MarkerTextProps) {
   const still = useReducedMotion() ?? false;
+  const root = useRef<HTMLSpanElement>(null);
+  // Asked of the words. A drawing that has not begun is empty, and never comes into view.
+  const seen = useInView(root, { once: true, amount: 0.6 });
   const { path, width, out, seconds } = strokes[look];
   const isUnder = look === 'highlight';
   return (
-    <span {...props} className={cn('relative isolate inline-block whitespace-nowrap', className)}>
+    <span
+      {...props}
+      ref={root}
+      className={cn('relative isolate inline-block max-w-full', className)}
+    >
       <svg
         aria-hidden
         viewBox="0 0 100 100"
         preserveAspectRatio="none"
-        fill="none"
-        stroke={color}
-        strokeLinecap={isUnder ? 'butt' : 'round'}
+        fill={isUnder ? color : 'none'}
+        stroke={isUnder ? 'none' : color}
+        strokeLinecap="round"
         strokeLinejoin="round"
         style={{
           left: `${-out[0]}em`,
@@ -40,21 +50,29 @@ export function MarkerText({
           d={path}
           vectorEffect="non-scaling-stroke"
           // A round cap would show as a dot before the pen touches the paper.
-          initial={{ pathLength: 0, opacity: 0 }}
-          whileInView={{ pathLength: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.6 }}
+          initial={false}
+          animate={
+            isUnder
+              ? { clipPath: seen ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)' }
+              : { pathLength: seen ? 1 : 0, opacity: seen ? 1 : 0 }
+          }
           transition={
             still
               ? instant
-              : {
-                  pathLength: { duration: seconds, delay, ease: [0.5, 0.1, 0.2, 1] },
-                  opacity: { duration: 0.01, delay },
-                }
+              : { duration: seconds, delay, ease: pen, opacity: { duration: 0.01, delay } }
           }
         />
       </svg>
-      {/* Yellow is light in every theme, so the words on it are always dark. */}
-      <span className={cn(isUnder && 'text-[#1a1a1a]')}>{children}</span>
+      {/* Marker ink is light in every theme, so the words turn dark when it reaches them. */}
+      <span
+        style={{
+          transitionDuration: still ? '0s' : `${seconds * 0.6}s`,
+          transitionDelay: still ? '0s' : `${delay + seconds * 0.2}s`,
+        }}
+        className={cn('transition-colors', isUnder && seen && 'text-[#1a1a1a]')}
+      >
+        {children}
+      </span>
     </span>
   );
 }

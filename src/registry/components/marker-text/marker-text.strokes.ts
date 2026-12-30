@@ -11,10 +11,11 @@ interface Stroke {
 }
 
 export const strokes: Record<MarkerLook, Stroke> = {
+  /* A shape and not a line, so it covers the words also when they need two lines. */
   highlight: {
-    path: 'M1 58C24 51 48 60 70 54S92 53 99 56',
-    width: 0.92,
-    out: [0.1, 0],
+    path: 'M0.5 9C22 3 52 8 74 4S95 5 99.4 7C98.6 30 100 62 99 92C80 97 55 93 33 96S8 95 1.2 94C0 64 1.6 36 0.5 9Z',
+    width: 0,
+    out: [0.12, 0.02],
     seconds: 0.5,
   },
   underline: {

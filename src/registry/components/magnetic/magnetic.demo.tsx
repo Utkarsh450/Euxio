@@ -5,7 +5,7 @@ import { Magnetic } from './magnetic.component';
 import { magneticMeta } from './magnetic.meta';
 
 const round =
-  'inline-flex size-14 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-card-foreground shadow-sm outline-none focus-visible:ring-3 focus-visible:ring-ring *:[svg]:size-5';
+  'inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-card text-card-foreground shadow-sm outline-none focus-visible:ring-3 focus-visible:ring-ring *:[svg]:size-5';
 
 export function MagneticDemo() {
   const [strength, setStrength] = useState(0.35);
@@ -36,7 +36,7 @@ export function MagneticDemo() {
         </>
       }
     >
-      <div className="flex items-center gap-9">
+      <div className="flex items-center gap-3 @2xl:gap-9">
         <Magnetic strength={strength} reach={reach}>
           <button type="button" aria-label="Call" className={round}>
             <Phone aria-hidden />
@@ -45,7 +45,7 @@ export function MagneticDemo() {
         <Magnetic strength={strength} reach={reach}>
           <button
             type="button"
-            className="inline-flex h-14 cursor-pointer items-center gap-2 rounded-full bg-foreground px-7 text-base font-medium text-background outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-foreground px-4 text-base font-medium whitespace-nowrap text-background outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background @2xl:px-6"
           >
             Let’s talk
             <ArrowUpRight aria-hidden className="size-5" />

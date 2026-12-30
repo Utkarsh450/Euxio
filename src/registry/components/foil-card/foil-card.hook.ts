@@ -1,13 +1,12 @@
 import {
-  useAnimationFrame,
-  useInView,
   useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useSpring,
   useTransform,
 } from 'motion/react';
-import { useRef, type PointerEvent } from 'react';
+import { useEffect, useRef, type PointerEvent } from 'react';
+import { createPaintLoop, type PaintLoop } from '@/registry/core/canvas';
 import { foils, leanAt } from './foil-card.foils';
 import type { Foil } from './foil-card.types';
 
@@ -16,22 +15,29 @@ const soft = { stiffness: 170, damping: 22, mass: 0.7 } as const;
 /** Where the light falls. It wanders by itself until somebody takes the card. */
 export function useFoil(foil: Foil, max: number) {
   const root = useRef<HTMLDivElement>(null);
-  const seen = useInView(root);
   const still = useReducedMotion() ?? false;
   const held = useRef(false);
-  const time = useRef(0);
+  const loop = useRef<PaintLoop | null>(null);
   const goalX = useMotionValue(0.34);
   const goalY = useMotionValue(0.4);
   const x = useSpring(goalX, soft);
   const y = useSpring(goalY, soft);
   const lift = useSpring(0, soft);
 
-  useAnimationFrame((_, delta) => {
-    if (still || held.current || !seen) return;
-    time.current += Math.min(delta, 50) / 1000;
-    goalX.set(0.5 + Math.sin(time.current * 0.55) * 0.3);
-    goalY.set(0.5 + Math.cos(time.current * 0.42) * 0.24);
-  });
+  // It rests while the card is off the screen or in somebody's hand.
+  useEffect(() => {
+    if (still || !root.current) return undefined;
+    let time = 0;
+    const made = createPaintLoop(root.current, (seconds) => {
+      if (held.current) return false;
+      time += seconds;
+      goalX.set(0.5 + Math.sin(time * 0.55) * 0.3);
+      goalY.set(0.5 + Math.cos(time * 0.42) * 0.24);
+      return true;
+    });
+    loop.current = made;
+    return () => made.destroy();
+  }, [still, goalX, goalY]);
 
   const rotateX = useTransform(() => leanAt(x.get(), y.get(), max).rotateX);
   const rotateY = useTransform(() => leanAt(x.get(), y.get(), max).rotateY);
@@ -65,6 +71,7 @@ export function useFoil(foil: Foil, max: number) {
     rest: () => {
       held.current = false;
       lift.set(0);
+      loop.current?.wake();
     },
   };
 }

@@ -6,10 +6,14 @@ export function createShaderPicture(gl: WebGL2RenderingContext, ready: () => voi
   let image: HTMLImageElement | null = null;
   let source: string | undefined;
   let shape = 0;
+  let texture: WebGLTexture | null = null;
 
   function upload() {
     if (!image || gl.isContextLost()) return;
-    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    // The one before is never drawn again, and would stay on the graphics card.
+    gl.deleteTexture(texture);
+    texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
     gl.generateMipmap(gl.TEXTURE_2D);

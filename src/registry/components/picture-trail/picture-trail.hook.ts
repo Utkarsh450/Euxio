@@ -1,5 +1,6 @@
-import { useAnimationFrame, useInView, useReducedMotion } from 'motion/react';
-import { useRef, type PointerEvent } from 'react';
+import { useReducedMotion } from 'motion/react';
+import { useEffect, useEffectEvent, useRef, type PointerEvent } from 'react';
+import { createPaintLoop, type PaintLoop } from '@/registry/core/canvas';
 import { scaleOf } from '@/registry/core/pointer';
 import { stepsBetween, wanderAt, type Spot } from './picture-trail.path';
 
@@ -9,12 +10,11 @@ const leans = [-9, 6, -4, 10, -7, 3, 8, -5];
 
 export function useTrail(gap: number, wanders: boolean) {
   const root = useRef<HTMLDivElement>(null);
-  const seen = useInView(root);
   const still = useReducedMotion() ?? false;
   const last = useRef<Spot | null>(null);
   const turn = useRef(0);
   const visited = useRef(false);
-  const time = useRef(0);
+  const loop = useRef<PaintLoop | null>(null);
 
   function show({ x, y }: Spot, way: Spot) {
     const frame = root.current;
@@ -78,12 +78,26 @@ export function useTrail(gap: number, wanders: boolean) {
     last.current = end;
   }
 
-  useAnimationFrame((_, delta) => {
+  const wander = useEffectEvent((seconds: number) => {
     const frame = root.current;
-    if (!wanders || still || visited.current || !seen || !frame) return;
-    time.current += Math.min(delta, 50) / 1000;
-    goTo(wanderAt(time.current, frame.offsetWidth, frame.offsetHeight));
+    if (frame) goTo(wanderAt(seconds, frame.offsetWidth, frame.offsetHeight));
   });
+  // It rests while nobody can see it, and while somebody leads the trail.
+  useEffect(() => {
+    if (!wanders || still || !root.current) return undefined;
+    let time = 0;
+    const made = createPaintLoop(root.current, (seconds) => {
+      if (visited.current) return false;
+      time += seconds;
+      wander(time);
+      return true;
+    });
+    loop.current = made;
+    return () => {
+      made.destroy();
+      loop.current = null;
+    };
+  }, [wanders, still]);
 
   return {
     root,
@@ -98,6 +112,7 @@ export function useTrail(gap: number, wanders: boolean) {
     leave() {
       last.current = null;
       visited.current = false;
+      loop.current?.wake();
     },
   };
 }

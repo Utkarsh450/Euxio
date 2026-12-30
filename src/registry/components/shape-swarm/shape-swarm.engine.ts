@@ -1,5 +1,4 @@
 import { createPaintLoop, rgbOf } from '@/registry/core/canvas';
-import type { EngineParts } from '@/registry/core/canvas-engine';
 import { createCrowd } from './shape-swarm.crowd';
 import { createPoints } from './shape-swarm.points';
 import { layOut, luck } from './shape-swarm.shapes';
@@ -21,21 +20,24 @@ function turnOf(yaw: number, lean: number): Float32Array {
   return new Float32Array([c, t * s, -k * s, 0, k, t, s, -t * c, k * c]);
 }
 
-export function createShapeSwarm({
-  host,
-  canvas,
-  settings: first,
-  still,
-}: EngineParts<SwarmSettings>) {
+const nothing = { change: () => undefined, destroy: () => undefined };
+
+export function createShapeSwarm(host: HTMLElement, first: SwarmSettings, still: boolean) {
   let settings = first;
+  // A canvas of its own for each start, because a context that was given back cannot be used again.
+  const canvas = document.createElement('canvas');
+  canvas.ariaHidden = 'true';
+  canvas.className =
+    'pointer-events-none absolute inset-0 size-full transition-[color] duration-75';
   const context = canvas.getContext('webgl2', { antialias: false, powerPreference: 'low-power' });
-  if (!context) return null;
+  if (!context) return nothing;
   const gl = context;
+  host.append(canvas);
   const events = new AbortController();
   const { signal } = events;
 
   let crowd = createCrowd(0, new Float32Array());
-  let draw: ReturnType<typeof createPoints> = null;
+  let points: ReturnType<typeof createPoints> = null;
   let ink = getComputedStyle(canvas).color;
   let [yaw, spin, time] = [-0.5, 0.32, 0];
   const finger = { x: 0, y: 0, near: 0 };
@@ -44,13 +46,17 @@ export function createShapeSwarm({
   function start() {
     const { count, shape } = settings;
     crowd = createCrowd(count, layOut(shape, count));
-    draw = createPoints(
+    points?.destroy();
+    points = createPoints(
       gl,
       Float32Array.from({ length: count }, (_, grain) => luck(grain, 1)),
     );
   }
   start();
-  if (!draw) return null;
+  if (!points) {
+    canvas.remove();
+    return nothing;
+  }
 
   /** How much of the canvas half the shape takes. */
   const fit = (): [number, number] => {
@@ -59,7 +65,7 @@ export function createShapeSwarm({
   };
 
   function paint(seconds: number): boolean {
-    if (gl.isContextLost() || !draw) return false;
+    if (gl.isContextLost() || !points) return false;
     time += seconds;
     if (!still) {
       if (!pointer.held) spin = near(spin, 0.32, seconds, 1.6);
@@ -68,7 +74,7 @@ export function createShapeSwarm({
       crowd.step(seconds, finger, Math.sin(yaw), Math.cos(yaw));
     }
     const [red, green, blue] = rgbOf(ink);
-    draw(crowd.at, crowd.speed, {
+    points.draw(crowd.at, crowd.speed, {
       turn: turnOf(yaw, 0.22),
       fit: fit(),
       grain:
@@ -177,6 +183,9 @@ export function createShapeSwarm({
       events.abort();
       sizes.disconnect();
       loop.destroy();
+      canvas.remove();
+      // Browsers allow only a few contexts at a time.
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
     },
   };
 }

@@ -1,5 +1,6 @@
 import { motion, useReducedMotion, useSpring } from 'motion/react';
 import { useEffect, useRef } from 'react';
+import { watchPointer } from '@/registry/core/pointer';
 import { cn } from '@/registry/core/utils';
 import { pullTo } from './magnetic.pull';
 import type { MagneticProps } from './magnetic.types';
@@ -22,28 +23,17 @@ export function Magnetic({
   useEffect(() => {
     if (still) return undefined;
     // On the whole page, because the pull begins before the pointer is over it.
-    const move = (event: PointerEvent) => {
-      if (event.pointerType === 'touch' || !root.current) return;
-      const pull = pullTo(
-        event.clientX,
-        event.clientY,
-        root.current.getBoundingClientRect(),
-        reach,
-        strength,
-      );
+    const leave = watchPointer((pointer) => {
+      const area = root.current?.getBoundingClientRect();
+      const pull =
+        pointer && area ? pullTo(pointer.x, pointer.y, area, reach, strength) : { x: 0, y: 0 };
       x.set(pull.x);
       y.set(pull.y);
-    };
-    const rest = () => {
+    });
+    return () => {
+      leave();
       x.set(0);
       y.set(0);
-    };
-    window.addEventListener('pointermove', move, { passive: true });
-    document.documentElement.addEventListener('pointerleave', rest);
-    return () => {
-      window.removeEventListener('pointermove', move);
-      document.documentElement.removeEventListener('pointerleave', rest);
-      rest();
     };
   }, [still, reach, strength, x, y]);
 

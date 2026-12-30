@@ -19,7 +19,7 @@ export function BurnAway({
   className,
   ...props
 }: BurnAwayProps) {
-  const { shown, below, ready, gone, fromX, fromY, onPicture, turn } = useBurnAway({
+  const { shown, below, ready, burning, gone, fromX, fromY, onPicture, turn } = useBurnAway({
     pictures,
     duration,
     onTurn,
@@ -41,7 +41,8 @@ export function BurnAway({
       picture={shown.src}
       onPicture={onPicture}
       colors={colors}
-      speed={speed}
+      // Without fire nothing moves, so nothing has to be drawn.
+      speed={burning ? speed : 0}
       values={values}
       className={cn('bg-muted select-none', className)}
     >

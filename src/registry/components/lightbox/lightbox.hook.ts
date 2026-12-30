@@ -10,7 +10,9 @@ const shrink = { type: 'spring', bounce: 0, visualDuration: 0.3 } as const;
 export function useLightbox(row: RefObject<HTMLUListElement | null>, count: number) {
   const still = useReducedMotion() ?? false;
   const dialog = useRef<HTMLDialogElement>(null);
-  const [index, setIndex] = useState<number | null>(null);
+  const [wanted, setIndex] = useState<number | null>(null);
+  // The row can become shorter while a photo is on show.
+  const index = wanted === null || count === 0 ? null : Math.min(wanted, count - 1);
   const [closing, setClosing] = useState(false);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -83,7 +85,7 @@ export function useLightbox(row: RefObject<HTMLUListElement | null>, count: numb
   };
 
   useEffect(() => {
-    if (index === null) return undefined;
+    if (index === null || closing) return undefined;
     const refit = () => moveTo(largeAt(index), 1);
     window.addEventListener('resize', refit);
     return () => window.removeEventListener('resize', refit);

@@ -59,6 +59,43 @@ test('the sticker is taken at its corner, sticks again, and comes off', async ({
   await expect(grip).toBeVisible();
 });
 
+test('a short pull does not take the sticker off, but a press does', async ({ page }) => {
+  await open(page, 'peel-sticker');
+  const grip = live(page).getByRole('button', { name: 'Peel off the sticker' });
+  await grip.scrollIntoViewIfNeeded();
+  const { x, y, width, height } = await boxOf(grip);
+  await page.mouse.move(x + width - 4, y + height - 4);
+  await page.mouse.down();
+  await page.mouse.move(x + width - 26, y + height - 20, { steps: 4 });
+  await page.mouse.up();
+  await page.waitForTimeout(1200);
+  await expect(grip).toHaveCount(1);
+  await grip.click();
+  await expect(grip).toHaveCount(0);
+});
+
+for (const slug of ['foil-card', 'picture-trail']) {
+  test(`${slug} rests while it is off the screen`, async ({ page }) => {
+    await open(page, slug);
+    const look = async () =>
+      live(page).evaluate((stage) =>
+        [...stage.querySelectorAll<HTMLElement>('[style*="rotate"], [data-trail]')]
+          .map((one) => one.style.transform + one.style.zIndex)
+          .join(),
+      );
+    const first = await look();
+    await expect.poll(look).not.toBe(first);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    // What was already moving comes to rest first.
+    await page.waitForTimeout(1500);
+    const away = await look();
+    await page.waitForTimeout(600);
+    expect(await look()).toBe(away);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect.poll(look).not.toBe(away);
+  });
+}
+
 test('photos follow the pointer, and are gone soon after', async ({ page }) => {
   await open(page, 'picture-trail');
   const seen = async () =>
