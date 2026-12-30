@@ -139,6 +139,11 @@ import { testimonialWallMeta } from '@/registry/components/testimonial-wall/test
 import { comparisonTableMeta } from '@/registry/components/comparison-table/comparison-table.meta';
 import { timelineMeta } from '@/registry/components/timeline/timeline.meta';
 import { announcementBarMeta } from '@/registry/components/announcement-bar/announcement-bar.meta';
+import { agentBrowserMeta } from '@/registry/components/agent-browser/agent-browser.meta';
+import { agentThinkingMeta } from '@/registry/components/agent-thinking/agent-thinking.meta';
+import { agentCheckpointsMeta } from '@/registry/components/agent-checkpoints/agent-checkpoints.meta';
+import { modelPickerMeta } from '@/registry/components/model-picker/model-picker.meta';
+import { agentEvalsMeta } from '@/registry/components/agent-evals/agent-evals.meta';
 import { topicOf } from './showcase.topics';
 
 /**
@@ -256,6 +261,11 @@ const listed = [
   { ...pinNotesMeta, group: 'blocks', height: 472 },
   { ...colorLoupeMeta, group: 'blocks', height: 472 },
   { ...typeLensMeta, group: 'blocks', height: 472 },
+  { ...agentBrowserMeta, group: 'blocks', height: 440 },
+  { ...agentThinkingMeta, group: 'blocks', height: 400 },
+  { ...agentCheckpointsMeta, group: 'blocks', height: 440 },
+  { ...modelPickerMeta, group: 'blocks', height: 408 },
+  { ...agentEvalsMeta, group: 'blocks', height: 488 },
   { ...agentApprovalMeta, group: 'blocks', height: 408 },
   { ...agentComposerMeta, group: 'blocks', height: 408 },
   { ...agentFleetMeta, group: 'blocks', height: 408 },

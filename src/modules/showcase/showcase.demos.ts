@@ -4,6 +4,24 @@ import type { DemoLoaders } from './showcase.demos.types';
 
 const loaders: DemoLoaders = {
   ...featuredLoaders,
+  'agent-browser': async () => ({
+    default: (await import('@/registry/components/agent-browser/agent-browser.demo'))
+      .AgentBrowserDemo,
+  }),
+  'agent-thinking': async () => ({
+    default: (await import('@/registry/components/agent-thinking/agent-thinking.demo'))
+      .AgentThinkingDemo,
+  }),
+  'agent-checkpoints': async () => ({
+    default: (await import('@/registry/components/agent-checkpoints/agent-checkpoints.demo'))
+      .AgentCheckpointsDemo,
+  }),
+  'model-picker': async () => ({
+    default: (await import('@/registry/components/model-picker/model-picker.demo')).ModelPickerDemo,
+  }),
+  'agent-evals': async () => ({
+    default: (await import('@/registry/components/agent-evals/agent-evals.demo')).AgentEvalsDemo,
+  }),
   dock: async () => ({
     default: (await import('@/registry/components/dock/dock.demo')).DockDemo,
   }),

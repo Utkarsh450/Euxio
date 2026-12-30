@@ -77,6 +77,36 @@ const info: Readonly<Record<string, TopicInfo>> = {
     keywords: 'banner notice news promo top header dismiss',
     round: 30,
   },
+  'agent-browser': {
+    topic: 'agents',
+    keywords: 'computer use website pointer cursor takeover live view',
+    round: 31,
+    workspace: true,
+  },
+  'agent-thinking': {
+    topic: 'agents',
+    keywords: 'reasoning chain of thought streaming collapse',
+    round: 31,
+    workspace: true,
+  },
+  'agent-checkpoints': {
+    topic: 'agents',
+    keywords: 'history versions restore undo rollback snapshots',
+    round: 31,
+    workspace: true,
+  },
+  'model-picker': {
+    topic: 'agents',
+    keywords: 'llm select choose ai compare speed cost',
+    round: 31,
+    workspace: true,
+  },
+  'agent-evals': {
+    topic: 'agents',
+    keywords: 'tests benchmark quality regression score grid',
+    round: 31,
+    workspace: true,
+  },
   'standing-cards': {
     topic: 'cards',
     keywords: '3d gallery domino pictures photos topple fall row vertical drag orbit',
