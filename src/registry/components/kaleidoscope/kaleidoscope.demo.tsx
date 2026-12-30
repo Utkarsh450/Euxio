@@ -7,8 +7,8 @@ const palettes = [
   {
     value: 'carnival',
     label: 'Carnival',
-    color: 'linear-gradient(135deg,#ff3d81,#2f6bff,#ffb52e)',
-    colors: ['#ff3d81', '#2f6bff', '#ffb52e'],
+    color: 'linear-gradient(135deg,#ff3d81,#4d7cdc,#ffb52e)',
+    colors: ['#ff3d81', '#4d7cdc', '#ffb52e'],
   },
   {
     value: 'reef',

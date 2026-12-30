@@ -3,7 +3,7 @@ import { ShaderBackdrop } from '@/registry/core/shader';
 import { lightCurtainShader } from './light-curtain.shader';
 import type { LightCurtainProps } from './light-curtain.types';
 
-const palette = ['#2ee6a6', '#3b82f6', '#a855f7'] as const;
+const palette = ['#2ee6a6', '#4d7cdc', '#a855f7'] as const;
 
 /** Hanging folds of light, behind your content. The pointer lifts the hem. */
 export function LightCurtain({

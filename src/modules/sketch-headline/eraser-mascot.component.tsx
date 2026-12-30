@@ -15,8 +15,8 @@ export function EraserMascot({ ref }: { ref: Ref<HTMLDivElement> }) {
           </linearGradient>
           <linearGradient id="eraser-sleeve" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="#9cc4ff" />
-            <stop offset="0.5" stopColor="#4d86f5" />
-            <stop offset="1" stopColor="#2950c8" />
+            <stop offset="0.5" stopColor="#4d7cdc" />
+            <stop offset="1" stopColor="#3a62b8" />
           </linearGradient>
         </defs>
         <g transform="rotate(-9 50 98)">

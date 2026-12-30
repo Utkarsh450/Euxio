@@ -22,7 +22,7 @@ const groups = [
         id: 'page',
         label: 'New page',
         icon: <FilePlus2 />,
-        color: '#3b82f6',
+        color: '#4d7cdc',
         shortcut: ['⌘', 'N'],
       },
       { id: 'image', label: 'Generate an image', icon: <Image />, color: '#ec4899' },

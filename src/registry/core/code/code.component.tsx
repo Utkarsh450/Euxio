@@ -4,7 +4,7 @@ import { codeParts } from './code.parts';
 const styles = {
   root: 'overflow-auto rounded-lg bg-muted px-3 py-2.5 font-mono text-xs leading-5 whitespace-pre-wrap wrap-anywhere outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
   plain: '',
-  key: 'text-blue-700 dark:text-blue-300',
+  key: 'text-[#33579f] dark:text-[#b8ccf8]',
   string: 'text-emerald-800 dark:text-emerald-300',
   number: 'text-violet-700 dark:text-violet-300',
 } as const;

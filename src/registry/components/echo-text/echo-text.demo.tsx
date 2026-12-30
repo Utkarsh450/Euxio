@@ -13,8 +13,8 @@ const palettes = [
   {
     value: 'lagoon',
     label: 'Lagoon',
-    color: 'linear-gradient(90deg,#a7f3d0,#22d3ee,#1d4ed8)',
-    colors: ['#a7f3d0', '#5eead4', '#22d3ee', '#0ea5e9', '#2563eb', '#1d4ed8'],
+    color: 'linear-gradient(90deg,#a7f3d0,#22d3ee,#3a62b8)',
+    colors: ['#a7f3d0', '#5eead4', '#22d3ee', '#0ea5e9', '#4d7cdc', '#3a62b8'],
   },
   {
     value: 'rose',

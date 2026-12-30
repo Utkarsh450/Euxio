@@ -22,7 +22,7 @@ const first: readonly AgentConnection[] = [
     id: 'files',
     name: 'Files',
     address: 'npx files ~/Documents',
-    icon: <FolderOpen className="text-[#1f6bff]" />,
+    icon: <FolderOpen className="text-[#4d7cdc]" />,
     status: 'on',
     tools: [
       { id: 'list', name: 'list_folder', access: 'always' },

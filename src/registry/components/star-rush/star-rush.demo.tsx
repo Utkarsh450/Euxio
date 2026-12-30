@@ -13,8 +13,8 @@ const palettes = [
   {
     value: 'ion',
     label: 'Ion',
-    color: 'linear-gradient(135deg,#22d3ee,#3b82f6,#8b5cf6)',
-    colors: ['#22d3ee', '#3b82f6', '#8b5cf6'],
+    color: 'linear-gradient(135deg,#22d3ee,#4d7cdc,#8b5cf6)',
+    colors: ['#22d3ee', '#4d7cdc', '#8b5cf6'],
   },
   {
     value: 'ember',

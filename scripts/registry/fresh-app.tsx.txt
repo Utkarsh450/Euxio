@@ -36,6 +36,25 @@ import { AgentTask } from '@/components/agent-task';
 import { Jellyfish } from '@/components/jellyfish';
 import { DominoRing } from '@/components/domino-ring';
 import { VoiceThreads } from '@/components/voice-threads';
+import { Magnetic } from '@/components/magnetic';
+import { MarkerText } from '@/components/marker-text';
+import { ScrollWords } from '@/components/scroll-words';
+import { SplitFlap } from '@/components/split-flap';
+import { BentoGrid } from '@/components/bento-grid';
+import { PricingCards } from '@/components/pricing-cards';
+import { TestimonialWall } from '@/components/testimonial-wall';
+import { ComparisonTable } from '@/components/comparison-table';
+import { Timeline } from '@/components/timeline';
+import { AnnouncementBar } from '@/components/announcement-bar';
+import { ScrollStack } from '@/components/scroll-stack';
+import { Lightbox } from '@/components/lightbox';
+import { FloodButton } from '@/components/flood-button';
+import { FoilCard } from '@/components/foil-card';
+import { PeelSticker } from '@/components/peel-sticker';
+import { PictureTrail } from '@/components/picture-trail';
+import { PictureStrip } from '@/components/picture-strip';
+import { BurnAway } from '@/components/burn-away';
+import { ShapeSwarm } from '@/components/shape-swarm';
 import { DotWave } from '@/components/dot-wave';
 import { TwoFactor } from '@/components/two-factor';
 import { TearTicket } from '@/components/tear-ticket';
@@ -246,6 +265,23 @@ export function App() {
       <DominoRing className="h-40">Hello</DominoRing>
       <StandingCards label="Row" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
       <VoiceThreads state="listening" level={() => 0.5} />
+      <Magnetic strength={0.4}>
+        <button type="button">Talk</button>
+      </Magnetic>
+      <MarkerText look="circle">Hello</MarkerText>
+      <ScrollWords>Read me slowly</ScrollWords>
+      <SplitFlap lines={['OSLO 10:05']} />
+      <ScrollStack cards={[{ id: 'a', content: 'A' }]} />
+      <Lightbox pictures={[{ id: 'a', src: '/a.webp', alt: 'A' }]} />
+      <FloodButton color="tomato">Start</FloodButton>
+      <FoilCard foil="gold">Mina</FoilCard>
+      <PeelSticker label="Peel" under="Code">
+        20% off
+      </PeelSticker>
+      <PictureTrail pictures={['/a.webp']}>Hello</PictureTrail>
+      <PictureStrip label="Places" pictures={[{ id: 'a', src: '/a.webp', title: 'A' }]} />
+      <BurnAway className="h-40" ragged={0.5} pictures={[{ src: '/a.webp', alt: 'A' }]} />
+      <ShapeSwarm className="h-40" shape="heart" count={2000} />
       <DotWave state="a">Hello</DotWave>
       <TwoFactor setupUrl="otpauth://totp/a?secret=JBSWY3DP" onVerify={() => {}} />
       <TearTicket
@@ -306,6 +342,24 @@ export function App() {
         paused={0}
         onPausedChange={() => {}}
       />
+      <BentoGrid tiles={[{ id: 'a', title: 'A', text: 'More' }]} />
+      <PricingCards
+        onChoose={() => {}}
+        plans={[
+          { id: 'a', name: 'A', text: 'For one', monthly: 6, yearly: 5, features: ['B'], action: 'Go' },
+        ]}
+      />
+      <TestimonialWall testimonials={[{ id: 'a', words: 'Good.', name: 'Mira' }]} />
+      <ComparisonTable
+        caption="Us and them"
+        columns={[
+          { id: 'us', name: 'Us' },
+          { id: 'them', name: 'Them' },
+        ]}
+        rows={[{ id: 'a', label: 'Fresh', values: { us: true, them: false } }]}
+      />
+      <Timeline items={[{ id: 'a', when: '2019', title: 'Start' }]} />
+      <AnnouncementBar messages={[{ id: 'a', text: 'News' }]} />
       <CardFan label="Fan" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
       <CardToss label="Piles" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
       <RibbedGlass src="/a.webp" alt="A" className="h-40" />

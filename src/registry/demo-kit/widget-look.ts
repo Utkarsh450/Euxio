@@ -12,13 +12,13 @@ export const tints = [
   {
     value: 'own',
     label: 'Its own',
-    color: 'conic-gradient(#ff453a,#ffd60a,#30d158,#0a84ff,#bf5af2,#ff453a)',
+    color: 'conic-gradient(#ff453a,#ffd60a,#30d158,#4d7cdc,#bf5af2,#ff453a)',
   },
   { value: 'red', label: 'Red', color: '#ff453a' },
   { value: 'orange', label: 'Orange', color: '#ff9f0a' },
   { value: 'green', label: 'Green', color: '#30d158' },
   { value: 'cyan', label: 'Cyan', color: '#64d2ff' },
-  { value: 'blue', label: 'Blue', color: '#0a84ff' },
+  { value: 'blue', label: 'Blue', color: '#4d7cdc' },
   { value: 'purple', label: 'Purple', color: '#bf5af2' },
 ] as const satisfies readonly { value: Tint; label: string; color: string }[];
 

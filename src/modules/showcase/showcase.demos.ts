@@ -1,9 +1,31 @@
 import { lazy, type ComponentType } from 'react';
+import { featuredLoaders } from './showcase.demos.featured';
+import type { DemoLoaders } from './showcase.demos.types';
 
-type LoadDemo = () => Promise<{ default: ComponentType }>;
-
-/** Each demo is a file of its own. The browser keeps it, so it is downloaded only once. */
-const loaders: Record<string, LoadDemo> = {
+const loaders: DemoLoaders = {
+  ...featuredLoaders,
+  'bento-grid': async () => ({
+    default: (await import('@/registry/components/bento-grid/bento-grid.demo')).BentoGridDemo,
+  }),
+  'pricing-cards': async () => ({
+    default: (await import('@/registry/components/pricing-cards/pricing-cards.demo'))
+      .PricingCardsDemo,
+  }),
+  'testimonial-wall': async () => ({
+    default: (await import('@/registry/components/testimonial-wall/testimonial-wall.demo'))
+      .TestimonialWallDemo,
+  }),
+  'comparison-table': async () => ({
+    default: (await import('@/registry/components/comparison-table/comparison-table.demo'))
+      .ComparisonTableDemo,
+  }),
+  timeline: async () => ({
+    default: (await import('@/registry/components/timeline/timeline.demo')).TimelineDemo,
+  }),
+  'announcement-bar': async () => ({
+    default: (await import('@/registry/components/announcement-bar/announcement-bar.demo'))
+      .AnnouncementBarDemo,
+  }),
   jellyfish: async () => ({
     default: (await import('@/registry/components/jellyfish/jellyfish.demo')).JellyfishDemo,
   }),
@@ -14,6 +36,47 @@ const loaders: Record<string, LoadDemo> = {
   'voice-threads': async () => ({
     default: (await import('@/registry/components/voice-threads/voice-threads.demo'))
       .VoiceThreadsDemo,
+  }),
+  magnetic: async () => ({
+    default: (await import('@/registry/components/magnetic/magnetic.demo')).MagneticDemo,
+  }),
+  lightbox: async () => ({
+    default: (await import('@/registry/components/lightbox/lightbox.demo')).LightboxDemo,
+  }),
+  'scroll-stack': async () => ({
+    default: (await import('@/registry/components/scroll-stack/scroll-stack.demo')).ScrollStackDemo,
+  }),
+  'marker-text': async () => ({
+    default: (await import('@/registry/components/marker-text/marker-text.demo')).MarkerTextDemo,
+  }),
+  'scroll-words': async () => ({
+    default: (await import('@/registry/components/scroll-words/scroll-words.demo')).ScrollWordsDemo,
+  }),
+  'split-flap': async () => ({
+    default: (await import('@/registry/components/split-flap/split-flap.demo')).SplitFlapDemo,
+  }),
+  'flood-button': async () => ({
+    default: (await import('@/registry/components/flood-button/flood-button.demo')).FloodButtonDemo,
+  }),
+  'foil-card': async () => ({
+    default: (await import('@/registry/components/foil-card/foil-card.demo')).FoilCardDemo,
+  }),
+  'peel-sticker': async () => ({
+    default: (await import('@/registry/components/peel-sticker/peel-sticker.demo')).PeelStickerDemo,
+  }),
+  'picture-trail': async () => ({
+    default: (await import('@/registry/components/picture-trail/picture-trail.demo'))
+      .PictureTrailDemo,
+  }),
+  'picture-strip': async () => ({
+    default: (await import('@/registry/components/picture-strip/picture-strip.demo'))
+      .PictureStripDemo,
+  }),
+  'burn-away': async () => ({
+    default: (await import('@/registry/components/burn-away/burn-away.demo')).BurnAwayDemo,
+  }),
+  'shape-swarm': async () => ({
+    default: (await import('@/registry/components/shape-swarm/shape-swarm.demo')).ShapeSwarmDemo,
   }),
   'dot-wave': async () => ({
     default: (await import('@/registry/components/dot-wave/dot-wave.demo')).DotWaveDemo,
@@ -71,15 +134,9 @@ const loaders: Record<string, LoadDemo> = {
   meadow: async () => ({
     default: (await import('@/registry/components/meadow/meadow.demo')).MeadowDemo,
   }),
-  'sky-lanterns': async () => ({
-    default: (await import('@/registry/components/sky-lanterns/sky-lanterns.demo')).SkyLanternsDemo,
-  }),
   'blinds-picture': async () => ({
     default: (await import('@/registry/components/blinds-picture/blinds-picture.demo'))
       .BlindsPictureDemo,
-  }),
-  'koi-pond': async () => ({
-    default: (await import('@/registry/components/koi-pond/koi-pond.demo')).KoiPondDemo,
   }),
   dandelion: async () => ({
     default: (await import('@/registry/components/dandelion/dandelion.demo')).DandelionDemo,
@@ -113,9 +170,6 @@ const loaders: Record<string, LoadDemo> = {
   'soap-bubbles': async () => ({
     default: (await import('@/registry/components/soap-bubbles/soap-bubbles.demo')).SoapBubblesDemo,
   }),
-  'jelly-text': async () => ({
-    default: (await import('@/registry/components/jelly-text/jelly-text.demo')).JellyTextDemo,
-  }),
   'sequin-wall': async () => ({
     default: (await import('@/registry/components/sequin-wall/sequin-wall.demo')).SequinWallDemo,
   }),
@@ -130,10 +184,6 @@ const loaders: Record<string, LoadDemo> = {
   }),
   'echo-text': async () => ({
     default: (await import('@/registry/components/echo-text/echo-text.demo')).EchoTextDemo,
-  }),
-  'water-picture': async () => ({
-    default: (await import('@/registry/components/water-picture/water-picture.demo'))
-      .WaterPictureDemo,
   }),
   'letter-pit': async () => ({
     default: (await import('@/registry/components/letter-pit/letter-pit.demo')).LetterPitDemo,
@@ -163,10 +213,6 @@ const loaders: Record<string, LoadDemo> = {
   'pixel-swap': async () => ({
     default: (await import('@/registry/components/pixel-swap/pixel-swap.demo')).PixelSwapDemo,
   }),
-  'slide-to-confirm': async () => ({
-    default: (await import('@/registry/components/slide-to-confirm/slide-to-confirm.demo'))
-      .SlideToConfirmDemo,
-  }),
   'one-time-code': async () => ({
     default: (await import('@/registry/components/one-time-code/one-time-code.demo'))
       .OneTimeCodeDemo,
@@ -184,16 +230,6 @@ const loaders: Record<string, LoadDemo> = {
   'discount-field': async () => ({
     default: (await import('@/registry/components/discount-field/discount-field.demo'))
       .DiscountFieldDemo,
-  }),
-  'card-stack': async () => ({
-    default: (await import('@/registry/components/card-stack/card-stack.demo')).CardStackDemo,
-  }),
-  'voice-note': async () => ({
-    default: (await import('@/registry/components/voice-note/voice-note.demo')).VoiceNoteDemo,
-  }),
-  'assignee-picker': async () => ({
-    default: (await import('@/registry/components/assignee-picker/assignee-picker.demo'))
-      .AssigneePickerDemo,
   }),
   'create-menu': async () => ({
     default: (await import('@/registry/components/create-menu/create-menu.demo')).CreateMenuDemo,
@@ -226,9 +262,6 @@ const loaders: Record<string, LoadDemo> = {
   'loading-card': async () => ({
     default: (await import('@/registry/components/loading-card/loading-card.demo')).LoadingCardDemo,
   }),
-  huddle: async () => ({
-    default: (await import('@/registry/components/huddle/huddle.demo')).HuddleDemo,
-  }),
   'progress-tracker': async () => ({
     default: (await import('@/registry/components/progress-tracker/progress-tracker.demo'))
       .ProgressTrackerDemo,
@@ -240,15 +273,9 @@ const loaders: Record<string, LoadDemo> = {
     default: (await import('@/registry/components/decoding-text/decoding-text.demo'))
       .DecodingTextDemo,
   }),
-  'tilt-card': async () => ({
-    default: (await import('@/registry/components/tilt-card/tilt-card.demo')).TiltCardDemo,
-  }),
   'vanishing-input': async () => ({
     default: (await import('@/registry/components/vanishing-input/vanishing-input.demo'))
       .VanishingInputDemo,
-  }),
-  dock: async () => ({
-    default: (await import('@/registry/components/dock/dock.demo')).DockDemo,
   }),
   'word-flip': async () => ({
     default: (await import('@/registry/components/word-flip/word-flip.demo')).WordFlipDemo,
@@ -262,9 +289,6 @@ const loaders: Record<string, LoadDemo> = {
   'expandable-list': async () => ({
     default: (await import('@/registry/components/expandable-list/expandable-list.demo'))
       .ExpandableListDemo,
-  }),
-  'task-board': async () => ({
-    default: (await import('@/registry/components/task-board/task-board.demo')).TaskBoardDemo,
   }),
   'tree-table': async () => ({
     default: (await import('@/registry/components/tree-table/tree-table.demo')).TreeTableDemo,
@@ -340,9 +364,6 @@ const loaders: Record<string, LoadDemo> = {
     default: (await import('@/registry/components/agent-tool-call/agent-tool-call.demo'))
       .AgentToolCallDemo,
   }),
-  'agent-task': async () => ({
-    default: (await import('@/registry/components/agent-task/agent-task.demo')).AgentTaskDemo,
-  }),
   'agent-trace': async () => ({
     default: (await import('@/registry/components/agent-trace/agent-trace.demo')).AgentTraceDemo,
   }),
@@ -394,9 +415,6 @@ const loaders: Record<string, LoadDemo> = {
   'question-cards': async () => ({
     default: (await import('@/registry/components/question-cards/question-cards.demo'))
       .QuestionCardsDemo,
-  }),
-  'weather-card': async () => ({
-    default: (await import('@/registry/components/weather-card/weather-card.demo')).WeatherCardDemo,
   }),
   'live-stream': async () => ({
     default: (await import('@/registry/components/live-stream/live-stream.demo')).LiveStreamDemo,

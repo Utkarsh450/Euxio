@@ -3,7 +3,7 @@ import { ShaderBackdrop } from '@/registry/core/shader';
 import { kaleidoscopeShader } from './kaleidoscope.shader';
 import type { KaleidoscopeProps } from './kaleidoscope.types';
 
-const palette = ['#ff3d81', '#2f6bff', '#ffb52e'] as const;
+const palette = ['#ff3d81', '#4d7cdc', '#ffb52e'] as const;
 
 /** Colored glass between mirrors. Move to turn it, hold to look closer, tap to shake it. */
 export function Kaleidoscope({

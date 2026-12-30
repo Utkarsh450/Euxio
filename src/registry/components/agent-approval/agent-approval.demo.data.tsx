@@ -13,7 +13,7 @@ type Request = Pick<AgentApprovalProps, 'title' | 'target' | 'effect' | 'danger'
 export const requests = {
   delete: {
     title: 'Delete 214 inactive customers',
-    icon: <Database className="text-blue-600 dark:text-blue-400" />,
+    icon: <Database className="text-[#3a62b8] dark:text-[#8fb0f2]" />,
     target: 'Production database',
     effect: <RowsGone before={1284} gone={214} note="They lose access at once. No undo." />,
     danger: true,

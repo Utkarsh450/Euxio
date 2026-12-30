@@ -8,7 +8,7 @@ import type { TaskPriority } from './agent-task.types';
 
 const levels = {
   low: { label: 'Low', bars: 1, color: '#8e8e93' },
-  medium: { label: 'Medium', bars: 2, color: '#0a84ff' },
+  medium: { label: 'Medium', bars: 2, color: '#4d7cdc' },
   high: { label: 'High', bars: 3, color: '#ff9f0a' },
   urgent: { label: 'Urgent', bars: 4, color: '#ff453a' },
 } as const;
@@ -51,7 +51,7 @@ export function TaskFacts({ open, priority, runtime, agents }: TaskFactsProps) {
     },
     runtime !== undefined && {
       name: 'Runtime',
-      icon: <Clock aria-hidden className={cn(styles.factIcon, 'text-[#0a84ff]')} />,
+      icon: <Clock aria-hidden className={cn(styles.factIcon, 'text-[#4d7cdc]')} />,
       text: runtimeText(runtime),
     },
   ].filter((fact) => !!fact);

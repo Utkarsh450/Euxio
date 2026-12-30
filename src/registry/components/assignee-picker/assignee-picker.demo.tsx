@@ -5,7 +5,7 @@ import { assigneePickerMeta } from './assignee-picker.meta';
 
 const people = [
   { id: 'mina', name: 'Mina Okafor', detail: 'Design', colors: '#ff9a6b, #d6409f' },
-  { id: 'theo', name: 'Theo Lind', detail: 'Research', colors: '#7dd3fc, #2563eb' },
+  { id: 'theo', name: 'Theo Lind', detail: 'Research', colors: '#7dd3fc, #4d7cdc' },
   { id: 'aiko', name: 'Aiko Mori', detail: 'Engineering', colors: '#bef264, #059669' },
   { id: 'ravi', name: 'Ravi Sen', detail: 'Product', colors: '#fde68a, #ea580c' },
 ].map(({ colors, ...person }) => ({

@@ -8,6 +8,17 @@ async function open(page: Page, slug: string) {
   await page.getByRole('button', { name: 'Decline' }).click();
 }
 
+test('the whole QR code fits the smallest phones', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  await open(page, 'two-factor');
+  const card = await boxOf(live(page).locator('section').first());
+  const code = await boxOf(live(page).getByRole('img', { name: /QR code/ }));
+  expect(code.x).toBeGreaterThanOrEqual(card.x);
+  expect(code.x + code.width).toBeLessThanOrEqual(card.x + card.width);
+  // Smaller than this is hard to scan.
+  expect(code.width).toBeGreaterThan(110);
+});
+
 test('a ticket opens under the hand, closes again, and comes off with a longer pull', async ({
   page,
 }) => {

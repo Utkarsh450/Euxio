@@ -18,10 +18,10 @@ export const changeStyles = {
   save: 'text-white',
   cancel: 'border border-border bg-card',
   /* The frame moves from one button to the other. */
-  frame: `absolute -inset-y-1 border-[1.5px] border-[#2f6bed] ${smooth}`,
-  corner: 'absolute size-1.5 border border-[#2f6bed] bg-white',
+  frame: `absolute -inset-y-1 border-[1.5px] border-[#4d7cdc] ${smooth}`,
+  corner: 'absolute size-1.5 border border-[#4d7cdc] bg-white',
   tags: 'absolute bottom-full -left-0.5 mb-1.5 flex gap-1 text-caption whitespace-nowrap text-white',
-  tag: 'rounded-[5px] bg-[#2f6bed] px-1.5 py-0.5',
+  tag: 'rounded-[5px] bg-[#4873cd] px-1.5 py-0.5',
   control:
     'mx-2 flex h-11 items-center gap-4 rounded-control px-4 text-small transition-colors duration-300 data-active:bg-muted',
   label: 'w-14',

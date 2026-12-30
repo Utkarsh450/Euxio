@@ -53,6 +53,8 @@ export const installStyles = {
   preview: 'relative min-w-0 rounded-panel border border-border/60 bg-muted p-2',
   stage:
     'relative isolate flex h-80 items-center justify-center overflow-hidden rounded-[20px] bg-black sm:h-[440px]',
+  /* As large as the component, so nothing moves when it arrives. */
+  slider: 'min-h-14 w-72 max-w-full',
   light:
     'absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 data-shown:opacity-100 motion-reduce:transition-none',
   grain: 'film-grain pointer-events-none absolute inset-0 -z-10',

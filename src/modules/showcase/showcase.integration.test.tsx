@@ -3,12 +3,14 @@ import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router';
+import { mockScreen } from '@/shared/testing/mock-screen';
 import { featuredIn } from './showcase.featured';
 import { kindPath, ofKind } from './showcase.library';
 import { Showcase } from './showcase.component';
 
 /** Waits until every demo has been downloaded. */
 async function setup(address = '/') {
+  mockScreen(true);
   const view = render(
     <MemoryRouter initialEntries={[address]}>
       <Showcase />

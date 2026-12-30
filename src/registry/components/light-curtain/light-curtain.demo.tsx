@@ -7,8 +7,8 @@ const palettes = [
   {
     value: 'north',
     label: 'North',
-    color: 'linear-gradient(135deg,#2ee6a6,#3b82f6,#a855f7)',
-    colors: ['#2ee6a6', '#3b82f6', '#a855f7'],
+    color: 'linear-gradient(135deg,#2ee6a6,#4d7cdc,#a855f7)',
+    colors: ['#2ee6a6', '#4d7cdc', '#a855f7'],
   },
   {
     value: 'dawn',

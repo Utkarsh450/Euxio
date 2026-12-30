@@ -12,7 +12,7 @@ import { securityCheckMeta } from './security-check.meta';
 const colors = [
   { value: '#12a150', label: 'Green', color: '#12a150' },
   { value: 'var(--color-foreground)', label: 'Ink', color: 'var(--color-foreground)' },
-  { value: '#1f6bff', label: 'Blue', color: '#1f6bff' },
+  { value: '#4d7cdc', label: 'Blue', color: '#4d7cdc' },
   { value: '#e8437f', label: 'Pink', color: '#e8437f' },
 ] as const;
 const all = [

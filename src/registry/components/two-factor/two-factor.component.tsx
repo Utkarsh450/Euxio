@@ -70,73 +70,75 @@ export function TwoFactor({
       <output id={`${id}text`} className={cn(styles.text, flow.error && styles.wrong)}>
         <TextSwap id={flow.error ?? text}>{flow.error ?? (checking ? 'Checking' : text)}</TextSwap>
       </output>
-      <motion.div
-        initial={false}
-        animate={{ height: stageHeight(step) }}
-        transition={still ? instant : { ...spring, visualDuration: 0.5 }}
-        className={styles.stage}
-      >
-        <div ref={stage}>
-          <svg
-            role="img"
-            aria-label="QR code for your authenticator app"
-            aria-hidden={step !== 'scan'}
-            style={{ left: TILE.x, top: TILE.y, width: TILE.size, height: stageHeight(step) }}
-            className={cn(styles.tile, step !== 'scan' && 'opacity-0')}
-          />
-          <Code
-            ref={flow.field}
-            code={code}
-            shown={step === 'code'}
-            wrong={wrong}
-            checking={checking}
-            describedBy={`${id}text`}
-            onType={(typed) => void flow.type(typed)}
-          />
-          <div ref={host} aria-hidden className={styles.stones}>
-            <canvas ref={canvas} className={styles.canvas} />
+      <div className={styles.room}>
+        <motion.div
+          initial={false}
+          animate={{ height: stageHeight(step) }}
+          transition={still ? instant : { ...spring, visualDuration: 0.5 }}
+          className={styles.stage}
+        >
+          <div ref={stage}>
+            <svg
+              role="img"
+              aria-label="QR code for your authenticator app"
+              aria-hidden={step !== 'scan'}
+              style={{ left: TILE.x, top: TILE.y, width: TILE.size, height: stageHeight(step) }}
+              className={cn(styles.tile, step !== 'scan' && 'opacity-0')}
+            />
+            <Code
+              ref={flow.field}
+              code={code}
+              shown={step === 'code'}
+              wrong={wrong}
+              checking={checking}
+              describedBy={`${id}text`}
+              onType={(typed) => void flow.type(typed)}
+            />
+            <div ref={host} aria-hidden className={styles.stones}>
+              <canvas ref={canvas} className={styles.canvas} />
+            </div>
+            <motion.div
+              aria-hidden
+              data-frame={look}
+              initial={false}
+              animate={frame}
+              transition={still ? instant : springy}
+              className={cn(styles.frame, frameLooks[look])}
+            >
+              {checking && !still && (
+                <svg className={styles.light}>
+                  <motion.rect
+                    x="1"
+                    y="1"
+                    rx="17"
+                    pathLength={100}
+                    fill="none"
+                    stroke="var(--foreground)"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeDasharray="16 84"
+                    initial={{ strokeDashoffset: 100 }}
+                    animate={{ strokeDashoffset: 0 }}
+                    transition={{ duration: 1.1, ease: 'linear', repeat: Infinity }}
+                    style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)' }}
+                  />
+                </svg>
+              )}
+              {step === 'on' && (
+                <motion.span
+                  initial={still ? false : { opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ ...springy, delay: 0.14 }}
+                  className={styles.done}
+                >
+                  <ShieldCheck />
+                  Two-factor is on
+                </motion.span>
+              )}
+            </motion.div>
           </div>
-          <motion.div
-            aria-hidden
-            data-frame={look}
-            initial={false}
-            animate={frame}
-            transition={still ? instant : springy}
-            className={cn(styles.frame, frameLooks[look])}
-          >
-            {checking && !still && (
-              <svg className={styles.light}>
-                <motion.rect
-                  x="1"
-                  y="1"
-                  rx="17"
-                  pathLength={100}
-                  fill="none"
-                  stroke="var(--foreground)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeDasharray="16 84"
-                  initial={{ strokeDashoffset: 100 }}
-                  animate={{ strokeDashoffset: 0 }}
-                  transition={{ duration: 1.1, ease: 'linear', repeat: Infinity }}
-                  style={{ width: 'calc(100% - 2px)', height: 'calc(100% - 2px)' }}
-                />
-              </svg>
-            )}
-            {step === 'on' && (
-              <motion.span
-                initial={still ? false : { opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ ...springy, delay: 0.14 }}
-                className={styles.done}
-              >
-                <ShieldCheck />
-                Two-factor is on
-              </motion.span>
-            )}
-          </motion.div>
-        </div>
-      </motion.div>
+        </motion.div>
+      </div>
       {step === 'scan' && key && (
         <div className={styles.key}>
           <span className={styles.keyText}>{key}</span>

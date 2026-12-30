@@ -36,6 +36,38 @@ test('the home page opens without the pictures further down, and loads them on t
     .toBeGreaterThan(0);
 });
 
+test('the home page downloads a demo, and the animation library, only when you come near', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  const scripts: string[] = [];
+  const errors: string[] = [];
+  page.on('request', (request) => {
+    if (request.resourceType() === 'script') scripts.push(new URL(request.url()).pathname);
+  });
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+  const has = (name: string) => scripts.some((path) => path.includes(`/${name}`));
+  await page.goto('/', { waitUntil: 'networkidle' });
+  expect(scripts.filter((path) => path.includes('.demo-'))).toEqual([]);
+  expect(has('slide-to-confirm')).toBe(false);
+  // Before that, its place already shows the finished component.
+  const slider = page.locator('#install').getByRole('slider', { name: 'Slide to pay $80' });
+  await expect(slider).toBeAttached();
+  await page.locator('#dock').scrollIntoViewIfNeeded();
+  await expect.poll(() => has('dock.demo-')).toBe(true);
+  await slider.scrollIntoViewIfNeeded();
+  await expect.poll(() => has('slide-to-confirm')).toBe(true);
+  await slider.focus();
+  await expect(async () => {
+    await page.keyboard.press('End');
+    await expect(page.locator('#install').getByText('Paid', { exact: true }).first()).toBeVisible({
+      timeout: 2500,
+    });
+  }).toPass({ timeout: 10_000 });
+  expect(errors).toEqual([]);
+});
+
 test('every picture of ours is WebP', async ({ page }) => {
   const seen = pictures(page);
   await page.goto('/components/');

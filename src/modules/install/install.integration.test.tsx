@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { mockScreen } from '@/shared/testing/mock-screen';
 import { siteConfig } from '@/shared/config/site.config';
 import { CopyInstall } from './copy-install.component';
 import { Install } from './install.component';
@@ -75,14 +76,18 @@ describe('Install', () => {
   });
 
   it('changes the background and shows the code', async () => {
+    mockScreen(true);
     render(<Install />, { wrapper: MemoryRouter });
     await userEvent.click(screen.getByRole('radio', { name: 'Lagoon' }));
     expect(screen.getByRole('radio', { name: 'Lagoon' })).toBeChecked();
     await userEvent.click(screen.getByRole('button', { name: 'Code' }));
     expect(screen.getByText(/<SlideToConfirm/)).toBeVisible();
     await userEvent.click(screen.getByRole('button', { name: 'Preview' }));
-    expect(screen.getByRole('slider', { name: 'Slide to pay $80' })).toBeInTheDocument();
-  });
+    // Its code is downloaded first, which takes longer on a busy computer.
+    expect(
+      await screen.findByRole('slider', { name: 'Slide to pay $80' }, { timeout: 8000 }),
+    ).toBeInTheDocument();
+  }, 10_000);
 
   it('has no automatic accessibility violations', async () => {
     const { container } = render(<Install />, { wrapper: MemoryRouter });

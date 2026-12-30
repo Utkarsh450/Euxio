@@ -159,6 +159,17 @@ async function widgets(colorScheme, art) {
 
 /** These are about their movement, so they are caught in the act, on an empty page. */
 const moving = {
+  'cohort-chart': [0.02, 0.05],
+  'command-menu': [0.02, 0.05],
+  'contour-map': [0.5, 0.5],
+  'dot-sea': [0.5, 0.5],
+  kaleidoscope: [0.5, 0.5],
+  'light-curtain': [0.5, 0.5],
+  'paper-plane': [0.02, 0.05],
+  'question-cards': [0.02, 0.05],
+  'sankey-chart': [0.02, 0.05],
+  'switch-widget': [0.02, 0.05],
+  'water-widget': [0.02, 0.05],
   'standing-cards': [0.42, 0.45],
   'card-fan': [0.5, 0.5],
   'bent-wall': [0.5, 0.5],
@@ -200,9 +211,40 @@ const moving = {
   'tear-ticket': [0.05, 0.05],
   'picture-drop': [0.05, 0.05],
   'dot-wave': [0.05, 0.05],
+  magnetic: [0.02, 0.05],
+  lightbox: [0.02, 0.05],
+  'marker-text': [0.02, 0.05],
+  'scroll-words': [0.02, 0.05],
+  'split-flap': [0.02, 0.05],
+  'scroll-stack': [0.02, 0.05],
+  timeline: [0.02, 0.05],
+  'bento-grid': [0.02, 0.05],
+  'pricing-cards': [0.02, 0.05],
+  'comparison-table': [0.02, 0.05],
+  'announcement-bar': [0.02, 0.05],
+  'testimonial-wall': [0.02, 0.05],
+  'flood-button': [0.02, 0.05],
+  'foil-card': [0.42, 0.42],
+  'peel-sticker': [0.02, 0.05],
+  'picture-trail': [0.02, 0.4],
+  'picture-strip': [0.45, 0.5],
+  'burn-away': [0.44, 0.6, 'tap'],
+  'shape-swarm': [0.03, 0.05],
+};
+/** Wide ones are shown smaller, so nothing is cut off at the sides. */
+const shrink = (zoom) => async (_page, stage) => {
+  await stage
+    .locator('[class*="max-w-"]')
+    .first()
+    .evaluate((box, scale) => {
+      box.style.zoom = scale;
+    }, zoom);
 };
 /** What has to be done first to see what these are about. */
 const scenes = {
+  'bento-grid': shrink(0.86),
+  'pricing-cards': shrink(0.8),
+  'comparison-table': shrink(0.88),
   async 'tear-ticket'(page, stage) {
     const box = await stage.locator('[data-stub]').boundingBox();
     await page.mouse.move(box.x + box.width - 30, box.y + 50);
@@ -214,6 +256,38 @@ const scenes = {
     await page.waitForTimeout(2600);
     await stage.getByRole('button', { name: 'Use Tulip field' }).click();
     await page.waitForTimeout(80);
+  },
+  async 'scroll-words'(page, stage) {
+    await stage.locator('section').evaluate((box) => box.scrollTo(0, box.scrollHeight * 0.16));
+  },
+  async timeline(page, stage) {
+    await stage.locator('section').evaluate((box) => box.scrollTo(0, 90));
+    await page.waitForTimeout(700);
+  },
+  async 'scroll-stack'(page, stage) {
+    await stage.locator('section').evaluate((box) => box.scrollTo(0, 560));
+  },
+  async 'flood-button'(page, stage) {
+    const box = await stage.getByRole('button', { name: 'Get started' }).boundingBox();
+    await page.mouse.move(box.x + 12, box.y - 10);
+    await page.mouse.move(box.x + 14, box.y + 20);
+  },
+  async 'peel-sticker'(page, stage) {
+    const box = await stage.getByRole('button', { name: 'Peel off the sticker' }).boundingBox();
+    const [x, y] = [box.x + box.width - 5, box.y + box.height - 5];
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x - 130, y - 80, { steps: 10 });
+  },
+  async 'picture-trail'(page, stage) {
+    const box = await stage.boundingBox();
+    for (let i = 0; i <= 30; i += 1) {
+      await page.mouse.move(
+        box.x + box.width / 2 - 260 + i * 17,
+        box.y + box.height / 2 + Math.sin(i / 5) * 90,
+      );
+      await page.waitForTimeout(16);
+    }
   },
   async 'dot-wave'(page, stage) {
     await stage.getByRole('button', { name: 'Ship it' }).click();
@@ -231,7 +305,7 @@ async function inMotion(colorScheme) {
     const stage = page.getByRole('region', { name: /, live$/ });
     await stage
       .locator(
-        'canvas, [data-letter], [data-tile], [data-echo], [data-jelly], [data-neon], [data-card], [data-floor], [data-stub]',
+        'canvas, [data-letter], [data-tile], [data-echo], [data-jelly], [data-neon], [data-card], [data-floor], [data-stub], button, [data-trail], [class*=perspective]',
       )
       .first()
       .waitFor({ state: 'attached' });
@@ -262,12 +336,22 @@ async function inMotion(colorScheme) {
     if (action === 'pull') await page.mouse.move(x, y - 110, { steps: 6 });
     await scenes[slug]?.(page, stage);
     await page.waitForTimeout(
-      { topple: 1000, tap: 420, burst: 820, hold: 1100 }[action] ??
-        { 'pixel-swap': 60, 'dot-wave': 130, 'picture-drop': 380 }[slug] ??
-        600,
+      slug === 'burn-away'
+        ? 700
+        : ({ topple: 1000, tap: 420, burst: 820, hold: 1100 }[action] ??
+            {
+              'flood-button': 70,
+              'picture-trail': 0,
+              'pixel-swap': 60,
+              'dot-wave': 130,
+              'picture-drop': 380,
+            }[slug] ??
+            600),
     );
     const height = Math.min(clip.height, box.height - 4);
-    const width = ['letter-pit', 'sequin-wall'].includes(slug) ? box.width - 4 : clip.width;
+    const width = ['letter-pit', 'sequin-wall', 'scroll-words', 'picture-strip'].includes(slug)
+      ? box.width - 4
+      : clip.width;
     await save(page, `${slug}-${colorScheme}`, {
       x: box.x + (box.width - width) / 2,
       y: box.y + (box.height - height) / 2,

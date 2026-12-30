@@ -17,7 +17,7 @@ export const agentConnectionsStyles = {
   arrow:
     'ml-auto size-4 shrink-0 text-muted-foreground transition-transform duration-200 motion-reduce:transition-none data-open:rotate-180',
   switch:
-    'relative h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full bg-foreground/18 transition-colors duration-200 outline-none before:absolute before:top-0.5 before:left-0.5 before:size-5 before:rounded-full before:bg-white before:shadow-[0_1px_2px_rgb(0_0_0/0.25)] before:transition-transform before:duration-200 after:absolute after:-inset-2.5 checked:bg-[#1f6bff] checked:before:translate-x-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card motion-reduce:before:transition-none',
+    'relative h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full bg-foreground/18 transition-[background-color,box-shadow] duration-200 outline-none before:absolute before:top-0.5 before:left-0.5 before:size-5 before:rounded-full before:bg-white before:shadow-[0_1px_2px_rgb(0_0_0/0.25)] before:transition-transform before:duration-200 after:absolute after:-inset-2.5 checked:bg-[#4d7cdc] checked:shadow-[0_0_18px_-1px_rgb(77_124_220/0.7)] checked:before:translate-x-4 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card motion-reduce:before:transition-none',
   tools: 'px-2 pb-2',
   tool: 'flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-xl py-1.5 pr-1 pl-2',
   toolWords: 'min-w-0 grow basis-40',

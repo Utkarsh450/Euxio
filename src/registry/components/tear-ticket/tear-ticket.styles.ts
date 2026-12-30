@@ -23,7 +23,7 @@ export const papers = {
   flight: {
     body: 'bg-white text-[#14171f]',
     stub: 'bg-white text-[#14171f]',
-    stamp: 'text-[#1846c9]',
+    stamp: 'text-[#4873cd]',
   },
   train: {
     body: 'bg-[#f7edd3] text-[#173f30]',
@@ -50,11 +50,11 @@ export const stamps = {
 } as const;
 
 export const flightStyles = {
-  band: 'flex h-11 items-center justify-between bg-[#1846c9] px-5 text-sm font-medium text-white',
+  band: 'flex h-11 items-center justify-between bg-[#4873cd] px-5 text-sm font-medium text-white',
   main: 'px-5 pt-5 pb-6',
   route: 'grid grid-cols-[auto_1fr_auto] items-center gap-3',
   code: 'text-[2.625rem] leading-none font-semibold tracking-[-0.045em]',
-  arc: 'w-full text-[#1846c9]',
+  arc: 'w-full text-[#4873cd]',
   ends: 'mt-2 flex justify-between text-sm leading-5',
   time: 'font-semibold tabular-nums',
   city: 'text-[#565c69]',

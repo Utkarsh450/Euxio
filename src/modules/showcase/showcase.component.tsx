@@ -4,7 +4,7 @@ import { CopyInstall } from '@/modules/install';
 import { SeasonCap } from '@/modules/seasons';
 import { SectionHeader } from '@/shared/ui/section-header';
 import { ShowcaseSidebar } from './showcase-sidebar.component';
-import { ShowcaseDemo } from './showcase-demo.component';
+import { ShowcaseFeaturedDemo } from './showcase-featured-demo.component';
 import { featuredIn } from './showcase.featured';
 import { useShowcaseGroup } from './showcase.hook';
 import { hasSnow, rowSpan } from './showcase.layout';
@@ -36,9 +36,7 @@ export function Showcase() {
                 className={styles.item}
               >
                 {hasSnow(index) && <SeasonCap />}
-                <div className={styles.demo}>
-                  <ShowcaseDemo slug={slug} name={name} />
-                </div>
+                <ShowcaseFeaturedDemo slug={slug} name={name} />
                 <div className={styles.caption}>
                   <div className={styles.text}>
                     <h3 className={styles.name}>{name}</h3>

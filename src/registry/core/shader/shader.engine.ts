@@ -76,7 +76,9 @@ export function createShaderEngine(host: HTMLElement, options: EngineOptions): S
     program.number('uPictureShape', picture.shape());
     program.colors('uInk', ink);
     program.colors('uColors', settings.colors.flatMap(rgbOf));
-    for (const [name, value] of Object.entries(settings.values)) program.number(name, value);
+    for (const [name, value] of Object.entries(settings.values)) {
+      program.number(name, typeof value === 'function' ? value() : value);
+    }
     program.draw();
     return !still && (settings.speed > 0 || active);
   }

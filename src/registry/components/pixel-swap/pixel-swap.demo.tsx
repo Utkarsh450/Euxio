@@ -6,7 +6,7 @@ import { pixelSwapMeta } from './pixel-swap.meta';
 const colors = [
   { value: 'text', label: 'Text color', color: 'var(--foreground)' },
   { value: 'pink', label: 'Pink', color: '#ff3d81' },
-  { value: 'blue', label: 'Blue', color: '#0a84ff' },
+  { value: 'blue', label: 'Blue', color: '#4d7cdc' },
   { value: 'lime', label: 'Lime', color: '#c6f135' },
 ] as const;
 type Color = (typeof colors)[number]['value'];

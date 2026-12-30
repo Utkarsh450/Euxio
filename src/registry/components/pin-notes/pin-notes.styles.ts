@@ -2,7 +2,7 @@ import { agentCard } from '@/registry/core/agent-status';
 
 /** `--pin` is the color of the pins. Change it with a class or a style. */
 export const pinNotesStyles = {
-  root: 'w-full max-w-sm text-[0.8125rem] leading-5 [--pin:#2563eb]',
+  root: 'w-full max-w-sm text-[0.8125rem] leading-5 [--pin:#4873cd]',
   frame: 'relative',
   layer: 'pointer-events-none absolute inset-0 *:pointer-events-auto',
   /* It covers the design, so its own buttons rest while you choose. */

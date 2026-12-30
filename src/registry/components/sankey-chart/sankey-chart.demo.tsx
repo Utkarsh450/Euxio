@@ -4,7 +4,7 @@ import { SankeyChart } from './sankey-chart.component';
 import { sankeyChartMeta } from './sankey-chart.meta';
 
 const sources = [
-  { id: 'search', label: 'Search', color: '#3B82F6' },
+  { id: 'search', label: 'Search', color: '#4d7cdc' },
   { id: 'social', label: 'Social', color: '#EC4899' },
   { id: 'email', label: 'Email', color: '#F59E0B' },
   { id: 'direct', label: 'Direct', color: '#10B981' },

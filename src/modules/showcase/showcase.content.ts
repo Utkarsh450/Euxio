@@ -73,6 +73,19 @@ import { weatherCardMeta } from '@/registry/components/weather-card/weather-card
 import { jellyfishMeta } from '@/registry/components/jellyfish/jellyfish.meta';
 import { dominoRingMeta } from '@/registry/components/domino-ring/domino-ring.meta';
 import { voiceThreadsMeta } from '@/registry/components/voice-threads/voice-threads.meta';
+import { magneticMeta } from '@/registry/components/magnetic/magnetic.meta';
+import { lightboxMeta } from '@/registry/components/lightbox/lightbox.meta';
+import { scrollStackMeta } from '@/registry/components/scroll-stack/scroll-stack.meta';
+import { markerTextMeta } from '@/registry/components/marker-text/marker-text.meta';
+import { scrollWordsMeta } from '@/registry/components/scroll-words/scroll-words.meta';
+import { splitFlapMeta } from '@/registry/components/split-flap/split-flap.meta';
+import { floodButtonMeta } from '@/registry/components/flood-button/flood-button.meta';
+import { foilCardMeta } from '@/registry/components/foil-card/foil-card.meta';
+import { peelStickerMeta } from '@/registry/components/peel-sticker/peel-sticker.meta';
+import { pictureTrailMeta } from '@/registry/components/picture-trail/picture-trail.meta';
+import { pictureStripMeta } from '@/registry/components/picture-strip/picture-strip.meta';
+import { burnAwayMeta } from '@/registry/components/burn-away/burn-away.meta';
+import { shapeSwarmMeta } from '@/registry/components/shape-swarm/shape-swarm.meta';
 import { dotWaveMeta } from '@/registry/components/dot-wave/dot-wave.meta';
 import { twoFactorMeta } from '@/registry/components/two-factor/two-factor.meta';
 import { tearTicketMeta } from '@/registry/components/tear-ticket/tear-ticket.meta';
@@ -120,6 +133,12 @@ import { butterfliesMeta } from '@/registry/components/butterflies/butterflies.m
 import { meadowMeta } from '@/registry/components/meadow/meadow.meta';
 import { skyLanternsMeta } from '@/registry/components/sky-lanterns/sky-lanterns.meta';
 import { blindsPictureMeta } from '@/registry/components/blinds-picture/blinds-picture.meta';
+import { bentoGridMeta } from '@/registry/components/bento-grid/bento-grid.meta';
+import { pricingCardsMeta } from '@/registry/components/pricing-cards/pricing-cards.meta';
+import { testimonialWallMeta } from '@/registry/components/testimonial-wall/testimonial-wall.meta';
+import { comparisonTableMeta } from '@/registry/components/comparison-table/comparison-table.meta';
+import { timelineMeta } from '@/registry/components/timeline/timeline.meta';
+import { announcementBarMeta } from '@/registry/components/announcement-bar/announcement-bar.meta';
 import { topicOf } from './showcase.topics';
 
 /**
@@ -141,6 +160,19 @@ const listed = [
   { ...fireworksMeta, group: 'components', height: 328 },
   { ...silkRibbonsMeta, group: 'components', height: 328 },
   { ...voiceThreadsMeta, group: 'components', height: 328 },
+  { ...magneticMeta, group: 'components', height: 328 },
+  { ...lightboxMeta, group: 'components', height: 400 },
+  { ...scrollStackMeta, group: 'components', height: 440 },
+  { ...markerTextMeta, group: 'components', height: 328 },
+  { ...scrollWordsMeta, group: 'components', height: 440 },
+  { ...splitFlapMeta, group: 'components', height: 360 },
+  { ...floodButtonMeta, group: 'components', height: 328 },
+  { ...foilCardMeta, group: 'components', height: 400 },
+  { ...peelStickerMeta, group: 'components', height: 360 },
+  { ...pictureTrailMeta, group: 'components', height: 440 },
+  { ...pictureStripMeta, group: 'components', height: 400 },
+  { ...burnAwayMeta, group: 'components', height: 400 },
+  { ...shapeSwarmMeta, group: 'components', height: 400 },
   { ...dotWaveMeta, group: 'components', height: 440 },
   { ...twoFactorMeta, group: 'components', height: 460 },
   { ...tearTicketMeta, group: 'components', height: 520 },
@@ -203,6 +235,7 @@ const listed = [
   { ...avatarGroupMeta, group: 'components', height: 240 },
   { ...likeButtonMeta, group: 'components', height: 240 },
   { ...starRatingMeta, group: 'components', height: 264 },
+  { ...announcementBarMeta, group: 'components', height: 360 },
   { ...huddleMeta, group: 'blocks', height: 328 },
   { ...cardStackMeta, group: 'blocks', height: 464 },
   { ...taskBoardMeta, group: 'blocks', height: 392 },
@@ -249,6 +282,11 @@ const listed = [
   { ...questionCardsMeta, group: 'blocks', height: 440 },
   { ...securityCheckMeta, group: 'blocks', height: 488 },
   { ...pausePlanMeta, group: 'blocks', height: 440 },
+  { ...bentoGridMeta, group: 'blocks', height: 440 },
+  { ...pricingCardsMeta, group: 'blocks', height: 520 },
+  { ...testimonialWallMeta, group: 'blocks', height: 440 },
+  { ...comparisonTableMeta, group: 'blocks', height: 488 },
+  { ...timelineMeta, group: 'blocks', height: 440 },
   { ...weatherCardMeta, group: 'blocks', height: 488 },
   ...widgets,
 ] as const;
