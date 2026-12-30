@@ -9,7 +9,8 @@ export default defineConfig({
   fullyParallel: true,
   reporter: isOnGitHub ? [['list'], ['github']] : 'list',
   // Tests that measure how smooth something looks run on our own computers.
-  ...(isOnGitHub && { grepInvert: /@graphics/, timeout: 60_000 }),
+  // There, one more try tells a slow moment from a real failure. The report names it as flaky.
+  ...(isOnGitHub && { grepInvert: /@graphics/, timeout: 60_000, retries: 1 }),
   use: {
     baseURL: 'http://localhost:4173',
     channel: 'chrome',

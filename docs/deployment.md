@@ -16,6 +16,8 @@ tag euxio-ui@1.2.3 ─► Release installer ─► npm
 | `release.yml`    | a tag `euxio-ui@…`                                | Tests the installer again, publishes it with a signature of where it was built, and writes the release                                                                     |
 | `dependabot.yml` | every Monday                                      | One pull request with all small updates                                                                                                                                    |
 
+GitHub's machines have no graphics card and are sometimes slow. A browser test that fails there gets one more try, and the report calls it flaky when that helps. Look at a name that comes up again.
+
 Actions of others are named by their exact commit, so nobody can change them under us. Dependabot raises them.
 
 ## Settings that live outside this repository
