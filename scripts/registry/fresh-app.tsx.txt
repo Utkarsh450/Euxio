@@ -40,6 +40,12 @@ import { Magnetic } from '@/components/magnetic';
 import { MarkerText } from '@/components/marker-text';
 import { ScrollWords } from '@/components/scroll-words';
 import { SplitFlap } from '@/components/split-flap';
+import { BentoGrid } from '@/components/bento-grid';
+import { PricingCards } from '@/components/pricing-cards';
+import { TestimonialWall } from '@/components/testimonial-wall';
+import { ComparisonTable } from '@/components/comparison-table';
+import { Timeline } from '@/components/timeline';
+import { AnnouncementBar } from '@/components/announcement-bar';
 import { ScrollStack } from '@/components/scroll-stack';
 import { Lightbox } from '@/components/lightbox';
 import { FloodButton } from '@/components/flood-button';
@@ -336,6 +342,24 @@ export function App() {
         paused={0}
         onPausedChange={() => {}}
       />
+      <BentoGrid tiles={[{ id: 'a', title: 'A', text: 'More' }]} />
+      <PricingCards
+        onChoose={() => {}}
+        plans={[
+          { id: 'a', name: 'A', text: 'For one', monthly: 6, yearly: 5, features: ['B'], action: 'Go' },
+        ]}
+      />
+      <TestimonialWall testimonials={[{ id: 'a', words: 'Good.', name: 'Mira' }]} />
+      <ComparisonTable
+        caption="Us and them"
+        columns={[
+          { id: 'us', name: 'Us' },
+          { id: 'them', name: 'Them' },
+        ]}
+        rows={[{ id: 'a', label: 'Fresh', values: { us: true, them: false } }]}
+      />
+      <Timeline items={[{ id: 'a', when: '2019', title: 'Start' }]} />
+      <AnnouncementBar messages={[{ id: 'a', text: 'News' }]} />
       <CardFan label="Fan" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
       <CardToss label="Piles" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
       <RibbedGlass src="/a.webp" alt="A" className="h-40" />

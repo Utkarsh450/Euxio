@@ -3,6 +3,7 @@ export const topics = [
   { value: 'text', label: 'Text effects' },
   { value: 'backgrounds', label: 'Backgrounds' },
   { value: 'kinetic', label: 'Kinetic & 3D' },
+  { value: 'landing', label: 'Landing pages' },
   { value: 'input', label: 'Forms & input' },
   { value: 'work', label: 'Work & teams' },
   { value: 'data', label: 'Data & charts' },
@@ -27,6 +28,36 @@ const info: Readonly<Record<string, TopicInfo>> = {
   'decoding-text': { topic: 'text', keywords: 'scramble encrypted matrix headline', round: 5 },
   'word-flip': { topic: 'text', keywords: 'rotating words typewriter headline', round: 5 },
 
+  'bento-grid': {
+    topic: 'landing',
+    keywords: 'tiles features sections cards layout expand mosaic',
+    round: 30,
+  },
+  'pricing-cards': {
+    topic: 'landing',
+    keywords: 'plans subscription billing monthly yearly toggle saas checkout',
+    round: 30,
+  },
+  'testimonial-wall': {
+    topic: 'landing',
+    keywords: 'reviews quotes customers social proof columns scroll',
+    round: 30,
+  },
+  'comparison-table': {
+    topic: 'landing',
+    keywords: 'versus competitors features check pricing us them',
+    round: 30,
+  },
+  timeline: {
+    topic: 'landing',
+    keywords: 'history roadmap milestones changelog steps scroll progress',
+    round: 30,
+  },
+  'announcement-bar': {
+    topic: 'landing',
+    keywords: 'banner notice news promo top header dismiss',
+    round: 30,
+  },
   'standing-cards': {
     topic: 'kinetic',
     keywords: '3d gallery domino pictures photos topple fall row vertical drag orbit',

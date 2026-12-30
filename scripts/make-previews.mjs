@@ -206,6 +206,12 @@ const moving = {
   'scroll-words': [0.02, 0.05],
   'split-flap': [0.02, 0.05],
   'scroll-stack': [0.02, 0.05],
+  timeline: [0.02, 0.05],
+  'bento-grid': [0.02, 0.05],
+  'pricing-cards': [0.02, 0.05],
+  'comparison-table': [0.02, 0.05],
+  'announcement-bar': [0.02, 0.05],
+  'testimonial-wall': [0.02, 0.05],
   'flood-button': [0.02, 0.05],
   'foil-card': [0.42, 0.42],
   'peel-sticker': [0.02, 0.05],
@@ -214,8 +220,20 @@ const moving = {
   'burn-away': [0.44, 0.6, 'tap'],
   'shape-swarm': [0.03, 0.05],
 };
+/** Wide ones are shown smaller, so nothing is cut off at the sides. */
+const shrink = (zoom) => async (_page, stage) => {
+  await stage
+    .locator('[class*="max-w-"]')
+    .first()
+    .evaluate((box, scale) => {
+      box.style.zoom = scale;
+    }, zoom);
+};
 /** What has to be done first to see what these are about. */
 const scenes = {
+  'bento-grid': shrink(0.86),
+  'pricing-cards': shrink(0.8),
+  'comparison-table': shrink(0.88),
   async 'tear-ticket'(page, stage) {
     const box = await stage.locator('[data-stub]').boundingBox();
     await page.mouse.move(box.x + box.width - 30, box.y + 50);
@@ -230,6 +248,10 @@ const scenes = {
   },
   async 'scroll-words'(page, stage) {
     await stage.locator('section').evaluate((box) => box.scrollTo(0, box.scrollHeight * 0.16));
+  },
+  async timeline(page, stage) {
+    await stage.locator('section').evaluate((box) => box.scrollTo(0, 90));
+    await page.waitForTimeout(700);
   },
   async 'scroll-stack'(page, stage) {
     await stage.locator('section').evaluate((box) => box.scrollTo(0, 560));

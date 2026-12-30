@@ -133,6 +133,12 @@ import { butterfliesMeta } from '@/registry/components/butterflies/butterflies.m
 import { meadowMeta } from '@/registry/components/meadow/meadow.meta';
 import { skyLanternsMeta } from '@/registry/components/sky-lanterns/sky-lanterns.meta';
 import { blindsPictureMeta } from '@/registry/components/blinds-picture/blinds-picture.meta';
+import { bentoGridMeta } from '@/registry/components/bento-grid/bento-grid.meta';
+import { pricingCardsMeta } from '@/registry/components/pricing-cards/pricing-cards.meta';
+import { testimonialWallMeta } from '@/registry/components/testimonial-wall/testimonial-wall.meta';
+import { comparisonTableMeta } from '@/registry/components/comparison-table/comparison-table.meta';
+import { timelineMeta } from '@/registry/components/timeline/timeline.meta';
+import { announcementBarMeta } from '@/registry/components/announcement-bar/announcement-bar.meta';
 import { topicOf } from './showcase.topics';
 
 /**
@@ -229,6 +235,7 @@ const listed = [
   { ...avatarGroupMeta, group: 'components', height: 240 },
   { ...likeButtonMeta, group: 'components', height: 240 },
   { ...starRatingMeta, group: 'components', height: 264 },
+  { ...announcementBarMeta, group: 'components', height: 360 },
   { ...huddleMeta, group: 'blocks', height: 328 },
   { ...cardStackMeta, group: 'blocks', height: 464 },
   { ...taskBoardMeta, group: 'blocks', height: 392 },
@@ -275,6 +282,11 @@ const listed = [
   { ...questionCardsMeta, group: 'blocks', height: 440 },
   { ...securityCheckMeta, group: 'blocks', height: 488 },
   { ...pausePlanMeta, group: 'blocks', height: 440 },
+  { ...bentoGridMeta, group: 'blocks', height: 440 },
+  { ...pricingCardsMeta, group: 'blocks', height: 520 },
+  { ...testimonialWallMeta, group: 'blocks', height: 440 },
+  { ...comparisonTableMeta, group: 'blocks', height: 488 },
+  { ...timelineMeta, group: 'blocks', height: 440 },
   { ...weatherCardMeta, group: 'blocks', height: 488 },
   ...widgets,
 ] as const;

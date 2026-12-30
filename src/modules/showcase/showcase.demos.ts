@@ -4,6 +4,28 @@ import type { DemoLoaders } from './showcase.demos.types';
 
 const loaders: DemoLoaders = {
   ...featuredLoaders,
+  'bento-grid': async () => ({
+    default: (await import('@/registry/components/bento-grid/bento-grid.demo')).BentoGridDemo,
+  }),
+  'pricing-cards': async () => ({
+    default: (await import('@/registry/components/pricing-cards/pricing-cards.demo'))
+      .PricingCardsDemo,
+  }),
+  'testimonial-wall': async () => ({
+    default: (await import('@/registry/components/testimonial-wall/testimonial-wall.demo'))
+      .TestimonialWallDemo,
+  }),
+  'comparison-table': async () => ({
+    default: (await import('@/registry/components/comparison-table/comparison-table.demo'))
+      .ComparisonTableDemo,
+  }),
+  timeline: async () => ({
+    default: (await import('@/registry/components/timeline/timeline.demo')).TimelineDemo,
+  }),
+  'announcement-bar': async () => ({
+    default: (await import('@/registry/components/announcement-bar/announcement-bar.demo'))
+      .AnnouncementBarDemo,
+  }),
   jellyfish: async () => ({
     default: (await import('@/registry/components/jellyfish/jellyfish.demo')).JellyfishDemo,
   }),

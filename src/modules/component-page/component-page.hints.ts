@@ -1,5 +1,11 @@
 /** What to do first. Many components rest until someone touches them. */
 export const hints: Readonly<Record<string, string>> = {
+  'bento-grid': 'Choose any tile to make it large.',
+  'pricing-cards': 'Switch between Monthly and Yearly.',
+  'testimonial-wall': 'Move over the wall and it slows to a stop.',
+  'comparison-table': 'Make the preview narrow, and pick what to compare.',
+  timeline: 'Scroll inside the box.',
+  'announcement-bar': 'Use the arrows, or close it.',
   magnetic: 'Bring the pointer close to a button, slowly.',
   lightbox: 'Open a photo, then use the arrow keys or drag it down.',
   'scroll-stack': 'Scroll inside the box.',
