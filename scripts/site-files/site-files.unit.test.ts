@@ -20,18 +20,18 @@ it('names the sitemap only when there is one', () => {
   expect(writeRobots(null)).not.toContain('Sitemap');
 });
 
-it('starts the overview with the components for agents', () => {
+it('lists the components in the order they come, each under its category', () => {
   const one = { title: 'Dock', description: 'Icons', topic: 'Widgets' };
   const text = writeOverview({
     site: 'https://name.com',
     siteName: 'Ours',
     packageName: 'ours',
     components: [
+      { ...one, name: 'agent-plan', title: 'Agent plan', topic: 'AI agents' },
       { ...one, name: 'dock' },
-      { ...one, name: 'agent-plan', title: 'Agent plan' },
     ],
   });
   expect(text).toMatch(/^# Ours\n\n> 2 React components/);
-  expect(text.indexOf('Agent plan')).toBeLessThan(text.indexOf('Dock'));
+  expect(text.indexOf('## AI agents')).toBeLessThan(text.indexOf('## Widgets'));
   expect(text).toContain('[Dock](https://name.com/components/dock.md): Icons');
 });

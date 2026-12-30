@@ -85,39 +85,43 @@ test('a long file keeps its name in sight, and stays there when it folds', async
   expect(before).toBeGreaterThanOrEqual(listTop - 1);
 });
 
-test('a file opens and closes without a jump, also when you change your mind', async ({ page }) => {
-  await open(page);
-  const seen = await button(page, /^plan-card.tsx/).evaluate(async (toggle) => {
-    const row = toggle.closest('li');
-    if (!row || !(toggle instanceof HTMLElement)) throw new Error('No file');
-    const frames: { time: number; height: number }[] = [];
-    let looks = true;
-    const look = (time: number) => {
-      frames.push({ time, height: row.getBoundingClientRect().height });
-      if (looks) requestAnimationFrame(look);
-    };
-    requestAnimationFrame(look);
-    for (let click = 0; click < 6; click += 1) {
-      toggle.click();
+test(
+  'a file opens and closes without a jump, also when you change your mind',
+  { tag: '@graphics' },
+  async ({ page }) => {
+    await open(page);
+    const seen = await button(page, /^plan-card.tsx/).evaluate(async (toggle) => {
+      const row = toggle.closest('li');
+      if (!row || !(toggle instanceof HTMLElement)) throw new Error('No file');
+      const frames: { time: number; height: number }[] = [];
+      let looks = true;
+      const look = (time: number) => {
+        frames.push({ time, height: row.getBoundingClientRect().height });
+        if (looks) requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
+      for (let click = 0; click < 6; click += 1) {
+        toggle.click();
+        await new Promise((done) => {
+          setTimeout(done, 110);
+        });
+      }
       await new Promise((done) => {
-        setTimeout(done, 110);
+        setTimeout(done, 700);
       });
-    }
-    await new Promise((done) => {
-      setTimeout(done, 700);
+      looks = false;
+      return frames;
     });
-    looks = false;
-    return frames;
-  });
-  expect(seen.at(-1)?.height).toBeCloseTo(seen[0]?.height ?? 0, 0);
-  expect(new Set(seen.map(({ height }) => Math.round(height))).size).toBeGreaterThan(8);
-  // Pixels in a sixtieth of a second, so a frame that a busy computer left out is no jump.
-  const steps = seen.slice(1).map(({ time, height }, at) => {
-    const before = seen[at] ?? { time, height };
-    return Math.abs(height - before.height) / Math.max(1, (time - before.time) / (1000 / 60));
-  });
-  expect(Math.max(...steps)).toBeLessThan(70);
-});
+    expect(seen.at(-1)?.height).toBeCloseTo(seen[0]?.height ?? 0, 0);
+    expect(new Set(seen.map(({ height }) => Math.round(height))).size).toBeGreaterThan(8);
+    // Pixels in a sixtieth of a second, so a frame that a busy computer left out is no jump.
+    const steps = seen.slice(1).map(({ time, height }, at) => {
+      const before = seen[at] ?? { time, height };
+      return Math.abs(height - before.height) / Math.max(1, (time - before.time) / (1000 / 60));
+    });
+    expect(Math.max(...steps)).toBeLessThan(70);
+  },
+);
 
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`long paths and lines fit a phone in ${colorScheme}`, async ({ page }) => {

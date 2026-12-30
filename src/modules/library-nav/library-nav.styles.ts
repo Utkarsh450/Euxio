@@ -23,6 +23,7 @@ export const libraryNavStyles = {
   topic: 'mt-7 first:mt-0',
   title:
     'flex items-center gap-2 px-3 pb-2 text-[0.6875rem] leading-5 font-medium tracking-[0.08em] text-muted-foreground uppercase',
+  titleLink: 'rounded-sm transition-colors duration-150 hover:text-foreground',
   count:
     'rounded-full bg-muted px-1.5 text-[0.6875rem] leading-[1.125rem] font-medium tracking-normal text-muted-foreground tabular-nums normal-case',
   link: 'flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-full px-3 text-left text-small text-muted-foreground transition-colors duration-150 -outline-offset-3! hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground lg:min-h-7.5',

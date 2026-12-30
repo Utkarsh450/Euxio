@@ -20,6 +20,7 @@ export const startGroups: readonly { label: string; entries: readonly NavEntry[]
     entries: [
       { label: 'Introduction', to: '/introduction' },
       { label: 'Installation', to: '/installation' },
+      { label: 'All components', to: '/components' },
     ],
   },
   {

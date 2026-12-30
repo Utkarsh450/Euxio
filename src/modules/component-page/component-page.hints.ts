@@ -1,5 +1,10 @@
 /** What to do first. Many components rest until someone touches them. */
 export const hints: Readonly<Record<string, string>> = {
+  'agent-browser': 'Press Take over, then use the page yourself.',
+  'agent-thinking': 'Open it while it thinks, or wait until it is done.',
+  'agent-checkpoints': 'Point at a step and go back to it.',
+  'model-picker': 'Choose another model, also with the arrow keys.',
+  'agent-evals': 'Choose a square, then use the arrow keys.',
   'bento-grid': 'Choose any tile to make it large.',
   'pricing-cards': 'Switch between Monthly and Yearly.',
   'testimonial-wall': 'Move over the wall and it slows to a stop.',

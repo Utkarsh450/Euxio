@@ -230,33 +230,44 @@ test('huddle makes space smoothly, also when you change your mind', async ({ pag
   await expect(card.getByText('You raised your hand')).toBeVisible();
 });
 
-for (const [width, columns, show] of [
-  [1280, 2, 'components'],
-  [1280, 2, 'blocks'],
-  [820, 2, 'blocks'],
-  [375, 1, 'components'],
-  [375, 1, 'blocks'],
+for (const [width, columns] of [
+  [1280, 3],
+  [820, 2],
+  [375, 1],
 ] as const) {
-  test(`${show} pack closely in ${columns} column(s) at ${width}px`, async ({ page }) => {
+  test(`cards pack closely in ${columns} column(s) at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(`/?show=${show}`);
-    await expect(page.locator('#showcase li[id]')).toHaveCount(counts.shown[show]);
+    await page.goto('/');
+    await expect(page.locator('#showcase li[id]')).toHaveCount(counts.shown);
     const cards = await page.locator('#showcase li[id]').evaluateAll((items) =>
       items.map((item) => {
         const box = item.getBoundingClientRect();
-        return { id: item.id, x: Math.round(box.x), top: box.top, bottom: box.bottom };
+        return {
+          id: item.id,
+          x: Math.round(box.x),
+          right: Math.round(box.right),
+          top: box.top,
+          bottom: box.bottom,
+        };
       }),
     );
     const lanes = [...new Set(cards.map(({ x }) => x))];
     expect(lanes).toHaveLength(columns);
     for (const lane of lanes) {
-      const sorted = cards.filter(({ x }) => x === lane).toSorted((a, b) => a.top - b.top);
+      // A wide card is in two lanes.
+      const sorted = cards
+        .filter(({ x, right }) => x <= lane && right > lane)
+        .toSorted((a, b) => a.top - b.top);
       sorted.slice(1).forEach((card, index) => {
         const gap = card.top - (sorted[index]?.bottom ?? 0);
         expect(gap, `space above ${card.id}`).toBeGreaterThan(12);
         expect(gap, `space above ${card.id}`).toBeLessThan(26);
       });
     }
+    const ends = lanes.map((lane) =>
+      Math.max(...cards.filter(({ x, right }) => x <= lane && right > lane).map((c) => c.bottom)),
+    );
+    expect(Math.max(...ends) - Math.min(...ends), 'the columns end together').toBeLessThan(20);
     // Nothing in a demo is cut off by its card. Demos with a menu may open over the edge.
     const cut = await page.locator('#showcase li[id]').evaluateAll((items) =>
       items.flatMap((item) => {

@@ -1,28 +1,39 @@
 import type { featuredLoaders } from './showcase.demos.featured';
 import { libraryItems, type ShowcaseItem } from './showcase.library';
-import type { Tab } from './showcase.filter';
 
 type FeaturedSlug = keyof typeof featuredLoaders;
 type FeaturedItem = ShowcaseItem & { slug: FeaturedSlug };
 
-/** The few shown on the home page, in this order. All others are on the components page. */
-const featured: Readonly<Record<Tab, readonly FeaturedSlug[]>> = {
-  components: [
-    'koi-pond',
-    'dock',
-    'jelly-text',
-    'sky-lanterns',
-    'tilt-card',
-    'assignee-picker',
-    'water-picture',
-    'slide-to-confirm',
-  ],
-  blocks: ['huddle', 'card-stack', 'agent-task', 'task-board', 'weather-card', 'voice-note'],
-};
+/**
+ * The best of each kind, picked by hand. In this order the columns end together, with two and with
+ * three of them.
+ */
+const featured: readonly FeaturedSlug[] = [
+  'koi-pond',
+  'horizon-glow',
+  'voice-threads',
+  'agent-map',
+  'shape-swarm',
+  'standing-cards',
+  'picture-drop',
+  'burn-away',
+  'peel-sticker',
+  'now-playing',
+  'glass-keys',
+  'tear-ticket',
+  'dot-wave',
+  'bent-wall',
+  'two-factor',
+  'picture-trail',
+  'agent-connections',
+  'marker-text',
+  'pixel-swap',
+  'control-center',
+];
 
-export const featuredIn = (tab: Tab): readonly FeaturedItem[] =>
-  featured[tab].flatMap(
-    (slug) => libraryItems.find((item): item is FeaturedItem => item.slug === slug) ?? [],
-  );
+/** Takes two columns where there are three. */
+export const isWide = (slug: FeaturedSlug) => slug === 'agent-map';
 
-export const featuredItems = (['components', 'blocks'] as const).flatMap(featuredIn);
+export const featuredItems: readonly FeaturedItem[] = featured.flatMap(
+  (slug) => libraryItems.find((item): item is FeaturedItem => item.slug === slug) ?? [],
+);

@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest';
 import { showcaseItems } from './showcase.content';
 import { demos } from './showcase.demos';
-import { chooseGroup, groups, inGroup } from './showcase.filter';
-import { featuredIn, featuredItems } from './showcase.featured';
+import { inGroup } from './showcase.filter';
+import { featuredItems } from './showcase.featured';
 import { rowSpan } from './showcase.layout';
 
 it('uses each address once', () => {
@@ -28,23 +28,8 @@ it('makes everything a component, a block or a widget', () => {
   expect(sizes.reduce((sum, size) => sum + size, 0)).toBe(showcaseItems.length);
 });
 
-it.each([
-  [null, '', 'components'],
-  ['blocks', '', 'blocks'],
-  // It was a tab once, so old links still lead somewhere.
-  ['inspirational', '', 'components'],
-  ['nonsense', '', 'components'],
-  [null, '#huddle', 'blocks'],
-  ['blocks', '#dock', 'components'],
-  ['blocks', '#showcase', 'blocks'],
-  ['blocks', '#clock-widget', 'blocks'],
-])('opens the right tab for show=%s and %s', (show, hash, group) => {
-  expect(chooseGroup(featuredItems, show, hash)).toBe(group);
-});
-
-it('shows only a few of each type on the home page, each in the right tab', () => {
-  expect(groups.map(({ value }) => featuredIn(value).length)).toEqual([8, 6]);
-  for (const tab of ['components', 'blocks'] as const) {
-    expect(featuredIn(tab).every(({ group }) => group === tab)).toBe(true);
-  }
+it('shows twenty on the home page, each once, with something for agents and some widgets', () => {
+  expect(new Set(featuredItems.map(({ slug }) => slug)).size).toBe(20);
+  expect(featuredItems.some(({ slug }) => slug.startsWith('agent-'))).toBe(true);
+  expect(inGroup(featuredItems, 'widgets').length).toBeGreaterThan(0);
 });

@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ['/', '/server', '/packages/cli']
+    schedule: { interval: weekly, day: monday }
+    # A broken release is often fixed or taken back within days.
+    cooldown: { default-days: 5 }
+    open-pull-requests-limit: 5
+    groups:
+      small-updates:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directories: ['/', '/.github/actions/*']
+    schedule: { interval: weekly, day: monday }
+    cooldown: { default-days: 5 }
+    groups:
+      actions:
+        patterns: ['*']

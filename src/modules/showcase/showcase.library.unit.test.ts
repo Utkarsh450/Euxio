@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { showcaseItems } from './showcase.content';
 import {
+  byTopic,
   componentPath,
   kindPath,
   kinds,
@@ -32,15 +33,25 @@ describe('the library', () => {
 
   it('gives each component an address that leads back to it', () => {
     for (const { slug } of libraryItems) expect(slugAt(componentPath(slug))).toBe(slug);
-    expect(slugAt('/components/')).toBe(libraryItems[0]?.slug);
+    expect(slugAt('/components/')).toBeNull();
     expect(slugAt('/components/dock/')).toBe('dock');
     expect(slugAt('/pricing')).toBeNull();
   });
 
   it('keeps the open component when it belongs to the part you choose', () => {
     expect(kindPath('blocks', 'huddle')).toBe('/components/huddle?show=blocks');
-    expect(kindPath('blocks', 'dock')).toBe(`/components/${ofKind('blocks')[0]?.slug}?show=blocks`);
+    expect(kindPath('blocks', 'dock')).toBe('/components?show=blocks');
+    expect(kindPath('all')).toBe('/components');
     expect(kindPath('all', 'dock')).toBe('/components/dock');
+  });
+
+  it('sorts every part into categories, without an empty one', () => {
+    for (const kind of kinds) {
+      const topics = byTopic(kind);
+      expect(topics.flatMap(({ items }) => items)).toEqual(ofKind(kind));
+      expect(topics.every(({ items }) => items.length > 0)).toBe(true);
+    }
+    expect(byTopic('all')[0]?.label).toBe('AI agents');
   });
 
   it('shows everything for a part it does not know', () => {

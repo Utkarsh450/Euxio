@@ -4,3 +4,7 @@ allowBuilds:
   '@prisma/engines': true
   lefthook: true
   prisma: true
+# Security fixes that Prisma has not taken in yet. Remove them once `pnpm audit` is fine without.
+overrides:
+  effect@<3.22.1: ^3.22.1
+  mysql2@<3.25.0: ^3.25.0

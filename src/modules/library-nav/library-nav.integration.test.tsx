@@ -51,9 +51,8 @@ describe('LibraryNav', () => {
         showcaseItems.filter(({ topic }) => topic === value).length,
       );
     }
-    // The plain address opens the first one.
-    const first = within(nav()).getByRole('list', { name: topics[0]?.label });
-    expect(current()).toEqual([within(first).getAllByRole('link')[0]?.textContent]);
+    expect(current()).toEqual(['All components']);
+    expect(link('AI agents')).toHaveAttribute('href', '/components#agents');
   });
 
   it('shows one part of the library, and stays in it', async () => {
@@ -81,7 +80,7 @@ describe('LibraryNav', () => {
     fireEvent.pointerEnter(link(/^Dock/), { pointerType: 'touch' });
     expect(peek()).toBeNull();
     fireEvent.pointerEnter(link(/^Dock/), { pointerType: 'mouse' });
-    await vi.waitFor(() => expect(peek()).toHaveTextContent('DockKinetic & 3D'));
+    await vi.waitFor(() => expect(peek()).toHaveTextContent('DockButtons & menus'));
     expect(peek()?.querySelector('img')).toHaveAttribute('src', expect.stringContaining('dock'));
   });
 

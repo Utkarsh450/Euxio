@@ -1,0 +1,47 @@
+name: Release server
+
+# The website is released by Vercel. This releases the login server on Neon, once all checks passed.
+# It stays off until the variable SERVER_DEPLOY is "on". See docs/deployment.md.
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never two at once, and never stopped halfway through a migration.
+concurrency:
+  group: server
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Migrate the database, then send the server
+    if: vars.SERVER_DEPLOY == 'on' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    environment:
+      name: production-server
+      url: https://euxio.vercel.app/api/health/ready
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      # First, so the new server never meets an old database. Migrations must suit the old server too.
+      - run: pnpm --dir server migrate
+        env:
+          DATABASE_URL_UNPOOLED: ${{ secrets.DATABASE_URL_UNPOOLED }}
+      - run: pnpm dlx neon@latest deploy --project-id "$NEON_PROJECT_ID" --branch production --yes --no-env-pull
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          LIVE_COOKIE_SECRET: ${{ secrets.LIVE_COOKIE_SECRET }}
+          LIVE_PROXY_SECRET: ${{ secrets.LIVE_PROXY_SECRET }}
+      - run: node scripts/check-live.ts https://euxio.vercel.app

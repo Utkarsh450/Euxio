@@ -1,7 +1,7 @@
 import { lazy } from 'react';
 import { useLocation } from 'react-router';
 import { SafeLoad } from '@/modules/error-reports';
-import { ofKind, slugAt, topics, useKind } from '@/modules/showcase';
+import { byTopic, catalogPath, slugAt, useKind } from '@/modules/showcase';
 import { LibraryNavParts } from './library-nav-parts.component';
 import { LibraryNavStarted } from './library-nav-started.component';
 import { LibraryNavTopic } from './library-nav-topic.component';
@@ -22,7 +22,6 @@ export function LibraryNav({ onFollow }: { onFollow: () => void }) {
   const { peek, wasUsed, show, hide } = useNavPeek();
   const list = useCurrentInView<HTMLDivElement>(kind);
   const openSlug = slugAt(pathname);
-  const items = ofKind(kind);
 
   function follow() {
     hide();
@@ -34,11 +33,12 @@ export function LibraryNav({ onFollow }: { onFollow: () => void }) {
       <LibraryNavParts kind={kind} openSlug={openSlug} />
       <div ref={list} onPointerLeave={hide} className={styles.list}>
         <LibraryNavStarted page={pathname.replace(/\/+$/, '')} onFollow={follow} />
-        {topics.map(({ value, label }) => (
+        {byTopic(kind).map(({ value, label, items }) => (
           <LibraryNavTopic
             key={value}
             label={label}
-            items={items.filter(({ topic }) => topic === value)}
+            to={`${catalogPath(kind)}#${value}`}
+            items={items}
             kind={kind}
             openSlug={openSlug}
             onFollow={follow}

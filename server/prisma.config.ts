@@ -15,7 +15,7 @@ const address = direct || usual || '';
 function withUser(value: string) {
   if (!URL.canParse(value)) return value;
   const url = new URL(value);
-  url.username ||= userInfo().username;
+  url.username ||= process.env['PGUSER'] || userInfo().username;
   return url.href;
 }
 

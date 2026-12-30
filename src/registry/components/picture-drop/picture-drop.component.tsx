@@ -89,6 +89,7 @@ export function PictureDrop({
           )}
           {drop.shown && (
             <img
+              loading="lazy"
               src={drop.shown.src}
               alt={drop.shown.alt}
               draggable={false}

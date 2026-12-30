@@ -48,6 +48,7 @@ export function BurnAway({
     >
       {below && ready && (
         <img
+          loading="lazy"
           src={below.src}
           alt=""
           draggable={false}
@@ -55,6 +56,7 @@ export function BurnAway({
         />
       )}
       <img
+        loading="lazy"
         src={shown.src}
         alt={shown.alt}
         draggable={false}

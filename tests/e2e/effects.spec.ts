@@ -263,22 +263,26 @@ for (const slug of all) {
   });
 }
 
-test('strings bend with the pointer, slip away, and come to rest', async ({ page }) => {
-  await open(page, 'harp-strings');
-  const stage = live(page);
-  await page.getByRole('radio', { name: 'Rest' }).click({ force: true });
-  await page.mouse.move(1, 1);
-  await page.waitForTimeout(5500);
-  const rest = await picture(stage);
-  expect(await picture(stage)).toBe(rest);
-  const box = await boxOf(stage);
-  await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.7);
-  await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.7, { steps: 6 });
-  await page.waitForTimeout(100);
-  expect(await picture(stage)).not.toBe(rest);
-  await page.mouse.move(1, 1);
-  await expect.poll(() => picture(stage), { timeout: 9000 }).toBe(rest);
-});
+test(
+  'strings bend with the pointer, slip away, and come to rest',
+  { tag: '@graphics' },
+  async ({ page }) => {
+    await open(page, 'harp-strings');
+    const stage = live(page);
+    await page.getByRole('radio', { name: 'Rest' }).click({ force: true });
+    await page.mouse.move(1, 1);
+    await page.waitForTimeout(5500);
+    const rest = await picture(stage);
+    expect(await picture(stage)).toBe(rest);
+    const box = await boxOf(stage);
+    await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.7);
+    await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.7, { steps: 6 });
+    await page.waitForTimeout(100);
+    expect(await picture(stage)).not.toBe(rest);
+    await page.mouse.move(1, 1);
+    await expect.poll(() => picture(stage), { timeout: 9000 }).toBe(rest);
+  },
+);
 
 test('echoes swing away from the pointer, and a click throws them out', async ({ page }) => {
   await open(page, 'echo-text');

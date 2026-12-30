@@ -40,6 +40,11 @@ import { Magnetic } from '@/components/magnetic';
 import { MarkerText } from '@/components/marker-text';
 import { ScrollWords } from '@/components/scroll-words';
 import { SplitFlap } from '@/components/split-flap';
+import { AgentBrowser } from '@/components/agent-browser';
+import { AgentThinking } from '@/components/agent-thinking';
+import { AgentCheckpoints } from '@/components/agent-checkpoints';
+import { ModelPicker } from '@/components/model-picker';
+import { AgentEvals } from '@/components/agent-evals';
 import { BentoGrid } from '@/components/bento-grid';
 import { PricingCards } from '@/components/pricing-cards';
 import { TestimonialWall } from '@/components/testimonial-wall';
@@ -342,6 +347,28 @@ export function App() {
         paused={0}
         onPausedChange={() => {}}
       />
+      <AgentThinking thoughts={[{ id: 'a', text: 'Hm' }]} running={false} seconds={3} />
+      <AgentBrowser
+        agent="Buyer"
+        address="a.test"
+        action="Looks"
+        control="agent"
+        onControlChange={() => {}}
+        pointer={{ x: 10, y: 10 }}
+      >
+        Page
+      </AgentBrowser>
+      <AgentCheckpoints
+        checkpoints={[{ id: 'a', label: 'Start', time: '10:00' }]}
+        currentId="a"
+        onRestore={() => {}}
+      />
+      <ModelPicker
+        models={[{ id: 'a', name: 'A', text: 'Fast', speed: 5, skill: 2, price: '$1' }]}
+        value="a"
+        onValueChange={() => {}}
+      />
+      <AgentEvals title="Version 1" cases={[{ id: 'a', name: 'A', result: 'passed' }]} />
       <BentoGrid tiles={[{ id: 'a', title: 'A', text: 'More' }]} />
       <PricingCards
         onChoose={() => {}}

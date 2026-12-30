@@ -6,6 +6,8 @@ export { newestRound, topics, type Topic } from './showcase.topics';
 export { inGroup, type Group } from './showcase.filter';
 export { useKind } from './showcase.hook';
 export {
+  byTopic,
+  catalogPath,
   componentPath,
   kindPath,
   libraryItems,

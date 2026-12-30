@@ -46,7 +46,7 @@ export function GlassKeys({
 
   const partsOf = (index: number, letter: string) => ({
     'data-glass-key': letter.toLowerCase(),
-    // Only seen where there is no WebGL.
+    // Seen until the glass is drawn, and where there is no WebGL.
     style: gradientOf(colors[index % 3], colors[(index + 1) % 3]),
     onClick: (event: MouseEvent) => {
       // Enter and Space make a click without a pointer, so the glass has not felt it yet.

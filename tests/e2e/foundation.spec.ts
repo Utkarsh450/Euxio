@@ -28,13 +28,9 @@ for (const colorScheme of ['light', 'dark'] as const) {
       // Wait for the notice to finish fading in, so its real colors are measured.
       await expect(page.getByRole('region', { name: 'Cookies' })).toHaveCSS('opacity', '1');
       await page.waitForTimeout(400);
-      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-      await page.goto('/?show=blocks');
-      await expect(page.locator('#huddle')).toBeVisible();
-      await page.waitForTimeout(400);
-      expect((await new AxeBuilder({ page }).include('#showcase').analyze()).violations).toEqual(
-        [],
-      );
+      // These words show the opposite of what is behind them, which axe cannot see.
+      const reader = new AxeBuilder({ page }).exclude('.mix-blend-difference');
+      expect((await reader.analyze()).violations).toEqual([]);
     });
   }
 }
@@ -82,19 +78,6 @@ test('text can grow to 200% without sideways scrolling', async ({ page }) => {
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBe(0);
-});
-
-test('a shared tab link opens without a hydration error', async ({ page }) => {
-  const problems: string[] = [];
-  page.on('console', (message) => {
-    if (message.type() === 'error') problems.push(message.text());
-  });
-  await page.goto('/?show=blocks');
-  await expect(page.locator('#huddle')).toBeVisible();
-  await expect(
-    page.locator('#showcase').getByRole('link', { name: 'Blocks', exact: true }),
-  ).toHaveAttribute('aria-current', 'true');
-  expect(problems).toEqual([]);
 });
 
 test('questions open one at a time without a jump', async ({ page }) => {
@@ -158,11 +141,10 @@ test('in winter snow settles on a few chosen places only', async ({ page }) => {
   await page.clock.setFixedTime('2027-01-10T12:00:00');
   await page.goto('/');
   const caps = page.locator('canvas[data-season-cap]:visible');
-  // The chosen tab, a few cards, the two install panels and the questions.
+  // A few cards, the two install panels and the questions.
   await expect(caps).toHaveCount(10);
   // The same falling snow as in the hero.
   await expect(page.locator('[data-season-fall] canvas')).toHaveCount(1);
-  await expect(page.locator('[aria-current=true] > canvas[data-season-cap]')).toBeVisible();
   // Every cap is as wide as its element and lies on its top edge.
   const misplaced = () =>
     caps.evaluateAll(
@@ -178,10 +160,6 @@ test('in winter snow settles on a few chosen places only', async ({ page }) => {
           );
         }).length,
     );
-  await expect.poll(misplaced).toBe(0);
-  // The snow moves along to the other tab.
-  await page.getByRole('navigation', { name: 'Library' }).getByText('Blocks').click();
-  await expect(caps).toHaveCount(10);
   await expect.poll(misplaced).toBe(0);
 
   await page.clock.setFixedTime('2027-07-10T12:00:00');

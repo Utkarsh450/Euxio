@@ -29,7 +29,7 @@ Build with `VITE_SITE_URL=https://name.com` and `VITE_API_URL=https://api.name.c
 
 ## Checks on GitHub
 
-`.github/workflows/check.yml` runs everything for each pull request and each change on `main`: types, lint, format, all tests, the server with a real database, Chrome in four parts, and an installation of every component. GitHub's machines have no graphics card, so tests with the tag `@graphics` are left out there. Run them on your own computer before you merge a change to a component: `pnpm test:e2e --grep @graphics`. The steps that jobs share are in `.github/actions`. Before each commit, Lefthook checks format and lint of the changed files.
+What runs when, and how a change gets to the live website, is in [deployment.md](deployment.md). GitHub's machines have no graphics card, so tests with the tag `@graphics` are left out there. Run them on your own computer before you merge a change to a component: `pnpm test:e2e --grep @graphics`. The steps that jobs share are in `.github/actions`. Before each commit, Lefthook checks format and lint of the changed files.
 
 To see what a slow machine would find, run `SLOW=6 pnpm test:e2e`. The browser then works six times slower.
 
@@ -88,6 +88,6 @@ The live website is on Vercel and passes `/api` on to the server, which sees onl
 
 The command is our own package in `packages/cli`. Every component travels inside it, so installing needs no website. `pnpm build:cli` builds it, and `pnpm test:registry` adds every component to a new app.
 
-To publish a new version: raise `version` in `packages/cli/package.json`, run `pnpm test:registry` and `pnpm test:frameworks`, then `npm publish` in `packages/cli`. It builds the package again first.
+To publish a new version: raise `version` in `packages/cli/package.json`, merge that, then `git tag euxio-ui@<version>` and push the tag. GitHub tests it again and publishes it.
 
 `src/shared/vendor/react-bits` is for our website only. Its license does not allow offering it as an installable component.
