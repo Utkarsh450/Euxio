@@ -2,8 +2,8 @@ name: Check
 
 on:
   push:
-    # Changes to the pipeline can be tried on a branch of their own.
-    branches: [main, 'ci/**']
+    # Also before there is a pull request, so nothing reaches main unchecked.
+    branches: [main, 'ci/**', 'feat/**', 'fix/**']
   pull_request:
   merge_group:
 
