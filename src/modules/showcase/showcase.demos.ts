@@ -15,6 +15,18 @@ const loaders: Record<string, LoadDemo> = {
     default: (await import('@/registry/components/voice-threads/voice-threads.demo'))
       .VoiceThreadsDemo,
   }),
+  'dot-wave': async () => ({
+    default: (await import('@/registry/components/dot-wave/dot-wave.demo')).DotWaveDemo,
+  }),
+  'two-factor': async () => ({
+    default: (await import('@/registry/components/two-factor/two-factor.demo')).TwoFactorDemo,
+  }),
+  'tear-ticket': async () => ({
+    default: (await import('@/registry/components/tear-ticket/tear-ticket.demo')).TearTicketDemo,
+  }),
+  'picture-drop': async () => ({
+    default: (await import('@/registry/components/picture-drop/picture-drop.demo')).PictureDropDemo,
+  }),
   'sun-slider': async () => ({
     default: (await import('@/registry/components/sun-slider/sun-slider.demo')).SunSliderDemo,
   }),

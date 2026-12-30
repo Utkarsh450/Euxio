@@ -196,6 +196,28 @@ const moving = {
   'sand-text': [0.4, 0.38],
   'weight-wave': [0.5, 0.45],
   'pixel-swap': [0.47, 0.4],
+  'two-factor': [0.05, 0.05],
+  'tear-ticket': [0.05, 0.05],
+  'picture-drop': [0.05, 0.05],
+  'dot-wave': [0.05, 0.05],
+};
+/** What has to be done first to see what these are about. */
+const scenes = {
+  async 'tear-ticket'(page, stage) {
+    const box = await stage.locator('[data-stub]').boundingBox();
+    await page.mouse.move(box.x + box.width - 30, box.y + 50);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width - 26, box.y + 92, { steps: 8 });
+  },
+  async 'picture-drop'(page, stage) {
+    await stage.getByRole('button', { name: 'Use Slow dunes' }).click();
+    await page.waitForTimeout(2600);
+    await stage.getByRole('button', { name: 'Use Tulip field' }).click();
+    await page.waitForTimeout(80);
+  },
+  async 'dot-wave'(page, stage) {
+    await stage.getByRole('button', { name: 'Ship it' }).click();
+  },
 };
 async function inMotion(colorScheme) {
   const clip = { width: 640, height: 480 };
@@ -209,7 +231,7 @@ async function inMotion(colorScheme) {
     const stage = page.getByRole('region', { name: /, live$/ });
     await stage
       .locator(
-        'canvas, [data-letter], [data-tile], [data-echo], [data-jelly], [data-neon], [data-card], [data-floor]',
+        'canvas, [data-letter], [data-tile], [data-echo], [data-jelly], [data-neon], [data-card], [data-floor], [data-stub]',
       )
       .first()
       .waitFor({ state: 'attached' });
@@ -238,9 +260,11 @@ async function inMotion(colorScheme) {
     if (action === 'tap' || action === 'topple') await page.mouse.up();
     if (action === 'unzip') await page.mouse.move(x, y + box.height * 0.62, { steps: 12 });
     if (action === 'pull') await page.mouse.move(x, y - 110, { steps: 6 });
+    await scenes[slug]?.(page, stage);
     await page.waitForTimeout(
       { topple: 1000, tap: 420, burst: 820, hold: 1100 }[action] ??
-        (slug === 'pixel-swap' ? 60 : 600),
+        { 'pixel-swap': 60, 'dot-wave': 130, 'picture-drop': 380 }[slug] ??
+        600,
     );
     const height = Math.min(clip.height, box.height - 4);
     const width = ['letter-pit', 'sequin-wall'].includes(slug) ? box.width - 4 : clip.width;
@@ -250,7 +274,7 @@ async function inMotion(colorScheme) {
       width,
       height,
     });
-    if (['hold', 'pull', 'unzip'].includes(action)) await page.mouse.up();
+    if (['hold', 'pull', 'unzip'].includes(action) || scenes[slug]) await page.mouse.up();
   }
   await page.close();
 }

@@ -37,6 +37,26 @@ const info: Readonly<Record<string, TopicInfo>> = {
     keywords: 'ai agent assistant orb microphone speech audio wave listening',
     round: 24,
   },
+  'dot-wave': {
+    topic: 'kinetic',
+    keywords: 'halftone transition card swap state change glow dissolve reveal',
+    round: 26,
+  },
+  'two-factor': {
+    topic: 'input',
+    keywords: '2fa totp authenticator qr code otp security login verify',
+    round: 26,
+  },
+  'tear-ticket': {
+    topic: 'kinetic',
+    keywords: 'boarding pass flight train concert cinema event stub rip paper stamp',
+    round: 26,
+  },
+  'picture-drop': {
+    topic: 'input',
+    keywords: 'image upload cover photo dropzone file drag reveal pixel pixelated ink mosaic',
+    round: 26,
+  },
   'sun-slider': {
     topic: 'input',
     keywords: 'time picker range day night daylight dial schedule',

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { toCode } from './one-time-code.digits';
+import { toCode } from './digits';
 
 it.each([
   ['123 456', '123456'],

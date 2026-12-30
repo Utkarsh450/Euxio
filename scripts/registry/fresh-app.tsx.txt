@@ -36,6 +36,10 @@ import { AgentTask } from '@/components/agent-task';
 import { Jellyfish } from '@/components/jellyfish';
 import { DominoRing } from '@/components/domino-ring';
 import { VoiceThreads } from '@/components/voice-threads';
+import { DotWave } from '@/components/dot-wave';
+import { TwoFactor } from '@/components/two-factor';
+import { TearTicket } from '@/components/tear-ticket';
+import { PictureDrop } from '@/components/picture-drop';
 import { SunSlider } from '@/components/sun-slider';
 import { LivingGlobe } from '@/components/living-globe';
 import { RopeFlow } from '@/components/rope-flow';
@@ -242,6 +246,19 @@ export function App() {
       <DominoRing className="h-40">Hello</DominoRing>
       <StandingCards label="Row" cards={[{ id: 'a', label: 'A', src: '/a.webp' }]} />
       <VoiceThreads state="listening" level={() => 0.5} />
+      <DotWave state="a">Hello</DotWave>
+      <TwoFactor setupUrl="otpauth://totp/a?secret=JBSWY3DP" onVerify={() => {}} />
+      <TearTicket
+        ticket={{
+          look: 'cinema',
+          title: 'Film',
+          by: 'Drama',
+          facts: [{ label: 'Screen', value: '3' }],
+          stub: [{ label: 'Seat', value: 'H 9' }],
+          code: 'H9',
+        }}
+      />
+      <PictureDrop label="Cover" value={null} onValueChange={() => {}} />
       <SunSlider label="Alarm" value={time} onValueChange={setTime} />
       <LivingGlobe
         label="Orders"

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { barsOf } from './boarding-widget.logic';
+import { barsOf } from './bars';
 
 it('draws the same bars for the same text', () => {
   expect(barsOf('JFK')).toEqual(barsOf('JFK'));

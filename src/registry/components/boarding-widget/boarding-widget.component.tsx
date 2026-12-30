@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { springy } from '@/registry/core/motion';
 import { cn } from '@/registry/core/utils';
 import { toneClass, Widget } from '@/registry/core/widget';
-import { barsOf } from './boarding-widget.logic';
+import { barsOf } from '@/registry/core/bars';
 import { boardingWidgetStyles as styles, holes } from './boarding-widget.styles';
 import type { BoardingWidgetProps } from './boarding-widget.types';
 

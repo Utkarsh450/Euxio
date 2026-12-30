@@ -73,6 +73,10 @@ import { weatherCardMeta } from '@/registry/components/weather-card/weather-card
 import { jellyfishMeta } from '@/registry/components/jellyfish/jellyfish.meta';
 import { dominoRingMeta } from '@/registry/components/domino-ring/domino-ring.meta';
 import { voiceThreadsMeta } from '@/registry/components/voice-threads/voice-threads.meta';
+import { dotWaveMeta } from '@/registry/components/dot-wave/dot-wave.meta';
+import { twoFactorMeta } from '@/registry/components/two-factor/two-factor.meta';
+import { tearTicketMeta } from '@/registry/components/tear-ticket/tear-ticket.meta';
+import { pictureDropMeta } from '@/registry/components/picture-drop/picture-drop.meta';
 import { sunSliderMeta } from '@/registry/components/sun-slider/sun-slider.meta';
 import { livingGlobeMeta } from '@/registry/components/living-globe/living-globe.meta';
 import { ropeFlowMeta } from '@/registry/components/rope-flow/rope-flow.meta';
@@ -137,6 +141,10 @@ const listed = [
   { ...fireworksMeta, group: 'components', height: 328 },
   { ...silkRibbonsMeta, group: 'components', height: 328 },
   { ...voiceThreadsMeta, group: 'components', height: 328 },
+  { ...dotWaveMeta, group: 'components', height: 440 },
+  { ...twoFactorMeta, group: 'components', height: 460 },
+  { ...tearTicketMeta, group: 'components', height: 520 },
+  { ...pictureDropMeta, group: 'components', height: 460 },
   { ...sunSliderMeta, group: 'components', height: 328 },
   { ...livingGlobeMeta, group: 'components', height: 408 },
   { ...ropeFlowMeta, group: 'components', height: 408 },

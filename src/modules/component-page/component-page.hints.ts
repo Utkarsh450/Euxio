@@ -1,5 +1,9 @@
 /** What to do first. Many components rest until someone touches them. */
 export const hints: Readonly<Record<string, string>> = {
+  'dot-wave': 'Press Ship it, then Join.',
+  'two-factor': 'Press “I scanned it”, then type any six digits.',
+  'tear-ticket': 'Pull the lower part of the ticket down until it comes off.',
+  'picture-drop': 'Drag a small picture into the box, or drop one of your own.',
   'standing-cards': 'Point at a card, click it to tip the row, or drag to walk around.',
   'voice-threads': 'Press it to go from listening to thinking to speaking.',
   'sun-slider': 'Drag anywhere to move the sun.',
