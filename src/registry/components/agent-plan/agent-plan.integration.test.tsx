@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { useState } from 'react';
@@ -131,4 +131,41 @@ it('has no accessibility violations, before and after the decision', async () =>
   expect((await axe.run(container)).violations).toEqual([]);
   rerender(<AgentPlan {...props} status="approved" />);
   expect((await axe.run(container)).violations).toEqual([]);
+});
+
+const place = (row: HTMLElement) => [...(row.parentElement?.children ?? [])].indexOf(row);
+
+function SlowOwner() {
+  const [steps, setSteps] = useState<readonly PlanStep[]>(
+    ['One', 'Two', 'Three', 'Four', 'Five'].map((label) => ({ id: label, label })),
+  );
+  return (
+    <AgentPlan
+      title="Plan"
+      steps={steps}
+      status="waiting"
+      onApprove={() => {}}
+      onStepsChange={(next) => void Promise.resolve().then(() => setSteps(next))}
+    />
+  );
+}
+
+it('follows a moved step also when the new order comes later', async () => {
+  // jsdom has no layout, so every step is 40 pixels tall and 100 of them fit.
+  vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockImplementation(function top(
+    this: HTMLElement,
+  ) {
+    return place(this) * 40;
+  });
+  vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(40);
+  vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(100);
+  render(<SlowOwner />);
+  const list = screen.getByRole('list');
+  screen.getByRole('button', { name: /^Move One/ }).focus();
+  await userEvent.keyboard('{End}');
+  await waitFor(() =>
+    expect(screen.getByRole('button', { name: /^Move One, place 5/ })).toBeInTheDocument(),
+  );
+  await waitFor(() => expect(list.scrollTop).toBe(100));
+  vi.restoreAllMocks();
 });
