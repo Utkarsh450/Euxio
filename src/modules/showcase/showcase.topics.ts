@@ -113,6 +113,17 @@ const info: Readonly<Record<string, TopicInfo>> = {
     round: 32,
     workspace: true,
   },
+  'voice-field': {
+    topic: 'agents',
+    keywords: 'speech microphone dictation transcript assistant listening particles sparks',
+    round: 33,
+    workspace: true,
+  },
+  'particle-countdown': {
+    topic: 'landing',
+    keywords: 'timer launch release date particles burst numbers clock',
+    round: 33,
+  },
   'standing-cards': {
     topic: 'cards',
     keywords: '3d gallery domino pictures photos topple fall row vertical drag orbit',

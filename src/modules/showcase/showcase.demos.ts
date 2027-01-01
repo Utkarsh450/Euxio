@@ -4,6 +4,13 @@ import type { DemoLoaders } from './showcase.demos.types';
 
 const loaders: DemoLoaders = {
   ...featuredLoaders,
+  'voice-field': async () => ({
+    default: (await import('@/registry/components/voice-field/voice-field.demo')).VoiceFieldDemo,
+  }),
+  'particle-countdown': async () => ({
+    default: (await import('@/registry/components/particle-countdown/particle-countdown.demo'))
+      .ParticleCountdownDemo,
+  }),
   'agent-crew': async () => ({
     default: (await import('@/registry/components/agent-crew/agent-crew.demo')).AgentCrewDemo,
   }),

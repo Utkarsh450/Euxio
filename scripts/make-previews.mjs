@@ -160,6 +160,8 @@ async function widgets(colorScheme, art) {
 /** These are about their movement, so they are caught in the act, on an empty page. */
 const moving = {
   'agent-crew': [0.02, 0.05],
+  'voice-field': [0.02, 0.05],
+  'particle-countdown': [0.02, 0.05],
   'agent-browser': [0.02, 0.05],
   'agent-thinking': [0.02, 0.05],
   'agent-checkpoints': [0.02, 0.05],
@@ -251,6 +253,11 @@ const scenes = {
   'bento-grid': shrink(0.86),
   'pricing-cards': shrink(0.8),
   'comparison-table': shrink(0.88),
+  'particle-countdown': shrink(0.82),
+  async 'voice-field'(page, stage) {
+    await stage.getByText('bakery').waitFor();
+    await page.waitForTimeout(450);
+  },
   async 'tear-ticket'(page, stage) {
     const box = await stage.locator('[data-stub]').boundingBox();
     await page.mouse.move(box.x + box.width - 30, box.y + 50);
