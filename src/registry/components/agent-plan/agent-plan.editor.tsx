@@ -28,17 +28,19 @@ export function PlanEditor({ title, steps, locked, canAdd, onStepsChange }: Plan
   const [removed, setRemoved] = useState<readonly Removed[]>([]);
   const [adding, setAdding] = useState(false);
   const [news, setNews] = useState('');
-  /** The step to scroll to, once it is in its new place. */
-  const follow = useRef<string>(undefined);
+  /** The step to scroll to, once it has left its old place. A new one has none. */
+  const follow = useRef<{ id: string; from?: number }>(undefined);
 
   // After every change, because the new order comes from the owner.
   useEffect(() => {
     if (!follow.current) return;
-    const row = [...(root.current?.querySelectorAll<HTMLElement>('[data-step]') ?? [])].find(
-      ({ dataset }) => dataset['step'] === follow.current,
-    );
+    const { id, from } = follow.current;
+    const rows = [...(root.current?.querySelectorAll<HTMLElement>('[data-step]') ?? [])];
+    const at = rows.findIndex(({ dataset }) => dataset['step'] === id);
+    const row = rows[at];
     const list = row?.parentElement;
-    if (!row || !list) return;
+    // This can still be the old order: the owner may take a moment to pass on the new one.
+    if (!row || !list || at === from) return;
     follow.current = undefined;
     // Not scrollIntoView: that would go where the row still seems to be while it glides.
     const end = row.offsetTop + row.offsetHeight;
@@ -75,7 +77,7 @@ export function PlanEditor({ title, steps, locked, canAdd, onStepsChange }: Plan
     const to = keyTarget(event.key, from, ids.length);
     if (to === undefined || draft || locked) return;
     event.preventDefault();
-    follow.current = id;
+    if (to !== from) follow.current = { id, from };
     reorder(moveItem(ids, from, to), id);
   }
 
@@ -138,7 +140,8 @@ export function PlanEditor({ title, steps, locked, canAdd, onStepsChange }: Plan
                 placeholder="What should it do?"
                 onSubmit={(text) => {
                   const next = add(steps, text);
-                  follow.current = next.at(-1)?.id;
+                  const added = next.at(-1);
+                  follow.current = added && { id: added.id };
                   change(next, `Added ${text.trim()}`);
                 }}
                 onClose={() => setAdding(false)}
@@ -164,7 +167,7 @@ export function PlanEditor({ title, steps, locked, canAdd, onStepsChange }: Plan
             look="quiet"
             onClick={() => {
               setRemoved(removed.slice(0, -1));
-              follow.current = last.step.id;
+              follow.current = { id: last.step.id };
               change(putBack(steps, last), `${last.step.label} is back`);
             }}
           >

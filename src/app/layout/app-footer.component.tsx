@@ -2,6 +2,8 @@ import { CookieSettingsButton } from '@/modules/cookie-notice';
 import { kindPath } from '@/modules/showcase';
 import { SeasonGround } from '@/modules/seasons';
 import { SocialButtons } from './social-buttons.component';
+import { author } from '@/shared/config/author.config';
+import { AuthorCard } from '@/shared/ui/author-card';
 import { footerLinkClass, footerSocialClass, SiteFooter } from '@/shared/ui/site-footer';
 
 const groups = [
@@ -43,6 +45,7 @@ export function AppFooter() {
       <SiteFooter
         groups={groups}
         social={<SocialButtons className={footerSocialClass} />}
+        author={<AuthorCard {...author} />}
         note="Product names and logos belong to their owners."
       />
     </div>

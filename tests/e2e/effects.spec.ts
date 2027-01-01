@@ -284,36 +284,40 @@ test(
   },
 );
 
-test('echoes swing away from the pointer, and a click throws them out', async ({ page }) => {
-  await open(page, 'echo-text');
-  const last = live(page).locator('[data-echo]').last();
-  const word = await boxOf(live(page).locator('p > span'));
-  await page.mouse.move(word.x + word.width + 60, word.y + word.height / 2);
-  await page.waitForTimeout(1500);
-  const left = await boxOf(last);
-  expect(left.x).toBeLessThan(word.x - 10);
-  await page.mouse.move(word.x + word.width - 20, word.y + word.height / 2);
-  await page.waitForTimeout(1500);
-  const before = word.x - (await boxOf(last)).x;
-  // The widest moment is short, so every frame is measured in the page.
-  const widest = last.evaluate(
-    (echo, start) =>
-      new Promise<number>((resolve) => {
-        let most = 0;
-        const end = performance.now() + 2500;
-        const look = () => {
-          most = Math.max(most, start - echo.getBoundingClientRect().x);
-          if (performance.now() < end) requestAnimationFrame(look);
-          else resolve(most);
-        };
-        look();
-      }),
-    word.x,
-  );
-  await page.mouse.click(word.x + word.width - 20, word.y + word.height / 2);
-  expect(await widest).toBeGreaterThan(before * 1.5);
-  expect(Math.abs(word.x - (await boxOf(last)).x - before)).toBeLessThan(3);
-});
+test(
+  'echoes swing away from the pointer, and a click throws them out',
+  { tag: '@graphics' },
+  async ({ page }) => {
+    await open(page, 'echo-text');
+    const last = live(page).locator('[data-echo]').last();
+    const word = await boxOf(live(page).locator('p > span'));
+    await page.mouse.move(word.x + word.width + 60, word.y + word.height / 2);
+    await page.waitForTimeout(1500);
+    const left = await boxOf(last);
+    expect(left.x).toBeLessThan(word.x - 10);
+    await page.mouse.move(word.x + word.width - 20, word.y + word.height / 2);
+    await page.waitForTimeout(1500);
+    const before = word.x - (await boxOf(last)).x;
+    // The widest moment is short, so every frame is measured in the page.
+    const widest = last.evaluate(
+      (echo, start) =>
+        new Promise<number>((resolve) => {
+          let most = 0;
+          const end = performance.now() + 2500;
+          const look = () => {
+            most = Math.max(most, start - echo.getBoundingClientRect().x);
+            if (performance.now() < end) requestAnimationFrame(look);
+            else resolve(most);
+          };
+          look();
+        }),
+      word.x,
+    );
+    await page.mouse.click(word.x + word.width - 20, word.y + word.height / 2);
+    expect(await widest).toBeGreaterThan(before * 1.5);
+    expect(Math.abs(word.x - (await boxOf(last)).x - before)).toBeLessThan(3);
+  },
+);
 
 test(
   'a picture gets rings where you tap it, also after it was changed',

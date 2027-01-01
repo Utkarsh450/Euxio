@@ -6,6 +6,7 @@ export const siteFooterStyles = {
   name: 'text-[2.25rem] leading-none',
   description: 'mt-3 max-w-[300px] text-small text-pretty text-muted-foreground',
   socials: 'mt-2 -ml-3 flex',
+  author: 'mt-5',
   social:
     'inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors duration-200 hover:text-foreground',
   nav: 'grid grid-cols-2 gap-x-12 gap-y-10 sm:grid-cols-3 lg:gap-x-16',

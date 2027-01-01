@@ -1,3 +1,4 @@
+import { author } from '../../src/shared/config/author.config';
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from './test';
 import { showTheme } from './show-theme';
@@ -359,6 +360,18 @@ for (const width of [360, 640, 768, 900, 1024, 1280, 1440, 1536, 1920]) {
     expect(overlaps).toBe(0);
   });
 }
+
+test('the footer says who made this, on every kind of page', async ({ page }) => {
+  for (const address of ['/', '/components/dock/', '/privacy/']) {
+    await page.goto(address);
+    const card = page.getByRole('region', { name: `Made by ${author.name}` });
+    await expect(card.getByText(author.name)).toBeVisible();
+    await expect(card.getByRole('link', { name: author.role })).toHaveAttribute(
+      'href',
+      author.portfolio,
+    );
+  }
+});
 
 test('cookie choice is remembered and can be changed from the footer', async ({ page }) => {
   await page.goto('/privacy');
