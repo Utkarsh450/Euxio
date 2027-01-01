@@ -7,5 +7,9 @@
     "rootDir": "../../src/registry"
   },
   "include": ["../../src/registry/core", "../../src/registry/components", "../../src/*.d.ts"],
-  "exclude": ["../../src/registry/**/*.test.*", "../../src/registry/**/*.demo.tsx"]
+  "exclude": [
+    "../../src/registry/**/*.test.*",
+    "../../src/registry/**/*.demo.tsx",
+    "../../src/registry/**/*.example.tsx"
+  ]
 }

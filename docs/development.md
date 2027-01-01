@@ -17,6 +17,16 @@
 
 See [the architecture decision](decisions/0001-architecture.md) for the folder rules.
 
+## Adding a component
+
+Make a folder in `src/registry/components`. The website, the installer and the checks find it by themselves, so there is no list to change. Three files in it are not installed:
+
+- `<name>.meta.ts`: its name, category, height, search words and what to try first
+- `<name>.demo.tsx`: the live demo, the only export of the file
+- `<name>.example.tsx`: the shortest working use, exported as `Example`. `pnpm test:registry` builds all of them in a new app
+
+Then run `pnpm previews` and `pnpm share-pictures` for its pictures, and add a browser test.
+
 ## Brotli on your host
 
 The build writes `file.br` beside every page, script and style. Vercel, Netlify and Cloudflare pack files by themselves. For your own nginx, turn on `brotli_static`.

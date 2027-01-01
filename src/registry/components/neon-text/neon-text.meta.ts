@@ -5,4 +5,11 @@ export const neonTextMeta: ComponentMeta = {
   name: 'Neon text',
   description: 'A glowing sign that flickers on, and letters you can switch',
   version: '0.1.0',
+  topic: 'text',
+  group: 'components',
+  height: 264,
+  keywords: 'sign glow light tube flicker headline retro',
+  hint: 'Click a letter to switch it off or on.',
+  round: 15,
+  preview: { plain: true },
 };

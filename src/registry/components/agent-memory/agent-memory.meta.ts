@@ -5,4 +5,11 @@ export const agentMemoryMeta: ComponentMeta = {
   name: 'Agent memory',
   description: 'What an agent remembers about you. Correct a line, or let it forget one',
   version: '0.1.0',
+  topic: 'agents',
+  group: 'blocks',
+  height: 408,
+  keywords: 'ai remember preferences facts forget edit personalization',
+  hint: 'Click a line to correct it, or let it be forgotten.',
+  round: 25,
+  workspace: true,
 };

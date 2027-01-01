@@ -5,4 +5,10 @@ export const orderWidgetMeta: ComponentMeta = {
   name: 'Order widget',
   description: 'Add one more, and the price rolls along',
   version: '0.1.0',
+  topic: 'widgets',
+  group: 'widgets',
+  height: 280,
+  keywords: 'widget coffee stepper amount cart',
+  hint: 'Press plus, and watch the cup.',
+  round: 10,
 };

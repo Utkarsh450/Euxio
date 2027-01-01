@@ -5,4 +5,11 @@ export const splitFlapMeta: ComponentMeta = {
   name: 'Split flap',
   description: 'A departure board whose letters flip until the new text is there',
   version: '0.1.0',
+  topic: 'text',
+  group: 'components',
+  height: 360,
+  keywords: 'departure board airport station flip letters retro display',
+  hint: 'Press Next board.',
+  round: 29,
+  preview: { at: [0.02, 0.05] },
 };

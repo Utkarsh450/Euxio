@@ -21,7 +21,7 @@ async function pageStyles(root: string) {
   return `@import 'tailwindcss/theme';
 @source '${root}/src/registry/core/**/*.{ts,tsx}';
 @source '${root}/src/registry/components/**/*.{ts,tsx}';
-@source not '${root}/src/registry/**/*.{demo,test}.tsx';
+@source not '${root}/src/registry/**/*.{demo,example,test}.tsx';
 ${themeFor(theme, '')}
 @scope ([data-interaction]) to ([data-page-node]) {
 ${reset}

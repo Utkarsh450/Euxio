@@ -1,7 +1,7 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page } from './test';
 import { showTheme } from './show-theme';
-import { showcaseItems } from '../../src/modules/showcase/showcase.content';
+import { components } from './library';
 
 const stage = (page: Page) => page.locator('section[aria-label$=", live"]');
 const settings = (page: Page) => page.getByRole('region', { name: 'Customize' });
@@ -40,7 +40,7 @@ for (let part = 0; part < parts; part += 1) {
   test(`every component runs on its own page, part ${part + 1}`, async ({ page }) => {
     test.setTimeout(120_000);
     const errors = watchErrors(page);
-    for (const { slug, name } of showcaseItems.filter((_, at) => at % parts === part)) {
+    for (const { slug, name } of components.filter((_, at) => at % parts === part)) {
       for (const width of [1440, 375]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto(`/components/${slug}/`);

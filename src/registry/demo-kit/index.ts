@@ -1,6 +1,11 @@
 export { ChatBubble } from './chat-bubble.component';
 export { BackdropWords } from './backdrop-words.component';
-export type { ComponentMeta } from './component-meta.types';
+export type {
+  ComponentGroup,
+  ComponentMeta,
+  ComponentPreview,
+  ComponentTopic,
+} from './component-meta.types';
 export { DemoPlaceContext, useDemoPlace } from './demo-place';
 export { DemoStage } from './demo-stage.component';
 export { demoSettingStyles } from './demo-stage.styles';

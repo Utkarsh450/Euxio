@@ -1,14 +1,14 @@
-import { showcaseItems } from '../../src/modules/showcase/showcase.content';
-import { featuredItems } from '../../src/modules/showcase/showcase.featured';
+import { featuredLoaders } from '../../src/modules/showcase/showcase.demos.featured';
+import { components } from './library';
 
-const inGroup = (name: string) => showcaseItems.filter(({ group }) => group === name).length;
+const inGroup = (name: string) => components.filter(({ group }) => group === name).length;
 
 /** Counted from the real list, so a new component does not break old tests. */
 export const counts = {
   components: inGroup('components'),
   blocks: inGroup('blocks'),
   widgets: inGroup('widgets'),
-  all: showcaseItems.length,
+  all: components.length,
   /** On the home page. */
-  shown: featuredItems.length,
+  shown: Object.keys(featuredLoaders).length,
 };

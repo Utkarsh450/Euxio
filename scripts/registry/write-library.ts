@@ -1,7 +1,6 @@
 import { copyFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import type { LibraryEntry, LibraryItem } from '../../packages/cli/src/library.types.ts';
-import { hints } from '../../src/modules/component-page/component-page.hints.ts';
-import { topicOf } from '../../src/modules/showcase/showcase.topics.ts';
+import type { ComponentMeta } from '../../src/registry/demo-kit/component-meta.types.ts';
 import { siteConfig } from '../../src/shared/config/site.config.ts';
 import { writeGuide } from './guide.ts';
 import type { RegistryItem } from './registry-item.ts';
@@ -32,7 +31,11 @@ export function toLibraryItem({
 }
 
 /** Puts every component inside the package people install. */
-export async function writeLibrary(items: readonly RegistryItem[]) {
+export async function writeLibrary(
+  items: readonly RegistryItem[],
+  metas: readonly ComponentMeta[],
+) {
+  const about = new Map(metas.map((meta) => [meta.slug, meta]));
   await rm(library, { recursive: true, force: true });
   await Promise.all(
     ['items/', 'guides/'].map((folder) => mkdir(new URL(folder, library), { recursive: true })),
@@ -41,7 +44,7 @@ export async function writeLibrary(items: readonly RegistryItem[]) {
     name,
     title,
     description,
-    keywords: topicOf(name).keywords,
+    keywords: about.get(name)?.keywords ?? '',
   }));
   await Promise.all([
     copyFile(new URL('theme.css', cli), new URL('theme.css', library)),
@@ -49,7 +52,7 @@ export async function writeLibrary(items: readonly RegistryItem[]) {
     ...items.map((item) =>
       writeFile(
         new URL(`guides/${item.name}.md`, library),
-        writeGuide({ item, hint: hints[item.name], packageName: siteConfig.packageName }),
+        writeGuide({ item, hint: about.get(item.name)?.hint, packageName: siteConfig.packageName }),
       ),
     ),
     ...items.map((item) =>

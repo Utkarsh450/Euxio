@@ -5,4 +5,10 @@ export const batteryWidgetMeta: ComponentMeta = {
   name: 'Battery widget',
   description: 'Cells that fill one by one, and shine while charging',
   version: '0.1.0',
+  topic: 'widgets',
+  group: 'widgets',
+  height: 280,
+  keywords: 'widget charge power level energy',
+  hint: 'Turn off charging under Customize.',
+  round: 10,
 };

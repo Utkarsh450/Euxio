@@ -2,7 +2,8 @@ import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import cli from '../packages/cli/package.json' with { type: 'json' };
-import { log, packCli, root, run } from './registry/commands.ts';
+import { log, packCli, run } from './registry/commands.ts';
+import { writeExamples } from './registry/write-examples.ts';
 
 /** Packs our package the way npm would, installs every component into a new app, and builds it. */
 const folder = await mkdtemp(path.join(tmpdir(), 'install-test-'));
@@ -44,11 +45,7 @@ export default defineConfig({ plugins: [tailwindcss(), react()] });
   const again = await run(app, 'npm', ...command, 'add', '--all', '--dry-run');
   if (again.includes('Would')) throw new Error(`The second time should change nothing:\n${again}`);
 
-  const example = await readFile(path.join(root, 'scripts/registry/fresh-app.tsx.txt'), 'utf8');
-  await writeFile(
-    path.join(app, 'src/App.tsx'),
-    example.replaceAll("'@/components/", "'./components/"),
-  );
+  await writeFile(path.join(app, 'src/App.tsx'), await writeExamples(app));
   log('Checking types and building');
   await run(app, 'npm', 'run', 'build');
   const assets = path.join(app, 'dist/assets');

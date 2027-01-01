@@ -1,6 +1,4 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { libraryItems } from '@/modules/showcase';
-import { hints } from './component-page.hints';
 import { loadSource, orderFiles, shortName } from './component-page.source';
 
 const file = (target: string) => ({ target, content: '' });
@@ -42,8 +40,4 @@ describe('the code of a component', () => {
     fetcher.mockResolvedValue(new Response('', { status: 404 }));
     await expect(loadSource('nope', signal)).rejects.toThrow('nope: 404');
   });
-});
-
-it('every component says what to try first', () => {
-  expect(Object.keys(hints).toSorted()).toEqual(libraryItems.map(({ slug }) => slug).toSorted());
 });

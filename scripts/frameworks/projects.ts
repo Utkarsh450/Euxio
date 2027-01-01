@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { root, run } from '../registry/commands.ts';
+import { writeExamples } from '../registry/write-examples.ts';
 
 export interface FrameworkProject {
   name: 'vue' | 'svelte' | 'angular' | 'vanilla' | 'next' | 'laravel';
@@ -66,14 +67,8 @@ const vanilla: FrameworkProject = {
   async fill(app) {
     await plain.fill(app);
     const settings = path.join(app, 'tsconfig.json');
-    const [example, options] = await Promise.all([
-      readFile(path.join(root, 'scripts/registry/fresh-app.tsx.txt'), 'utf8'),
-      readFile(settings, 'utf8'),
-    ]);
-    await writeFile(
-      path.join(app, 'src/all.tsx'),
-      example.replaceAll("'@/components/", "'./components/"),
-    );
+    const [example, options] = await Promise.all([writeExamples(app), readFile(settings, 'utf8')]);
+    await writeFile(path.join(app, 'src/all.tsx'), example);
     if (!options.includes('"jsx"')) {
       await writeFile(
         settings,

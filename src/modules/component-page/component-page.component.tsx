@@ -16,7 +16,6 @@ import { ComponentInstall } from '@/modules/install';
 import { ComponentAlike, ComponentCustomize, ComponentFacts } from './component-about.component';
 import { ComponentSteps } from './component-steps.component';
 import { ComponentSourceGate } from './component-source-gate.component';
-import { hints } from './component-page.hints';
 import { ComponentStage } from './component-stage.component';
 
 const views = [
@@ -26,7 +25,7 @@ const views = [
 
 /** One component: live and large, then its settings, how to add it, and its props. */
 export function ComponentPage({ item }: { item: ShowcaseItem }) {
-  const { slug, name, description } = item;
+  const { slug, name, description, hint } = item;
   const [view, setView] = useState<'preview' | 'code'>('preview');
   const [settings, setSettings] = useState<HTMLElement | null>(null);
   // The demo is on the page before its code has arrived. An urgent change would make React throw it
@@ -80,7 +79,7 @@ export function ComponentPage({ item }: { item: ShowcaseItem }) {
           </section>
           <SeasonCap />
         </div>
-        {view === 'preview' && <p className={styles.hint}>{hints[slug]}</p>}
+        {view === 'preview' && <p className={styles.hint}>{hint}</p>}
         <div className={styles.about}>
           <ComponentCustomize
             ref={placeSettings}

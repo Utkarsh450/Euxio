@@ -5,4 +5,10 @@ export const coverFlowMeta: ComponentMeta = {
   name: 'Cover flow',
   description: 'Swipe through covers in 3D, with a glow that takes on their color',
   version: '0.1.0',
+  topic: 'cards',
+  group: 'components',
+  height: 360,
+  keywords: '3d carousel album gallery swipe music',
+  hint: 'Drag or flick the covers, or click one at the side.',
+  round: 6,
 };

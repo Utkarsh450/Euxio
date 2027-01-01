@@ -5,4 +5,10 @@ export const dockMeta: ComponentMeta = {
   name: 'Dock',
   description: 'Icons swell as the pointer passes, and always stay under it',
   version: '0.1.0',
+  topic: 'buttons',
+  group: 'components',
+  height: 240,
+  keywords: 'mac navigation magnify icons toolbar',
+  hint: 'Move the pointer along the icons.',
+  round: 5,
 };
