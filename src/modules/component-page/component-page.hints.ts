@@ -1,5 +1,8 @@
 /** What to do first. Many components rest until someone touches them. */
 export const hints: Readonly<Record<string, string>> = {
+  'voice-field': 'Watch the words arrive, or press the button to stop.',
+  'particle-countdown': 'Watch the seconds, or turn up the burst.',
+  'agent-crew': 'Open the pill, then choose someone to see what was asked.',
   'agent-browser': 'Press Take over, then use the page yourself.',
   'agent-thinking': 'Open it while it thinks, or wait until it is done.',
   'agent-checkpoints': 'Point at a step and go back to it.',

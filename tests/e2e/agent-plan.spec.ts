@@ -82,6 +82,22 @@ test('60 fast steps scroll inside, all finish, and the card folds', async ({ pag
   );
 });
 
+test('a step that is moved far is in sight, also where the list was cut off', async ({ page }) => {
+  await open(page);
+  await page.getByRole('radio', { name: '60', exact: true }).check({ force: true });
+  await expect(card(page).getByText('60 steps')).toBeVisible();
+  const moved = handle(page, 'Update page 1,');
+  await moved.press('End');
+  await expect(moved).toHaveAccessibleName(/place 60$/);
+  // It must stay there: for a moment, it was in sight even when this was broken.
+  await page.waitForTimeout(800);
+  await expect(moved).toBeInViewport({ ratio: 1 });
+  await moved.press('Home');
+  await expect(moved).toHaveAccessibleName(/place 1$/);
+  await page.waitForTimeout(800);
+  await expect(moved).toBeInViewport({ ratio: 1 });
+});
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`long text and an empty plan fit a phone in ${colorScheme}`, async ({ page }) => {
     await showTheme(page, colorScheme);

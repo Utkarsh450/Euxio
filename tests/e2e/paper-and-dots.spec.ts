@@ -1,4 +1,4 @@
-import { expect, test, type Page } from './test';
+import { expect, test, type Page, slowFrames } from './test';
 import { biggestStep, boxOf, record } from './record';
 
 /* The ticket you tear, the picture you drop, two-factor login and the wave of dots. */
@@ -55,6 +55,15 @@ test('a ticket opens under the hand, closes again, and comes off with a longer p
       return back.y - ticket.y;
     })
     .toBeCloseTo(start.y - ticketTop, 0);
+});
+
+test('a picture arrives in time on a very slow machine', async ({ page }) => {
+  await slowFrames(page, 3);
+  await open(page, 'picture-drop');
+  await live(page).getByRole('button', { name: 'Use Pink peak' }).press('Enter');
+  const box = live(page).locator('[aria-busy]');
+  await expect(box.getByRole('img', { name: 'Pink peak' })).toBeVisible();
+  await expect(box).toHaveAttribute('aria-busy', 'false');
 });
 
 test('a picture arrives where it is dropped, and can be changed on its way', async ({ page }) => {

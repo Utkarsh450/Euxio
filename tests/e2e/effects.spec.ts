@@ -1,5 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test, type Locator, type Page } from './test';
+import { expect, test, type Locator, type Page, slowFrames } from './test';
 import { showTheme } from './show-theme';
 import { boxOf } from './record';
 
@@ -377,6 +377,21 @@ test('letters fall, rest, follow the hand and fly when thrown', async ({ page })
   await live(page).getByRole('button', { name: 'Shake' }).click();
   await expect.poll(async () => Math.min(...(await places()))).toBeLessThan(before - 30);
   await expect.poll(resting, { timeout: 15_000 }).toBe(true);
+});
+
+test('letters fall as fast on a very slow machine', async ({ page }) => {
+  await slowFrames(page, 4);
+  await open(page, 'letter-pit');
+  const tiles = live(page).locator('[data-tile]');
+  const places = () =>
+    tiles.evaluateAll((nodes) => nodes.map((node) => node.style.transform).join());
+  const resting = async () => {
+    const before = await places();
+    await page.waitForTimeout(600);
+    return (await places()) === before;
+  };
+  await expect(tiles.first()).toBeVisible();
+  await expect.poll(resting, { timeout: 12_000 }).toBe(true);
 });
 
 test('letters already lie still for people who prefer less motion', async ({ page }) => {

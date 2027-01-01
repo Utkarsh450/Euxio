@@ -45,6 +45,9 @@ import { AgentThinking } from '@/components/agent-thinking';
 import { AgentCheckpoints } from '@/components/agent-checkpoints';
 import { ModelPicker } from '@/components/model-picker';
 import { AgentEvals } from '@/components/agent-evals';
+import { AgentCrew } from '@/components/agent-crew';
+import { ParticleCountdown } from '@/components/particle-countdown';
+import { VoiceField } from '@/components/voice-field';
 import { BentoGrid } from '@/components/bento-grid';
 import { PricingCards } from '@/components/pricing-cards';
 import { TestimonialWall } from '@/components/testimonial-wall';
@@ -369,6 +372,23 @@ export function App() {
         onValueChange={() => {}}
       />
       <AgentEvals title="Version 1" cases={[{ id: 'a', name: 'A', result: 'passed' }]} />
+      <ParticleCountdown to={new Date('2030-01-01')} />
+      <VoiceField
+        level={() => 0.5}
+        text="Hello"
+        listening
+        onListeningChange={() => undefined}
+        seconds={3}
+      />
+      <AgentCrew
+        lead={{ id: 'a', name: 'A', color: '#333' }}
+        task="Ship it"
+        members={[
+          { id: 'b', name: 'B', color: '#444', doing: 'Reads', status: 'working', steps: 3, done: 1 },
+        ]}
+        seconds={12}
+        history={[['b']]}
+      />
       <BentoGrid tiles={[{ id: 'a', title: 'A', text: 'More' }]} />
       <PricingCards
         onChoose={() => {}}

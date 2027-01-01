@@ -46,6 +46,8 @@ export function PlanEditor({ title, steps, locked, canAdd, onStepsChange }: Plan
     const end = row.offsetTop + row.offsetHeight;
     if (row.offsetTop < list.scrollTop) list.scrollTop = row.offsetTop;
     else if (end > list.scrollTop + list.clientHeight) list.scrollTop = end - list.clientHeight;
+    // The list can itself be partly out of sight, in the page or in a box that scrolls.
+    list.scrollIntoView({ block: 'nearest' });
   });
 
   const ids = steps.map(({ id }) => id);

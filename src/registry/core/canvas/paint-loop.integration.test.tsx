@@ -79,3 +79,12 @@ it('moves on already in the first frame after a rest, so a click is never lost',
   expect(paint).toHaveBeenCalledTimes(2);
   expect(paint).toHaveBeenLastCalledWith(1 / 60);
 });
+
+it('takes longer steps where that does no harm', () => {
+  const paint = vi.fn<(seconds: number) => boolean>(() => true);
+  createPaintLoop(document.body, paint, 0.4);
+  show(true);
+  runFrame(1000);
+  runFrame(1250);
+  expect(paint).toHaveBeenLastCalledWith(0.25);
+});

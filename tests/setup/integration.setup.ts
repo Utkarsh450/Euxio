@@ -49,3 +49,8 @@ class NeverVisible {
   disconnect() {}
 }
 Object.assign(globalThis, { IntersectionObserver: NeverVisible });
+
+// jsdom has no layout, so there is nothing to scroll to.
+if (!('scrollIntoView' in Element.prototype)) {
+  Object.assign(Element.prototype, { scrollIntoView() {} });
+}

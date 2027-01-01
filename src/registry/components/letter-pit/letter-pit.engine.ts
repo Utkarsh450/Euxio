@@ -10,6 +10,8 @@ export interface PitSettings {
 /** The pit rests when no letter moved further than this many pixels in a third of a second. */
 const MOVED = 2;
 const WINDOW = 1 / 3;
+/** In seconds. The physics cuts it into small steps, so letters fall as fast on a slow machine. */
+const LONGEST_STEP = 0.4;
 
 /** Lets the tiles inside `host` fall, and the pointer throw them. */
 export function createPit(host: HTMLElement, first: PitSettings, still: boolean) {
@@ -38,7 +40,7 @@ export function createPit(host: HTMLElement, first: PitSettings, still: boolean)
     before = balls.map(({ x, y, angle }) => ({ x, y, angle }));
   }
 
-  const loop = createPaintLoop(host, (seconds) => {
+  function paint(seconds: number): boolean {
     // For people who prefer less motion they were laid down once, and stay there.
     if (still || balls.length === 0) return false;
     movePit(balls, pit(), seconds, grip);
@@ -54,7 +56,8 @@ export function createPit(host: HTMLElement, first: PitSettings, still: boolean)
     if (moved || grip) return true;
     for (const ball of balls) Object.assign(ball, { speedX: 0, speedY: 0, spin: 0 });
     return false;
-  });
+  }
+  const loop = createPaintLoop(host, paint, LONGEST_STEP);
   const wake = () => {
     remember();
     loop.wake();

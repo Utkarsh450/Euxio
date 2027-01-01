@@ -12,8 +12,13 @@ const FIRST_STEP = 1 / 60;
 /**
  * Calls `paint` once per frame, only while the element is on the screen.
  * `paint` gets the seconds since the last frame and returns whether there is more to do.
+ * If it can take longer steps without harm, `longestStep` keeps it on time on slow machines.
  */
-export function createPaintLoop(element: Element, paint: (seconds: number) => boolean): PaintLoop {
+export function createPaintLoop(
+  element: Element,
+  paint: (seconds: number) => boolean,
+  longestStep = LONGEST_STEP,
+): PaintLoop {
   let frame = 0;
   let last: number | null = null;
   let visible = false;
@@ -21,7 +26,7 @@ export function createPaintLoop(element: Element, paint: (seconds: number) => bo
 
   function tick(now: number) {
     const seconds =
-      last === null ? FIRST_STEP : Math.min(LONGEST_STEP, Math.max(0, (now - last) / 1000));
+      last === null ? FIRST_STEP : Math.min(longestStep, Math.max(0, (now - last) / 1000));
     last = now;
     frame = 0;
     wanted = paint(seconds);
