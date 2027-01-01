@@ -10,7 +10,17 @@ const slugs = showcaseItems.map(({ slug }) => slug);
 const controls = inGroup(showcaseItems, 'components').map(({ slug }) => slug);
 const blocks = inGroup(showcaseItems, 'blocks').map(({ slug }) => slug);
 const widgets = inGroup(showcaseItems, 'widgets');
-const wall = slugs.slice(0, 8);
+/** Pictures that fill the wall with color. */
+const wall = [
+  'paper-marbling',
+  'butterflies',
+  'meadow',
+  'sky-lanterns',
+  'blinds-picture',
+  'koi-pond',
+  'dandelion',
+  'zen-garden',
+];
 /** The ones that read best this small. */
 const tiles = [
   'time-scrubber',
