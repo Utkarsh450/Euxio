@@ -3,7 +3,7 @@ name: Check
 on:
   push:
     # Also before there is a pull request, so nothing reaches main unchecked.
-    branches: [main, 'ci/**', 'feat/**', 'fix/**']
+    branches: [main, dev, testing, ci-cd]
   pull_request:
   merge_group:
 

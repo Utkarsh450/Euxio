@@ -1,11 +1,18 @@
 # From a change to the live website
 
 ```text
-branch ─► pull request ─► Check ─► merge into main ─► Check ─► Vercel shows it to everyone
+dev ─► testing ─► Check ─► merge into main ─► Check ─► Vercel shows it to everyone
                                                         ├────► Release server (Neon)
                                                         └────► Live website (waits, then looks)
 tag euxio-ui@1.2.3 ─► Release installer ─► npm
 ```
+
+| Branch    | What it is for                                                         |
+| --------- | ---------------------------------------------------------------------- |
+| `main`    | The live website                                                       |
+| `dev`     | Daily work                                                             |
+| `testing` | Work from `dev` that is ready, and is checked before it goes to `main` |
+| `ci-cd`   | Changes to the pipeline. They go into `dev` like everything else       |
 
 | File             | When                                              | What                                                                                                                                                                       |
 | ---------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
