@@ -28,23 +28,23 @@
       // A searchable list has no native HTML equivalent, so it needs listbox and option roles.
       "files": [
         "src/modules/command-search/command-search-results.component.tsx",
-        "src/registry/components/expanding-search/expanding-search.component.tsx",
-        "src/registry/components/command-menu/*.tsx",
-        "src/registry/components/tag-picker/*.tsx"
+        "src/registry/components/buttons/expanding-search/expanding-search.component.tsx",
+        "src/registry/components/buttons/command-menu/*.tsx",
+        "src/registry/components/input/tag-picker/*.tsx"
       ],
       "rules": { "jsx-a11y/prefer-tag-over-role": "off" }
     },
     {
       // A <progress> can not hold a bar that moves with a spring.
-      "files": ["src/registry/components/file-transfer/*.tsx"],
+      "files": ["src/registry/components/widgets/file-transfer/*.tsx"],
       "rules": { "jsx-a11y/prefer-tag-over-role": "off" }
     },
     {
       // The stack and the marquee only listen for events that bubble up from their items. A fieldset is for forms.
       "files": [
-        "src/registry/components/card-stack/card-stack.component.tsx",
-        "src/registry/components/cover-flow/cover-flow.component.tsx",
-        "src/registry/components/marquee/marquee.component.tsx"
+        "src/registry/components/cards/card-stack/card-stack.component.tsx",
+        "src/registry/components/cards/cover-flow/cover-flow.component.tsx",
+        "src/registry/components/landing/marquee/marquee.component.tsx"
       ],
       "rules": {
         "jsx-a11y/prefer-tag-over-role": "off",
@@ -54,10 +54,10 @@
     {
       // A calendar grid, a popup that does not block the page, a board and a tree of rows have no native HTML equivalent.
       "files": [
-        "src/registry/components/date-picker/*.tsx",
-        "src/registry/components/feature-tour/*.tsx",
-        "src/registry/components/task-board/*.tsx",
-        "src/registry/components/tree-table/*.tsx"
+        "src/registry/components/input/date-picker/*.tsx",
+        "src/registry/components/landing/feature-tour/*.tsx",
+        "src/registry/components/work/task-board/*.tsx",
+        "src/registry/components/data/tree-table/*.tsx"
       ],
       "rules": {
         "jsx-a11y/prefer-tag-over-role": "off",

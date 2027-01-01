@@ -46,10 +46,13 @@ function filesOf(first: string, chunks: ReadonlyMap<string, Rolldown.OutputChunk
 export async function buildPages({
   root,
   items,
+  folders,
   output,
 }: {
   root: string;
   items: readonly LibraryItem[];
+  /** Where each component is, from src/registry. */
+  folders: ReadonlyMap<string, string>;
   output: string;
 }) {
   const styles = path.join(root, 'node_modules/.cache', `${STYLES}.css`);
@@ -69,7 +72,7 @@ export async function buildPages({
         load(id) {
           if (!id.startsWith(`\0${ENTRY}`)) return null;
           const name = id.slice(ENTRY.length + 1);
-          return `export * from '@/registry/components/${name}';\nexport { mount } from '@/registry/core/mount';`;
+          return `export * from '@/registry/${folders.get(name)}';\nexport { mount } from '@/registry/core/mount';`;
         },
       },
     ],

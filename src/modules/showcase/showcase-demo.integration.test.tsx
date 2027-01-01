@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { ShowcaseDemo } from './showcase-demo.component';
 
-vi.mock('@/registry/components/toast/toast.demo', () => ({
+vi.mock('@/registry/components/feedback/toast/toast.demo', () => ({
   ToastDemo: () => {
     throw new Error('broken');
   },

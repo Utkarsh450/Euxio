@@ -5,6 +5,7 @@ export type {
   ComponentMeta,
   ComponentPreview,
   ComponentTopic,
+  ListedComponent,
 } from './component-meta.types';
 export { DemoPlaceContext, useDemoPlace } from './demo-place';
 export { DemoStage } from './demo-stage.component';

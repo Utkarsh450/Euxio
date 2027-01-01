@@ -23,6 +23,8 @@ export interface RegistryItem {
 
 interface ItemOptions {
   meta: { slug: string; name: string; description: string; version: string };
+  /** Where it is, from src/registry. */
+  folder: string;
   read: ReadSource;
   /** Our own package.json dependencies, so people get versions we tested. */
   versions: Record<string, string>;
@@ -32,7 +34,11 @@ const ALIAS = '@/registry/';
 const importPattern = /(from\s+)'([^']+)'/g;
 
 /** Where a file lands in someone's project. */
-export const targetFor = (file: string) => file.replace(/^core\//, 'components/interaction-core/');
+export const targetFor = (file: string) =>
+  file
+    // Our categories are for us. People get one folder for each component.
+    .replace(/^components\/[^/]+\//, 'components/')
+    .replace(/^core\//, 'components/interaction-core/');
 
 function resolveSource(file: string, read: ReadSource): string {
   const found = [`${file}.ts`, `${file}.tsx`, `${file}/index.ts`].find(
@@ -86,15 +92,14 @@ export function toInstalled(file: string, source: string): string {
 }
 
 /** The table of props on the site comes from the same files people install. */
-function propsOf(slug: string, sources: ReadonlyMap<string, string>): PropInfo[] {
-  const types = sources.get(`components/${slug}/${slug}.types.ts`);
+function propsOf(types: string | undefined, sources: ReadonlyMap<string, string>): PropInfo[] {
   if (!types) return [];
   const markup = [...sources].filter(([file]) => file.endsWith('.component.tsx'));
   return readProps(types, markup.map(([, source]) => source).join('\n'));
 }
 
-export function createItem({ meta, read, versions }: ItemOptions): RegistryItem {
-  const entry = `components/${meta.slug}/index.ts`;
+export function createItem({ meta, folder, read, versions }: ItemOptions): RegistryItem {
+  const entry = `${folder}/index.ts`;
   const { sources, packages } = collectSources(entry, read);
   // Every React app already has these.
   packages.delete('react');
@@ -118,6 +123,9 @@ export function createItem({ meta, read, versions }: ItemOptions): RegistryItem 
       content: toInstalled(file, source),
     })),
     docs: `import { ${names} } from '@/components/${meta.slug}'`,
-    meta: { version: meta.version, props: propsOf(meta.slug, sources) },
+    meta: {
+      version: meta.version,
+      props: propsOf(sources.get(`${folder}/${meta.slug}.types.ts`), sources),
+    },
   };
 }

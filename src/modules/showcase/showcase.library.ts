@@ -1,8 +1,8 @@
-import type { ComponentMeta } from '@/registry/demo-kit';
+import type { ListedComponent } from '@/registry/demo-kit';
 import { showcaseItems } from './showcase.content';
 import { topics } from './showcase.topics';
 
-export type ShowcaseItem = ComponentMeta;
+export type ShowcaseItem = ListedComponent;
 
 /** Which part of the library the side navigation lists. */
 export const kinds = ['all', 'components', 'blocks', 'widgets', 'workspace'] as const;

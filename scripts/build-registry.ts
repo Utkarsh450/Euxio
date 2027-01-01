@@ -1,6 +1,7 @@
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import packageJson from '../package.json' with { type: 'json' };
+import { folderOf } from './registry/find-components.ts';
 import { readMetas } from './registry/read-metas.ts';
 import { createItem } from './registry/registry-item.ts';
 import { writeLibrary } from './registry/write-library.ts';
@@ -15,7 +16,9 @@ const read = (file: string) => {
   return existsSync(url) && statSync(url).isFile() ? readFileSync(url, 'utf8') : null;
 };
 const metas = await readMetas();
-const items = metas.map((meta) => createItem({ meta, read, versions: packageJson.dependencies }));
+const items = metas.map((meta) =>
+  createItem({ meta, folder: folderOf(meta), read, versions: packageJson.dependencies }),
+);
 
 // Only generated files live here, so removed components disappear too.
 await rm(output, { recursive: true, force: true });

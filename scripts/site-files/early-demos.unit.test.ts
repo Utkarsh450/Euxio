@@ -2,7 +2,10 @@ import { expect, it } from 'vitest';
 import { componentIn, filesFor, withEarlyFiles } from './early-demos';
 
 const manifest = {
-  'src/registry/components/dock/dock.demo.tsx': { file: 'assets/dock.js', imports: ['_loop'] },
+  'src/registry/components/buttons/dock/dock.demo.tsx': {
+    file: 'assets/dock.js',
+    imports: ['_loop'],
+  },
   _loop: { file: 'assets/loop.js', imports: ['_cn', '_loop'] },
   _cn: { file: 'assets/cn.js' },
   _other: { file: 'assets/other.js' },

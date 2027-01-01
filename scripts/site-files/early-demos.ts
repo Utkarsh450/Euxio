@@ -4,7 +4,9 @@ import path from 'node:path';
 /** What Vite writes about each finished file: its name, and the files it cannot start without. */
 export type BuildManifest = Record<string, { file: string; imports?: string[] }>;
 
-const demoOf = (slug: string) => `src/registry/components/${slug}/${slug}.demo.tsx`;
+/** The category is in the path too, and only the build knows it. */
+const demoOf = (slug: string, manifest: BuildManifest) =>
+  Object.keys(manifest).find((key) => key.endsWith(`/${slug}/${slug}.demo.tsx`));
 
 /** The component a finished page shows. Its link to the Markdown version names it. */
 export const componentIn = (html: string): string | null =>
@@ -19,7 +21,8 @@ export function filesFor(slug: string, manifest: BuildManifest): string[] {
     seen.add(entry.file);
     entry.imports?.forEach(visit);
   };
-  visit(demoOf(slug));
+  const demo = demoOf(slug, manifest);
+  if (demo) visit(demo);
   return [...seen].filter((file) => file.endsWith('.js'));
 }
 

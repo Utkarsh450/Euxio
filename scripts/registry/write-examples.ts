@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { root } from './commands.ts';
-import { readMetas } from './read-metas.ts';
+import { findComponents, folderOf } from './find-components.ts';
 
 /** Inside a component an example imports from its own folder. In an app that folder is elsewhere. */
 export const inApp = (slug: string, example: string) =>
@@ -28,11 +28,10 @@ ${shown.join('\n')}
 
 /** Puts the `.example.tsx` files into an app, and returns the page that shows them all. */
 export async function writeExamples(app: string): Promise<string> {
-  const metas = await readMetas();
-  const examples = metas
-    .map(({ slug }) => ({
-      slug,
-      file: path.join(root, `src/registry/components/${slug}/${slug}.example.tsx`),
+  const examples = (await findComponents())
+    .map((found) => ({
+      slug: found.slug,
+      file: path.join(root, `src/registry/${folderOf(found)}/${found.slug}.example.tsx`),
     }))
     .filter(({ file }) => existsSync(file));
   if (examples.length === 0) throw new Error('Found no examples');

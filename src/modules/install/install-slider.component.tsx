@@ -4,7 +4,7 @@ import { useLazyNear } from '@/shared/lib/use-lazy-near';
 import { installStyles as styles } from './install.styles';
 
 const loadSlider = async () => ({
-  default: (await import('@/registry/components/slide-to-confirm')).SlideToConfirm,
+  default: (await import('@/registry/components/buttons/slide-to-confirm')).SlideToConfirm,
 });
 
 const pretendToPay = () => new Promise<void>((resolve) => setTimeout(resolve, 1200));

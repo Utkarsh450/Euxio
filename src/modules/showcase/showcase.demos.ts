@@ -2,7 +2,7 @@ import { lazy, type ComponentType } from 'react';
 import type { DemoLoaders } from './showcase.demos.types';
 
 const files = import.meta.glob<Record<string, ComponentType>>(
-  '/src/registry/components/*/*.demo.tsx',
+  '/src/registry/components/*/*/*.demo.tsx',
 );
 
 /** Every folder has one demo, and the demo file exports nothing else. */

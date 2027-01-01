@@ -1,21 +1,23 @@
-import { readdir } from 'node:fs/promises';
-import type { ComponentMeta } from '../../src/registry/demo-kit/component-meta.types.ts';
+import type {
+  ComponentMeta,
+  ListedComponent,
+} from '../../src/registry/demo-kit/component-meta.types.ts';
+import { findComponents, folderOf } from './find-components.ts';
 
-const components = new URL('../../src/registry/components/', import.meta.url);
+const registry = new URL('../../src/registry/', import.meta.url);
 
-/** What every component says about itself, by address. For scripts and browser tests: Vite is not there. */
-export async function readMetas(): Promise<ComponentMeta[]> {
-  const entries = await readdir(components, { withFileTypes: true });
-  const slugs = entries.filter((entry) => entry.isDirectory()).map(({ name }) => name);
+/** What every component says about itself. For scripts and browser tests: Vite is not there. */
+export async function readMetas(): Promise<ListedComponent[]> {
+  const found = await findComponents();
   return Promise.all(
-    slugs.toSorted().map(async (slug) => {
+    found.map(async ({ slug, topic }) => {
       const file: Record<string, ComponentMeta> = await import(
-        new URL(`${slug}/${slug}.meta.ts`, components).href
+        new URL(`${folderOf({ slug, topic })}/${slug}.meta.ts`, registry).href
       );
       const meta = Object.values(file)[0];
       if (!meta) throw new Error(`${slug}.meta.ts exports nothing`);
       if (meta.slug !== slug) throw new Error(`${slug}.meta.ts says its slug is ${meta.slug}`);
-      return meta;
+      return { ...meta, topic };
     }),
   );
 }

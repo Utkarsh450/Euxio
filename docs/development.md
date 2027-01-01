@@ -19,7 +19,7 @@ See [the architecture decision](decisions/0001-architecture.md) for the folder r
 
 ## Adding a component
 
-Make a folder in `src/registry/components`. The website, the installer and the checks find it by themselves, so there is no list to change. Three files in it are not installed:
+Make a folder in `src/registry/components/<category>`. The website, the installer and the checks find it by themselves, so there is no list to change. Three files in it are not installed:
 
 - `<name>.meta.ts`: its name, category, height, search words and what to try first
 - `<name>.demo.tsx`: the live demo, the only export of the file

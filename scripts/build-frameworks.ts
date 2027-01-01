@@ -9,6 +9,7 @@ import packageJson from '../package.json' with { type: 'json' };
 import type { LibraryFile, LibraryItem } from '../packages/cli/src/library.types.ts';
 import { buildPages } from './registry/page-files.ts';
 import { plainName, toPlainScript, toPlainTypes, typesName } from './registry/plain-source.ts';
+import { findComponents, folderOf } from './registry/find-components.ts';
 import { collectSources, targetFor } from './registry/registry-item.ts';
 
 /** Adds what projects without React need to the package people install. Runs after build-registry. */
@@ -44,6 +45,7 @@ const versionOf = (name: keyof typeof packageJson.dependencies) =>
   `${name}@${packageJson.dependencies[name]}`;
 
 try {
+  const folders = new Map((await findComponents()).map((found) => [found.slug, folderOf(found)]));
   const names = await readdir(path.join(library, 'items'));
   const items = await Promise.all(
     names.map(async (name): Promise<LibraryItem> =>
@@ -61,7 +63,7 @@ try {
     ...items.map(async (item) =>
       json(`plain/${item.name}.json`, {
         ...item,
-        files: await plainFiles(`components/${item.name}/index.ts`),
+        files: await plainFiles(`${folders.get(item.name)}/index.ts`),
       }),
     ),
     plainFiles('core/mount/index.ts').then((files) =>
@@ -82,7 +84,7 @@ try {
         ),
       );
     }),
-    buildPages({ root, items, output: path.join(library, 'page') }),
+    buildPages({ root, items, folders, output: path.join(library, 'page') }),
   ]);
   process.stdout.write(`Prepared ${items.length} components for other frameworks\n`);
 } finally {

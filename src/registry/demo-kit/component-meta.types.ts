@@ -1,4 +1,4 @@
-/** What a component is for. Their names and order are in `showcase.topics.ts`. */
+/** What a component is for: the folder it is in. Their names and order are in `showcase.topics.ts`. */
 export type ComponentTopic =
   | 'agents'
   | 'text'
@@ -26,13 +26,12 @@ export interface ComponentPreview {
   plain?: true;
 }
 
-/** All the website knows about a component. Every list is made from these. */
+/** All a component says about itself. Every list is made from these. */
 export interface ComponentMeta {
   slug: string;
   name: string;
   description: string;
   version: string;
-  topic: ComponentTopic;
   group: ComponentGroup;
   /** Of the demo, in pixels. */
   height: number;
@@ -45,4 +44,9 @@ export interface ComponentMeta {
   /** Fits a dashboard, an admin page or another tool people work in all day. */
   workspace?: true;
   preview?: ComponentPreview;
+}
+
+/** The same, with what its folder says. */
+export interface ListedComponent extends ComponentMeta {
+  topic: ComponentTopic;
 }
