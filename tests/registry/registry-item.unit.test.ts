@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createItem, toInstalled } from '../../scripts/registry/registry-item';
-import { toLibraryItem } from '../../scripts/registry/write-library';
+import { createItem, toInstalled } from '../../scripts/build/registry/registry-item';
+import { toLibraryItem } from '../../scripts/build/registry/write-library';
 
 const files: Record<string, string> = {
   'components/buttons/chip/index.ts': "export { Chip } from './chip.component';\n",

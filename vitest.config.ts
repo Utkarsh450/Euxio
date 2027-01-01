@@ -29,7 +29,7 @@ export default defineConfig({
         test: {
           name: 'integration',
           environment: 'jsdom',
-          include: ['src/**/*.integration.test.tsx'],
+          include: ['src/**/*.integration.test.{ts,tsx}'],
           setupFiles: ['./tests/setup/integration.setup.ts'],
         },
       },

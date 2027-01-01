@@ -44,4 +44,4 @@ jobs:
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           LIVE_COOKIE_SECRET: ${{ secrets.LIVE_COOKIE_SECRET }}
           LIVE_PROXY_SECRET: ${{ secrets.LIVE_PROXY_SECRET }}
-      - run: node scripts/check-live.ts https://euxio.vercel.app
+      - run: node scripts/checks/check-live.ts https://euxio.vercel.app

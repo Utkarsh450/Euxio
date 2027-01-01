@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { writeGuide } from '../../scripts/registry/guide';
+import { writeGuide } from '../../scripts/build/registry/guide';
 
 const item = {
   name: 'dock',

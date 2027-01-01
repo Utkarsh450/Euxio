@@ -1,5 +1,5 @@
 import type { Config } from '@react-router/dev/config';
-import { findComponents } from './scripts/registry/find-components.ts';
+import { findComponents } from './scripts/build/registry/find-components.ts';
 
 export default {
   appDirectory: 'src/app',

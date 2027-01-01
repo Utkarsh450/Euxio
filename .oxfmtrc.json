@@ -4,7 +4,7 @@
   "printWidth": 100,
   "sortTailwindcss": { "functions": ["tv", "cn"], "stylesheet": "./src/shared/styles/app.css" },
   "ignorePatterns": [
-    "build",
+    "/build",
     "public/r",
     "packages/cli/dist",
     "packages/cli/library",

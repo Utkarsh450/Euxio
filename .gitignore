@@ -1,5 +1,5 @@
 node_modules/
-build/
+/build/
 public/r/
 packages/cli/dist/
 packages/cli/library/

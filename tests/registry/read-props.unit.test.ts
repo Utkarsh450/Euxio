@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { readProps } from '../../scripts/registry/read-props';
+import { readProps } from '../../scripts/build/registry/read-props';
 
 const types = `
 export interface ChipProps extends Omit<ComponentPropsWithRef<'div'>, 'children'> {
