@@ -9,6 +9,8 @@ const MARGIN = 72;
 
 /** A picture leaves faster than it comes. */
 const LEAVES = 1.7;
+/** It is over after so many times its length, even if the machine is slow or nobody sees it. */
+const PATIENCE = 1.3;
 
 interface Run {
   image: HTMLImageElement;
@@ -32,6 +34,7 @@ export function createArrivalEngine(canvas: HTMLCanvasElement) {
   let scene: Scene | null = null;
   let passed = 0;
   let covered = false;
+  let limit: ReturnType<typeof setTimeout> | undefined;
 
   function measure({ image, at }: Run) {
     const sharp = Math.min(2, window.devicePixelRatio);
@@ -65,7 +68,7 @@ export function createArrivalEngine(canvas: HTMLCanvasElement) {
     ctx.restore();
   }
 
-  const loop = createPaintLoop(canvas, (seconds) => {
+  function paint(seconds: number): boolean {
     if (!run || !scene || !ctx) return false;
     passed += (seconds / lasts[run.arrival]) * (run.leaving ? LEAVES : 1);
     const part = Math.min(1, passed);
@@ -82,9 +85,11 @@ export function createArrivalEngine(canvas: HTMLCanvasElement) {
     if (part < 1) return true;
     const { onDone } = run;
     run = null;
+    clearTimeout(limit);
     onDone();
     return false;
-  });
+  }
+  const loop = createPaintLoop(canvas, paint);
 
   return {
     play(next: Run) {
@@ -100,11 +105,23 @@ export function createArrivalEngine(canvas: HTMLCanvasElement) {
       if (covered) ctx.drawImage(before, 0, 0);
       else if (next.leaving) inBox(() => ctx.drawImage(picture, 0, 0));
       loop.wake();
+      clearTimeout(limit);
+      const length = lasts[next.arrival] / (next.leaving ? LEAVES : 1);
+      limit = setTimeout(
+        () => {
+          passed = 1;
+          paint(0);
+        },
+        length * PATIENCE * 1000,
+      );
     },
     /** The normal picture is on the page now. */
     clear() {
       if (!run) ctx.clearRect(0, 0, canvas.width, canvas.height);
     },
-    destroy: loop.destroy,
+    destroy() {
+      clearTimeout(limit);
+      loop.destroy();
+    },
   };
 }
