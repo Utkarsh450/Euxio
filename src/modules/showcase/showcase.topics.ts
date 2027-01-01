@@ -107,6 +107,12 @@ const info: Readonly<Record<string, TopicInfo>> = {
     round: 31,
     workspace: true,
   },
+  'agent-crew': {
+    topic: 'agents',
+    keywords: 'team multi agent orchestrator subagents pill status activity cost',
+    round: 32,
+    workspace: true,
+  },
   'standing-cards': {
     topic: 'cards',
     keywords: '3d gallery domino pictures photos topple fall row vertical drag orbit',

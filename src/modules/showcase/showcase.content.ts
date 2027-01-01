@@ -144,6 +144,7 @@ import { agentThinkingMeta } from '@/registry/components/agent-thinking/agent-th
 import { agentCheckpointsMeta } from '@/registry/components/agent-checkpoints/agent-checkpoints.meta';
 import { modelPickerMeta } from '@/registry/components/model-picker/model-picker.meta';
 import { agentEvalsMeta } from '@/registry/components/agent-evals/agent-evals.meta';
+import { agentCrewMeta } from '@/registry/components/agent-crew/agent-crew.meta';
 import { topicOf } from './showcase.topics';
 
 /**
@@ -261,6 +262,7 @@ const listed = [
   { ...pinNotesMeta, group: 'blocks', height: 472 },
   { ...colorLoupeMeta, group: 'blocks', height: 472 },
   { ...typeLensMeta, group: 'blocks', height: 472 },
+  { ...agentCrewMeta, group: 'blocks', height: 440 },
   { ...agentBrowserMeta, group: 'blocks', height: 440 },
   { ...agentThinkingMeta, group: 'blocks', height: 400 },
   { ...agentCheckpointsMeta, group: 'blocks', height: 440 },

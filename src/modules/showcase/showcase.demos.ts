@@ -4,6 +4,9 @@ import type { DemoLoaders } from './showcase.demos.types';
 
 const loaders: DemoLoaders = {
   ...featuredLoaders,
+  'agent-crew': async () => ({
+    default: (await import('@/registry/components/agent-crew/agent-crew.demo')).AgentCrewDemo,
+  }),
   'agent-browser': async () => ({
     default: (await import('@/registry/components/agent-browser/agent-browser.demo'))
       .AgentBrowserDemo,

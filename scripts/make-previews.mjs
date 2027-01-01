@@ -159,6 +159,7 @@ async function widgets(colorScheme, art) {
 
 /** These are about their movement, so they are caught in the act, on an empty page. */
 const moving = {
+  'agent-crew': [0.02, 0.05],
   'agent-browser': [0.02, 0.05],
   'agent-thinking': [0.02, 0.05],
   'agent-checkpoints': [0.02, 0.05],
