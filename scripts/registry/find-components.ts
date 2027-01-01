@@ -1,5 +1,5 @@
 import { readdir } from 'node:fs/promises';
-import { topics } from '../../src/modules/showcase/showcase.topics.ts';
+import { topics } from '../../src/modules/library/showcase/showcase.topics.ts';
 import type { ComponentTopic } from '../../src/registry/demo-kit/component-meta.types.ts';
 
 const components = new URL('../../src/registry/components/', import.meta.url);

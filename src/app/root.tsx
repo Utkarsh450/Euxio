@@ -7,12 +7,12 @@ import {
   Scripts,
   ScrollRestoration,
 } from 'react-router';
-import { AccountMessage, LoginDialog } from '@/modules/account';
-import { CookieNotice } from '@/modules/cookie-notice';
-import { ErrorReports, useErrorReport } from '@/modules/error-reports';
-import { closedSaleScript } from '@/modules/sale';
-import { SoundSync } from '@/modules/sounds';
-import { DEFAULT_THEME_MODE, THEME_COLORS, themeScript } from '@/modules/theme-picker';
+import { AccountMessage, LoginDialog } from '@/modules/user/account';
+import { CookieNotice } from '@/modules/site/cookie-notice';
+import { ErrorReports, useErrorReport } from '@/modules/site/error-reports';
+import { closedSaleScript } from '@/modules/marketing/sale';
+import { SoundSync } from '@/modules/site/sounds';
+import { DEFAULT_THEME_MODE, THEME_COLORS, themeScript } from '@/modules/site/theme-picker';
 import { AppFooter } from './layout/app-footer.component';
 import { AppHeader } from './layout/app-header.component';
 import { AppSale } from './layout/app-sale.component';

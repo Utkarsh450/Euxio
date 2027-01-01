@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
-import { ComponentPage } from '@/modules/component-page';
-import { useVisit } from '@/modules/recent';
-import { libraryItems, slugAt } from '@/modules/showcase';
+import { ComponentPage } from '@/modules/library/component-page';
+import { useVisit } from '@/modules/user/recent';
+import { libraryItems, slugAt } from '@/modules/library/showcase';
 import { pageMeta } from '@/shared/lib/page-meta';
 import { SimplePage } from '@/shared/ui/simple-page';
 import type { Route } from './+types/component.route';

@@ -1,4 +1,4 @@
-import { McpGuide } from '@/modules/install';
+import { McpGuide } from '@/modules/library/install';
 import { pageMeta } from '@/shared/lib/page-meta';
 
 export const meta = () =>

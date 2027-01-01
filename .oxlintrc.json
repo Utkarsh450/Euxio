@@ -27,7 +27,7 @@
     {
       // A searchable list has no native HTML equivalent, so it needs listbox and option roles.
       "files": [
-        "src/modules/command-search/command-search-results.component.tsx",
+        "src/modules/library/command-search/command-search-results.component.tsx",
         "src/registry/components/buttons/expanding-search/expanding-search.component.tsx",
         "src/registry/components/buttons/command-menu/*.tsx",
         "src/registry/components/input/tag-picker/*.tsx"
@@ -72,7 +72,7 @@
           {
             "patterns": [
               {
-                "group": ["@/modules/*/**", "**/modules/*/**"],
+                "group": ["@/modules/*/*/**", "**/modules/*/*/**"],
                 "message": "Import a module through its index.ts."
               }
             ]
@@ -92,7 +92,7 @@
                 "message": "Modules must not import from app."
               },
               {
-                "group": ["@/modules/*/**", "../../**"],
+                "group": ["@/modules/*/*/**", "../../**"],
                 "message": "Import another module through its index.ts, using @/."
               }
             ]

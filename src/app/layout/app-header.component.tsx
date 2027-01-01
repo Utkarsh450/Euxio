@@ -1,6 +1,6 @@
 import { Blocks, Bot, Component, LayoutDashboard, LayoutGrid } from 'lucide-react';
-import { CommandSearch } from '@/modules/command-search';
-import { kindPath, newestRound, showcaseItems, topics } from '@/modules/showcase';
+import { CommandSearch } from '@/modules/library/command-search';
+import { kindPath, newestRound, showcaseItems, topics } from '@/modules/library/showcase';
 import { NavMenu } from '@/shared/ui/nav-menu';
 import { PreviewPicture } from '@/shared/ui/preview-picture';
 import { SiteHeader } from '@/shared/ui/site-header';

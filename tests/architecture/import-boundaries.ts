@@ -37,3 +37,18 @@ export function findBoundaryErrors(file: string, source: string): string[] {
     return to !== undefined && !allowed[from].includes(to);
   });
 }
+
+const moduleAt = (target: string) => /^src\/modules\/([^/]+\/[^/]+)/.exec(target)?.[1];
+
+/** Modules are used through their `index.ts`, so their inside can change without breaking others. */
+export function findInsideErrors(file: string, source: string): string[] {
+  const own = moduleAt(file);
+  return importsIn(source).filter((specifier) => {
+    if (!specifier.startsWith('@/') && !specifier.startsWith('.')) return false;
+    const target = specifier.startsWith('@/')
+      ? `src/${specifier.slice(2)}`
+      : path.posix.join(path.posix.dirname(file), specifier);
+    const other = moduleAt(target);
+    return other !== undefined && other !== own && target !== `src/modules/${other}`;
+  });
+}

@@ -3,7 +3,7 @@ import { copyFile, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { loadEnv } from 'vite';
 import type { LibraryEntry } from '../packages/cli/src/library.types.ts';
-import { topics } from '../src/modules/showcase/showcase.topics.ts';
+import { topics } from '../src/modules/library/showcase/showcase.topics.ts';
 import { readSiteAddress } from '../src/shared/config/site-address.ts';
 import { siteConfig } from '../src/shared/config/site.config.ts';
 import { readMetas } from './registry/read-metas.ts';

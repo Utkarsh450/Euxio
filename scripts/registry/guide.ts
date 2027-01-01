@@ -1,4 +1,4 @@
-import { frameworkUsage } from '../../src/modules/frameworks/frameworks.usage.ts';
+import { frameworkUsage } from '../../src/modules/library/frameworks/frameworks.usage.ts';
 import type { PropInfo } from './read-props.ts';
 import type { RegistryItem } from './registry-item.ts';
 

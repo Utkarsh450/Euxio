@@ -1,4 +1,4 @@
-import { SavedList } from '@/modules/saved';
+import { SavedList } from '@/modules/user/saved';
 import { pageMeta } from '@/shared/lib/page-meta';
 
 export const meta = () =>

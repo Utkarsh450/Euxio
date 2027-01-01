@@ -1,4 +1,4 @@
-import { ErrorsPage } from '@/modules/error-reports';
+import { ErrorsPage } from '@/modules/site/error-reports';
 import { pageMeta } from '@/shared/lib/page-meta';
 
 export const meta = () =>

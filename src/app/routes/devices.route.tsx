@@ -1,4 +1,4 @@
-import { Devices } from '@/modules/devices';
+import { Devices } from '@/modules/user/devices';
 import { pageMeta } from '@/shared/lib/page-meta';
 
 export const meta = () =>

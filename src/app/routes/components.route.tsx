@@ -1,5 +1,5 @@
-import { Catalog } from '@/modules/catalog';
-import { libraryItems } from '@/modules/showcase';
+import { Catalog } from '@/modules/library/catalog';
+import { libraryItems } from '@/modules/library/showcase';
 import { pageMeta } from '@/shared/lib/page-meta';
 
 export const meta = () =>

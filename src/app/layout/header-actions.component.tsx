@@ -1,5 +1,5 @@
-import { Account } from '@/modules/account';
-import { ThemePicker } from '@/modules/theme-picker';
+import { Account } from '@/modules/user/account';
+import { ThemePicker } from '@/modules/site/theme-picker';
 import { SocialButtons } from './social-buttons.component';
 
 export function HeaderActions() {

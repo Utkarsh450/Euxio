@@ -1,4 +1,4 @@
-import { featuredLoaders } from '../../src/modules/showcase/showcase.demos.featured';
+import { featuredLoaders } from '../../src/modules/library/showcase/showcase.demos.featured';
 import { components } from './library';
 
 const inGroup = (name: string) => components.filter(({ group }) => group === name).length;

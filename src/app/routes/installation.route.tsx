@@ -1,5 +1,5 @@
-import { InstallGuide } from '@/modules/install';
-import { showcaseItems } from '@/modules/showcase';
+import { InstallGuide } from '@/modules/library/install';
+import { showcaseItems } from '@/modules/library/showcase';
 import { pageMeta } from '@/shared/lib/page-meta';
 
 export const meta = () =>

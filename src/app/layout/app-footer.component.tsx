@@ -1,6 +1,6 @@
-import { CookieSettingsButton } from '@/modules/cookie-notice';
-import { kindPath } from '@/modules/showcase';
-import { SeasonGround } from '@/modules/seasons';
+import { CookieSettingsButton } from '@/modules/site/cookie-notice';
+import { kindPath } from '@/modules/library/showcase';
+import { SeasonGround } from '@/modules/marketing/seasons';
 import { SocialButtons } from './social-buttons.component';
 import { author } from '@/shared/config/author.config';
 import { AuthorCard } from '@/shared/ui/author-card';

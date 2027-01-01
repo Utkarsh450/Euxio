@@ -68,7 +68,7 @@ The server can take designs from people, let an admin approve, change and delete
 
 A like needs a login and counts once per person. A view counts once a day per person. The numbers live beside each design, so no list ever counts rows.
 
-The strip above the header is `src/modules/sale/sale.content.ts`. Add `from` and `until` when the days are certain, or set it to `null` to remove it.
+The strip above the header is `src/modules/marketing/sale/sale.content.ts`. Add `from` and `until` when the days are certain, or set it to `null` to remove it.
 
 ### Problems
 
