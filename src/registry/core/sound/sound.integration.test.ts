@@ -60,3 +60,32 @@ it('does not break anything where there is no audio', async () => {
   setSounds(true);
   expect(() => playSound('pop')).not.toThrow();
 });
+
+it('gets ready once someone moves, before the first sound', async () => {
+  vi.useFakeTimers();
+  // The tests above have turned sounds on too. They get theirs first.
+  window.dispatchEvent(new Event('pointermove'));
+  vi.runAllTimers();
+  const made = vi.fn<() => void>();
+  vi.stubGlobal(
+    'AudioContext',
+    class extends FakeAudio {
+      constructor() {
+        super();
+        made();
+      }
+    },
+  );
+  const { playSound, setSounds } = await import('./index');
+  setSounds(true);
+  vi.runAllTimers();
+  expect(made).not.toHaveBeenCalled();
+  window.dispatchEvent(new Event('pointermove'));
+  vi.runAllTimers();
+  expect(made).toHaveBeenCalledOnce();
+  expect(started).not.toHaveBeenCalled();
+  playSound('pop');
+  expect(made).toHaveBeenCalledOnce();
+  expect(started).toHaveBeenCalledOnce();
+  vi.useRealTimers();
+});
