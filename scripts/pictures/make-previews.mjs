@@ -140,6 +140,13 @@ const shrink = (zoom) => async (_page, stage) => {
 };
 /** What has to be done first to see what these are about. */
 const scenes = {
+  async 'dust-away'(page, stage) {
+    await stage.getByRole('button', { name: 'Delete Tulip field.jpg' }).click();
+  },
+  async 'node-editor'(page, stage) {
+    await stage.getByRole('button', { name: /^Play/ }).click();
+    await page.waitForTimeout(2500);
+  },
   'bento-grid': shrink(0.86),
   'pricing-cards': shrink(0.8),
   'comparison-table': shrink(0.88),
@@ -244,6 +251,7 @@ async function inMotion(colorScheme) {
         : ({ topple: 1000, tap: 420, burst: 820, hold: 1100 }[action] ??
             {
               'flood-button': 70,
+              'dust-away': 330,
               'picture-trail': 0,
               'pixel-swap': 60,
               'dot-wave': 130,
