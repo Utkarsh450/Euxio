@@ -3,17 +3,43 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 const started = vi.fn<() => void>();
 const activation = { isActive: true };
 
-/** Just enough of the browser's audio to count what plays. */
+/** Just enough of the browser's audio to count the notes that play. */
 class FakeAudio {
   currentTime = 0;
+  sampleRate = 100;
   state = 'running';
   destination = {};
-  private readonly value = { setValueAtTime() {}, exponentialRampToValueAtTime() {} };
+  private readonly value = { value: 0, setValueAtTime() {}, exponentialRampToValueAtTime() {} };
+  private readonly node = {
+    connect() {},
+    frequency: this.value,
+    gain: this.value,
+    Q: this.value,
+    threshold: this.value,
+    ratio: this.value,
+    attack: this.value,
+    release: this.value,
+  };
   createOscillator() {
-    return { frequency: this.value, connect: (to: unknown) => to, start: started, stop() {} };
+    return { ...this.node, start: started, stop() {} };
+  }
+  createBufferSource() {
+    return { ...this.node, start() {} };
+  }
+  createBuffer(_channels: number, length: number) {
+    return { getChannelData: () => new Float32Array(length) };
   }
   createGain() {
-    return { gain: this.value, connect: (to: unknown) => to };
+    return this.node;
+  }
+  createBiquadFilter() {
+    return { ...this.node };
+  }
+  createDynamicsCompressor() {
+    return this.node;
+  }
+  createConvolver() {
+    return { ...this.node };
   }
 }
 

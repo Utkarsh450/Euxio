@@ -1,17 +1,21 @@
-import { pitchOf, sounds, type SoundName, type Tone } from './sound.notes';
+import { pitchOf, sounds, type SoundName } from './sound.notes';
+import { makeRoom, playVoice, type Room } from './sound.room';
 
-const VOLUME = 0.12;
+/** Real things never sound exactly the same twice. */
+const CHANCE = 0.03;
 /** The same sound twice within this time would only be louder. */
 const APART_MS = 40;
 
 let enabled = false;
 let context: AudioContext | null = null;
+let room: Room | null = null;
 const lastPlayed = new Map<SoundName, number>();
 
 /** Starting the audio of a browser can stop the page for 200 ms. */
-function ready(): AudioContext {
+function ready() {
   context ??= new AudioContext();
-  return context;
+  room ??= makeRoom(context);
+  return { audio: context, room };
 }
 
 const signs = ['pointermove', 'pointerdown', 'keydown'] as const;
@@ -54,23 +58,6 @@ function isWelcome(): boolean {
   return !('userActivation' in navigator) || navigator.userActivation.isActive;
 }
 
-function playTone(audio: AudioContext, tone: Tone, pitch: number) {
-  const { from, to = from, at = 0, lasts, volume = 1 } = tone;
-  const begins = audio.currentTime + at;
-  const end = begins + lasts;
-  const oscillator = audio.createOscillator();
-  const gain = audio.createGain();
-  oscillator.frequency.setValueAtTime(from * pitch, begins);
-  oscillator.frequency.exponentialRampToValueAtTime(to * pitch, end);
-  // Rises and falls, because a sudden edge clicks.
-  gain.gain.setValueAtTime(0.0001, begins);
-  gain.gain.exponentialRampToValueAtTime(volume * VOLUME, begins + Math.min(0.012, lasts / 3));
-  gain.gain.exponentialRampToValueAtTime(0.0001, end);
-  oscillator.connect(gain).connect(audio.destination);
-  oscillator.start(begins);
-  oscillator.stop(end + 0.02);
-}
-
 /** A higher `step` plays a higher note. Never throws: a component must work without its sound. */
 export function playSound(name: SoundName, step = 0) {
   if (!enabled || !isWelcome()) return;
@@ -78,9 +65,10 @@ export function playSound(name: SoundName, step = 0) {
   if (now - (lastPlayed.get(name) ?? -APART_MS) < APART_MS) return;
   lastPlayed.set(name, now);
   try {
-    const audio = ready();
+    const { audio, room: place } = ready();
     if (audio.state === 'suspended') void audio.resume().catch(() => {});
-    for (const tone of sounds[name]) playTone(audio, tone, pitchOf(step));
+    const pitch = pitchOf(step) * (1 + (Math.random() - 0.5) * CHANCE);
+    for (const voice of sounds[name]) playVoice(place, voice, audio.currentTime, pitch);
   } catch {
     // No audio here.
   }
