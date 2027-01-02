@@ -12,6 +12,9 @@ import {
 } from './weight-wave.math';
 import type { WeightWaveProps } from './weight-wave.types';
 
+/** The slow wave looks the same with half of the pictures, and new weights are a lot of work for a browser. */
+const CALM = 1 / 32;
+
 type WaveOptions = Required<Pick<WeightWaveProps, 'weights' | 'reach' | 'lift' | 'idle'>>;
 
 /** Writes the weight straight to each letter, so React does not render on every frame. */
@@ -40,6 +43,8 @@ export function useWeightWave(
     let pointer: { x: number; y: number } | null = null;
     let pulses: { x: number; y: number; age: number }[] = [];
     let time = 0;
+    /** Seconds that were not drawn yet. */
+    let waited = 0;
 
     /** The room of each letter never changes, so this is only needed when the size does. */
     function measure() {
@@ -73,8 +78,12 @@ export function useWeightWave(
       });
     }
 
-    const loop = createPaintLoop(element, (seconds) => {
+    const loop = createPaintLoop(element, (passed) => {
       const { weights, reach, lift, idle } = latest.current;
+      waited += passed;
+      if (idle && !pointer && pulses.length === 0 && waited < CALM) return true;
+      const seconds = waited;
+      waited = 0;
       time += seconds;
       pulses = pulses
         .map((pulse) => ({ ...pulse, age: pulse.age + seconds }))

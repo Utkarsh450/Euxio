@@ -19,6 +19,8 @@ export interface SequinSettings {
 
 /** Pixels a second. */
 const WAVE = 1100;
+/** While only the light wanders, half of the pictures are enough. */
+const CALM = 1 / 32;
 
 export function createSequinWall({
   host,
@@ -30,6 +32,9 @@ export function createSequinWall({
   let sequins: Sequin[] = [];
   let faces: HTMLCanvasElement[][] = [];
   let time = 0;
+  /** Seconds that were not drawn yet, and whether something moved in the last picture. */
+  let waited = 0;
+  let wasMoving = true;
   let hand: Spot | null = null;
   /** Where the light is. It follows the hand slowly. */
   const lamp = { x: 0, y: 0, power: 0 };
@@ -58,9 +63,14 @@ export function createSequinWall({
 
   const stage = createCanvasStage(host, canvas, {
     resized: () => stage && sew(stage.size.width, stage.size.height),
-    paint(seconds) {
+    paint(passed) {
       if (!stage) return false;
       const { pen, size } = stage;
+      waited += passed;
+      const isCalm = passed > 0 && !hand && !wasMoving;
+      if (isCalm && settings.shimmer && waited < CALM) return true;
+      const seconds = waited;
+      waited = 0;
       if (settings.shimmer && !still) time += seconds;
       const follow = 1 - Math.exp(-seconds * 7);
       if (hand) {
@@ -85,6 +95,7 @@ export function createSequinWall({
         const high = round * Math.max(0.08, Math.abs(flat));
         pen.drawImage(face, sequin.x - round, sequin.y - high, round * 2, high * 2);
       }
+      wasMoving = moving;
       return !still && (settings.shimmer || moving);
     },
   });
@@ -107,6 +118,7 @@ export function createSequinWall({
       'click',
       (event) => {
         const box = host.getBoundingClientRect();
+        wasMoving = true;
         waveSequins(sequins, { x: event.clientX - box.left, y: event.clientY - box.top }, WAVE);
         playSound('whoosh');
         stage.wake();
