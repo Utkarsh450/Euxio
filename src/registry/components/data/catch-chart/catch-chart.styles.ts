@@ -1,0 +1,18 @@
+export const catchChartStyles = {
+  root: 'w-full max-w-2xl rounded-[28px] bg-[#0c0d12] bg-[radial-gradient(90%_70%_at_50%_110%,#1b2340,transparent)] p-4 text-sm text-white shadow-[inset_0_1px_0.5px_rgb(255_255_255/0.18),inset_0_0_0_1px_rgb(255_255_255/0.06),0_24px_44px_-24px_rgb(0_0_0/0.6)] @md:p-5',
+  head: 'flex min-h-14 flex-wrap items-start justify-between gap-x-4 gap-y-2',
+  words: 'grid min-w-0 flex-1 basis-52 *:col-start-1 *:row-start-1',
+  title: 'text-lg font-semibold tracking-tight text-balance',
+  sub: 'mt-0.5 text-white/65',
+  tools: 'flex shrink-0 items-center gap-2',
+  views: 'flex rounded-full bg-white/8 p-0.5',
+  view: 'relative inline-flex h-8 cursor-pointer items-center rounded-full px-3 font-medium text-white/65 transition-colors duration-150 hover:text-white has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-white',
+  viewOn: 'absolute inset-0 rounded-full bg-white/16',
+  radio: 'absolute inset-0 m-0 size-full cursor-pointer appearance-none rounded-full outline-none',
+  plot: 'relative isolate mt-2 h-72 w-full touch-none select-none',
+  keys: 'absolute inset-0 size-full cursor-[inherit] rounded-2xl outline-none focus-visible:outline-2 focus-visible:outline-white',
+  draws: 'cursor-crosshair',
+  canvas: 'text-white',
+  back: 'inline-flex h-9 cursor-pointer items-center rounded-full bg-white px-4 font-medium text-black outline-none transition duration-150 hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-96',
+  foot: 'mt-1 flex justify-between gap-4 text-xs text-white/65',
+} as const;
