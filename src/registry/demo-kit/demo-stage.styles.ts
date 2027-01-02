@@ -35,7 +35,8 @@ export const demoSettingStyles = {
   grip: 'absolute top-1/2 right-1 h-4 w-0.75 -translate-y-1/2 rounded-full bg-foreground/45 transition-[height,background-color] duration-150 group-hover/slider:h-5 group-hover/slider:bg-foreground group-active/slider:h-6',
   range: 'absolute inset-0 m-0 size-full cursor-ew-resize touch-pan-y opacity-0',
   value: 'pointer-events-none font-medium tabular-nums',
-  options: 'flex shrink-0 rounded-[10px] bg-foreground/6 p-0.5',
+  /* Many choices take a second line on a phone, instead of making the page wider. */
+  options: 'flex max-w-full flex-wrap rounded-[10px] bg-foreground/6 p-0.5',
   option:
     'relative inline-flex min-h-8 cursor-pointer items-center rounded-[8px] px-1.5 sm:px-2.5 text-foreground/75 transition-colors duration-150 hover:text-foreground has-checked:bg-raised has-checked:font-medium has-checked:text-foreground has-checked:shadow-sm has-focus-visible:outline-3 has-focus-visible:outline-ring',
   dots: 'flex shrink-0 gap-0.5',

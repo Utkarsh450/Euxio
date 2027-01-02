@@ -147,6 +147,33 @@ const scenes = {
     await stage.getByRole('button', { name: /^Play/ }).click();
     await page.waitForTimeout(2500);
   },
+  async 'split-bill'(page, stage) {
+    await stage.getByRole('button', { name: 'Print bill' }).click();
+    await page.waitForTimeout(2600);
+  },
+  async 'seesaw-switch'(page, stage) {
+    // Night in the dark, and day in the light.
+    const isDark = await page.evaluate(() => document.documentElement.dataset.theme === 'dark');
+    if (isDark) await stage.getByRole('switch').click();
+    await page.waitForTimeout(1200);
+  },
+  async 'voice-beads'(page, stage) {
+    await stage.getByRole('button', { name: 'Go on to thinking' }).click();
+    await page.waitForTimeout(450);
+  },
+  async 'catch-chart'(page, stage) {
+    const box = await stage.locator('canvas').first().boundingBox();
+    const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+    await page.mouse.move(x + box.width * 0.3, y);
+    await page.mouse.down();
+    for (let i = 1; i <= 24; i += 1) {
+      const angle = (i / 24) * Math.PI * 1.8;
+      await page.mouse.move(
+        x + Math.cos(angle) * box.width * 0.3,
+        y + Math.sin(angle) * box.height * 0.3,
+      );
+    }
+  },
   'bento-grid': shrink(0.86),
   'pricing-cards': shrink(0.8),
   'comparison-table': shrink(0.88),
